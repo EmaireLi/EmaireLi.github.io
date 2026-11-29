@@ -4,36 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="SmartLabeling 项目记录：结合 Segment Anything 与 CLIP 的医学图像交互标注工具。" />
-    <meta name="theme-color" content="#edf5fc" />
+    <meta name="theme-color" content="#e6e7e9" />
     <title>SmartLabeling 项目记录 · Alex Emaire</title>
     <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="../styles.css?v=20261128-glass" />
+    <link rel="stylesheet" href="./projects.css?v=20261129" />
   </head>
   <body id="top">
-    <div class="headband"></div>
+    <header class="project-topbar" aria-label="Site header">
+      <div class="project-topbar-inner">
+        <div class="project-breadcrumb">
+          <a class="brand" href="../index.html" rel="start">Alex Emaire</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a href="../index.html#projects">项目记录</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current">SmartLabeling</span>
+        </div>
 
-    <main class="main">
-      <div class="column">
-        <header class="header" aria-label="Site header">
-          <div class="site-brand-container">
-            <div class="site-meta">
-              <a class="brand" href="../index.html" rel="start">
-                <p class="site-title">Alex Emaire</p>
-              </a>
-              <p class="site-subtitle">个人归档站</p>
-            </div>
-          </div>
+        <nav class="site-nav" aria-label="Main navigation">
+          <ul class="main-menu menu">
+            <li class="menu-item"><a href="../index.html#blog">文章</a></li>
+            <li class="menu-item"><a href="../index.html#projects">项目</a></li>
+            <li class="menu-item"><a href="../photos/">摄影</a></li>
+            <li class="menu-item"><a href="../index.html#about">关于</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-          <nav class="site-nav" aria-label="Main navigation">
-            <ul class="main-menu menu">
-              <li class="menu-item"><a href="../index.html#blog">文章</a></li>
-              <li class="menu-item"><a href="../index.html#projects">项目</a></li>
-              <li class="menu-item"><a href="../photos/">摄影</a></li>
-              <li class="menu-item"><a href="../index.html#about">关于</a></li>
-            </ul>
-          </nav>
-        </header>
-
+    <main class="main project-workspace">
+      <div class="column project-rail">
         <section class="site-search-card" data-site-search data-posts-src="../posts/posts.json" data-post-base="../posts/" aria-label="Site search">
           <label class="site-search-label" for="site-search-input">搜索</label>
           <div class="site-search-control">
@@ -53,7 +52,6 @@
             <nav class="case-study-nav" aria-label="项目记录章节"></nav>
           </div>
         </aside>
-
       </div>
 
       <div class="main-inner page posts-expand">
@@ -64,7 +62,7 @@
               <div class="post-meta-container">科研训练 · 医学图像标注</div>
             </div>
             <div class="project-detail-actions">
-              <a class="account-link account-link-github project-repo-link" href="https://github.com/sumikkys/SmartLabeling" target="_blank" rel="noreferrer">Github</a>
+              <a class="project-repo-link" href="https://github.com/sumikkys/SmartLabeling" target="_blank" rel="noreferrer">Github</a>
             </div>
           </header>
 

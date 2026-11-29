@@ -53,14 +53,16 @@
 
 ## 维护项目记录
 
-首页“项目记录”区展示简短项目卡片，详细说明放在 `projects/` 下的静态项目页：
+首页“项目记录”区展示简短项目卡片（仅保留 `查看详情` 入口），详细说明与 `Github` 仓库入口统一放在 `projects/` 下的静态项目页，并共用独立浅色工业说明书样式 `projects/projects.css`：
 
 - `projects/smartlabeling.html`
 - `projects/yomii.html`
+- `projects/_template.html`（新增项目详情页时直接复制此模板）
 
 维护原则：
 
-- 首页记录项目用途、技术栈和阶段性收获。
+- 全站保持三套按内容场景划分的独立视觉空间：首页与文章使用浅蓝毛玻璃（`styles.css` + `reading-layout.css`），摄影页使用美术馆白墙展厅风（`photos/photos.css`），项目详情页统一使用浅色工业说明书风（`projects/projects.css`）。
+- 首页记录项目用途、技术栈和阶段性收获；`Github` 按钮放在项目详情页头部 `.project-detail-actions` 中，文本统一为 `Github`。
 - 项目页按实际资料组织内容，不强制固定章节；以用户提供的汇报或 README 为依据，区分个人贡献、团队成果与尚未验证的计划。
 - 项目侧栏搜索位于说明卡片上方；卡片标题和章节链接由 `initArticleOutline()` 从 `.post-title` 与 `.article-content h2` 自动生成，不手写第二份目录。
 - 如果后续补项目截图或流程图，放在 `assets/projects/<project-name>/`，避免热链外部图片。

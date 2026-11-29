@@ -1,0 +1,868 @@
+/* Hallmark · shape: kept · genre: editorial · theme: Formwork-Spec (Light Cast Industrial Spec Sheet) · redesign: restyle · copy: verbatim
+ * hero: kept · nav: kept · footer: colophon · imagery: screenshots/gifs · signature: 2px square-edged industrial spec plates, hard offset block shadows, stamped section numerals, and tactile safety-orange Github keycap
+ * axes: light/grotesk+mono/industrial-orange · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, unified all project detail sheets onto one tactile light industrial specification manual distinct from main-site glass and gallery white */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --bg: oklch(92.6% 0.005 240);
+  --bg-topbar: oklch(98.8% 0.002 240);
+  --panel: oklch(98.8% 0.002 240);
+  --panel-2: oklch(88.5% 0.006 240);
+  --well: oklch(95.2% 0.004 240);
+
+  --ink: oklch(14% 0.005 250);
+  --ink-2: oklch(24% 0.006 250);
+  --muted: oklch(42% 0.007 250);
+
+  --rule: oklch(14% 0.005 250);
+  --rule-soft: oklch(78% 0.006 240);
+  --shadow-color: oklch(14% 0.005 250);
+
+  --accent: oklch(64% 0.21 38);
+  --accent-hover: oklch(68% 0.205 40);
+  --accent-soft: oklch(64% 0.21 38 / 0.14);
+  --accent-ink: oklch(14% 0.005 250);
+
+  --plate-head-2: oklch(14% 0.005 250);
+  --plate-head-2-ink: oklch(98.8% 0.002 240);
+
+  --focus: oklch(52% 0.195 36);
+  --mark-bg: oklch(86% 0.16 88);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --border-w: 2px;
+  --shadow-panel: 4px 4px 0 var(--shadow-color);
+  --shadow-fig: 5px 5px 0 var(--shadow-color);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink-2);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+/* ==========================================================================
+   Industrial Specification Header Bar
+   ========================================================================== */
+
+.project-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: var(--border-w) solid var(--rule);
+  background: var(--bg-topbar);
+}
+
+.project-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1320px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 8px clamp(20px, 4vw, 48px);
+}
+
+.project-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.project-breadcrumb .brand {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.project-breadcrumb a:not(.brand) {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.project-breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.crumb-sep {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.crumb-current {
+  padding: 2px 9px;
+  border: 1.5px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.main-menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1.5px solid transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.menu-item a:hover {
+  border-color: var(--rule);
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Two-Column Spec Sheet Grid
+   ========================================================================== */
+
+.project-workspace {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 4vw, 48px) 80px;
+}
+
+.project-rail {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 18px;
+}
+
+/* ==========================================================================
+   Left Rail: Search Plate (top) + Outline Index Plate (below)
+   ========================================================================== */
+
+.sidebar-inner,
+.site-search-card {
+  padding: 18px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.site-author-name {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.site-description {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.case-study-nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--rule);
+  counter-reset: nav-sec;
+}
+
+.case-study-nav a {
+  counter-increment: nav-sec;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1.5px solid transparent;
+  color: var(--ink-2);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.case-study-nav a::before {
+  content: counter(nav-sec, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.case-study-nav a:hover {
+  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Search Plate */
+.site-search-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-search-control {
+  position: relative;
+}
+
+.site-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 11px;
+  height: 11px;
+  border: 1.7px solid var(--muted);
+  border-radius: 50%;
+  transform: translateY(-58%);
+  pointer-events: none;
+}
+
+.site-search-icon::after {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  width: 5px;
+  height: 1.7px;
+  background: var(--muted);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.site-search-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px 6px 32px;
+  border: 1.5px solid var(--rule);
+  border-radius: 0;
+  background: var(--well);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84375rem;
+}
+
+.site-search-input:focus {
+  border-color: var(--focus);
+  background: var(--panel);
+  outline: none;
+}
+
+.site-search-status {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.site-search-results {
+  display: grid;
+  gap: 6px;
+  max-height: 280px;
+  margin-top: 10px;
+  overflow-y: auto;
+}
+
+.site-search-results:empty {
+  display: none;
+}
+
+.site-search-result {
+  display: block;
+  padding: 10px 12px;
+  border: 1.5px solid var(--rule);
+  background: var(--well);
+}
+
+.site-search-result:hover {
+  background: var(--accent-soft);
+}
+
+.site-search-result-title {
+  display: block;
+  color: var(--ink);
+  font-size: 0.84375rem;
+  font-weight: 600;
+}
+
+.site-search-result-meta {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.site-search-result-excerpt {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.site-search-mark {
+  background: var(--mark-bg);
+  color: var(--ink);
+  padding: 0 2px;
+}
+
+/* ==========================================================================
+   Main Industrial Specification Sheet (.post-block)
+   ========================================================================== */
+
+.post-block {
+  padding: 40px 44px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--panel);
+  box-shadow: var(--shadow-panel);
+  min-width: 0;
+}
+
+.project-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin: 0 0 28px;
+  padding: 0 0 24px;
+  border-bottom: var(--border-w) solid var(--rule);
+}
+
+.project-detail-heading {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.post-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.post-meta-container {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 3px 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--well);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Tactile Safety-Orange Mechanical Keycap Button */
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 20px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  transition: transform 110ms ease-out, background-color 120ms ease-out;
+}
+
+.project-repo-link::after {
+  content: "↗";
+  font-size: 0.9em;
+}
+
+.project-repo-link:hover {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+  transform: translate(-1px, -1px);
+}
+
+.project-repo-link:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 transparent;
+}
+
+/* ==========================================================================
+   Lead & Stamped Spec Nameplates (.case-facts)
+   ========================================================================== */
+
+.case-study {
+  counter-reset: spec-h2 fig-num;
+  overflow-wrap: break-word;
+}
+
+.case-lead {
+  max-width: 72ch;
+  margin: 0 0 28px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 0 0 38px;
+}
+
+.case-facts > div {
+  border: var(--border-w) solid var(--rule);
+  background: var(--well);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  min-width: 0;
+}
+
+.case-facts span {
+  display: block;
+  padding: 6px 14px;
+  border-bottom: 1.5px solid var(--rule);
+  background: var(--plate-head-2);
+  color: var(--plate-head-2-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-facts > div:first-child span {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.case-facts strong {
+  display: block;
+  padding: 14px 16px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Section Stamps, Prose, Lists, Code Tour & Code Wells
+   ========================================================================== */
+
+.article-content > p {
+  max-width: 72ch;
+  margin: 0 0 18px;
+  line-height: 1.82;
+}
+
+.article-content ul,
+.article-content ol {
+  max-width: 72ch;
+  margin: 0 0 22px;
+  padding-left: 22px;
+}
+
+.article-content ul ul,
+.article-content ol ol {
+  margin: 6px 0 8px;
+}
+
+.article-content li {
+  margin-bottom: 6px;
+  line-height: 1.72;
+}
+
+.article-content p a,
+.article-content li a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.article-content p a:hover,
+.article-content li a:hover {
+  background: var(--accent-soft);
+}
+
+.article-content h2 {
+  counter-increment: spec-h2;
+  scroll-margin-top: 84px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 48px 0 18px;
+  padding-top: 26px;
+  border-top: var(--border-w) solid var(--rule);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.article-content h2::before {
+  content: counter(spec-h2, decimal-leading-zero);
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.article-content h3 {
+  margin: 32px 0 12px;
+  color: var(--ink);
+  font-size: 1.09375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.article-content h4 {
+  margin: 22px 0 10px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.article-content pre {
+  margin: 16px 0 24px;
+  padding: 16px 20px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--well);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.84375rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.article-content :not(pre) > code {
+  padding: 2px 6px;
+  border: 1px solid var(--rule);
+  background: var(--well);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+/* Code Tour & Verification Grids */
+.code-tour-list {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 28px;
+}
+
+.code-tour-item {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.65fr) minmax(0, 1.1fr) minmax(160px, 0.75fr);
+  gap: 16px;
+  padding: 18px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--well);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+}
+
+.code-tour-item span,
+.verification-grid span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.code-tour-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.code-tour-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.case-link-list {
+  margin: 0 !important;
+  padding-left: 18px !important;
+}
+
+.verification-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.verification-grid > div {
+  padding: 16px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--well);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+}
+
+.verification-grid p {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Boxed Demo Plates (.post-captioned-image)
+   ========================================================================== */
+
+.post-captioned-image {
+  counter-increment: fig-num;
+  margin: 20px 0 38px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--well);
+  box-shadow: var(--shadow-fig);
+}
+
+.post-captioned-image a {
+  display: block;
+  padding: 12px;
+  background: var(--well);
+}
+
+.post-captioned-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.post-image-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-top: var(--border-w) solid var(--rule);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 0.84375rem;
+  line-height: 1.5;
+}
+
+.post-image-caption::before {
+  content: "FIG." counter(fig-num, decimal-leading-zero);
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border: 1.5px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Footer & Accessible Mobile-Safe Back-to-top
+   ========================================================================== */
+
+.footer {
+  border-top: var(--border-w) solid var(--rule);
+  background: var(--bg-topbar);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1320px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.footer-inner a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.footer-inner a:hover {
+  color: var(--accent-ink);
+  background: var(--accent);
+  padding: 2px 6px;
+}
+
+.back-to-top {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 200;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.back-to-top.is-visible {
+  display: grid;
+}
+
+.back-to-top.is-suspended {
+  display: none;
+}
+
+.back-to-top:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translate(-1px, -1px);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .project-workspace {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+  }
+
+  .project-rail {
+    position: static;
+  }
+
+  .code-tour-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .project-topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .post-block {
+    padding: 24px 18px;
+  }
+
+  .case-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .back-to-top {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
