@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="智游灵山 项目记录：结合数字人交互、时空 GraphRAG、Geo-VLM 识景、360° VR 漫游与个性化路线定制的景区导览系统。" />
+    <meta name="theme-color" content="#e6e7e9" />
+    <title>智游灵山 项目记录 · Alex Emaire</title>
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="stylesheet" href="./projects.css?v=20261129" />
+  </head>
+  <body id="top">
+    <header class="project-topbar" aria-label="Site header">
+      <div class="project-topbar-inner">
+        <div class="project-breadcrumb">
+          <a class="brand" href="../index.html" rel="start">Alex Emaire</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a href="../index.html#projects">项目记录</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current">智游灵山</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <ul class="main-menu menu">
+            <li class="menu-item"><a href="../index.html#blog">文章</a></li>
+            <li class="menu-item"><a href="../index.html#projects">项目</a></li>
+            <li class="menu-item"><a href="../photos/">摄影</a></li>
+            <li class="menu-item"><a href="../index.html#about">关于</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main project-workspace">
+      <div class="column project-rail">
+        <section class="site-search-card" data-site-search data-posts-src="../posts/posts.json" data-post-base="../posts/" aria-label="Site search">
+          <label class="site-search-label" for="site-search-input">搜索</label>
+          <div class="site-search-control">
+            <span class="site-search-icon" aria-hidden="true"></span>
+            <input id="site-search-input" class="site-search-input" type="search" placeholder="搜索文章" autocomplete="off" />
+          </div>
+          <p class="site-search-status" data-search-status>输入关键词搜索全站文章</p>
+          <div class="site-search-results" data-search-results role="list"></div>
+        </section>
+
+        <aside class="sidebar" aria-label="Project overview">
+          <div class="sidebar-inner">
+            <div class="site-author">
+              <p class="site-author-name">智游灵山</p>
+              <p class="site-description">景区 AI 数字人导览系统</p>
+            </div>
+            <nav class="case-study-nav" aria-label="项目记录章节"></nav>
+          </div>
+        </aside>
+      </div>
+
+      <div class="main-inner page posts-expand">
+        <article class="post-block">
+          <header class="post-header project-detail-header">
+            <div class="project-detail-heading">
+              <h1 class="post-title">智游灵山</h1>
+              <div class="post-meta-container">中国软件杯 · 景区导览服务 AI 数字人</div>
+            </div>
+          </header>
+
+          <div class="post-body article-content case-study">
+            <p class="case-lead">
+              智游灵山是我们在 2026 年夏季完成的景区智能导览系统，面向无锡灵山胜境场景构建。系统采用客户端与后端分离架构，支撑游客网页 H5、平板/手机 App 与小程序多端接入，并配套景区运营管理后台，把数字人实时问答、多模态拍照识景、360° VR 全景漫游和个性化路线规划串成一条连续的游览链路。
+            </p>
+
+            <div class="case-facts" aria-label="项目概况">
+              <div>
+                <span>我的工作</span>
+                <strong>数字人双引擎接入（在线形象与 Live2D / Duix 切换）、流式 TTS 与倍速播报链路、客户端界面及多景点 360° VR 全景导览</strong>
+              </div>
+              <div>
+                <span>团队成果</span>
+                <strong>2026 年第十五届“中国软件杯”大学生软件设计大赛全国总决赛三等奖</strong>
+              </div>
+            </div>
+
+            <h2 id="problem">为什么做这个项目</h2>
+            <p>
+              传统景区语音导览的讲解词固定，而地图查找、演出排期、路线规划和景点介绍往往分散在不同入口里；直接套用通用大模型又缺少游客所在点位、时间与景区实时状态，容易给出笼统甚至失真的回答。
+            </p>
+            <p>
+              我们把数字人作为游览主入口，让“首页、数字人、路线、地图、我的”五个高频页面共享实时定位、天气、当前路线节点与 SOS 求助入口；同时在运营侧提供内容维护、路线策略、数字人配置和应急处置后台，使现场交互与后台管理形成闭环。
+            </p>
+
+            <h2 id="architecture">系统架构与导览链路</h2>
+            <p>
+              系统由多端游客客户端（Vue 3 H5 端、Kotlin 原生 Android 平板/手机端及小程序）、Vue 3 运营管理后台、FastAPI 业务与智能体服务端、独立 TTS 语音服务以及 PostgreSQL 数据库组成。
+            </p>
+            <ul>
+              <li><strong>数字人表现与语音播报：</strong>游客端支持讯飞在线写实形象（如汉服、旗袍等多套造型）与本地 Live2D 模型切换，移动端同时集成 Live2D 与 Duix SDK；游客可按偏好调整讲解深度、语速与语言风格。回答采用文本流、语音合成与动作层解耦策略——流式文字先进入气泡，服务端按句切分合成音频并驱动口型动作，播报途中可随时打断。</li>
+              <li><strong>时空 GraphRAG 与工具编排：</strong>智能体结合用户输入、当前位置与时间维度，通过 GraphRAG 检索灵山景区专属知识库；同时内置多款 MCP 工具与 Skill 技能，按需调用实时天气查询、演出场次查询与票价计算等外部能力。</li>
+              <li><strong>多模态输入与 Geo-VLM 识景：</strong>文字、语音转写（ASR 识别后先填入输入框确认再发送）与图片上传共用统一消息结构；游客拍摄或上传实景照片后，系统结合当前位置与朝向经 Geo-VLM 识别具体景点并衔接文化讲解。</li>
+              <li><strong>神经符号路线定制与跨端同步：</strong>对话中提出的个性化出游需求（如亲子、免爬山、时长限制）会结合景点拓扑约束生成结构化候选路线，直接同步到路线页供一键采纳，并与地图页及后台统计打通。</li>
+            </ul>
+
+            <h2 id="showcase">实机演示记录</h2>
+            <p>
+              以下画面截取自国赛阶段的实机演示录屏（完整演示视频见 <a href="https://www.bilibili.com/video/BV1oTtG6PEUd/" target="_blank" rel="noreferrer">Bilibili 演示视频</a>）。
+            </p>
+
+            <h3>1. 画像引导、数字人配置与 GraphRAG 实时问答</h3>
+            <p>
+              首次进入客户端时，游客可选择“亲子出行、文化寻访、轻松慢游、摄影打卡”等出游画像，并在右上角配置面板中切换数字人形象、调节讲解语速与语言风格。提问“灵山大佛有多高”或“景区都有哪些演出”后，智能体结合时空维度检索知识库或调用工具，在未加速实机环境下流式生成回答并同步语音播报。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/lingshan/demo-avatar-qa.gif" target="_blank" rel="noopener" aria-label="查看原图：1. 画像引导、数字人配置与 GraphRAG 实时问答">
+                <img src="../assets/projects/lingshan/demo-avatar-qa.gif" alt="数字人问答实机演示：输入灵山大佛高度问题后，数字人流式返回检索结果并同步动作播报。" width="960" height="553" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">实机未加速录屏：时空 GraphRAG 知识检索、流式气泡输出与数字人动作语音联动。</figcaption>
+            </figure>
+
+            <h3>2. 多模态输入与 Geo-VLM 拍照识景</h3>
+            <p>
+              除文字与麦克风语音输入外，游客可以在对话栏直接上传现场拍摄的建筑或雕塑照片。系统结合游客当前位置与朝向调用 Geo-VLM 识别出对应景点（如图中的百子戏弥勒），随即返回造像背景与游览提示，左下角可随时停止语音播报或进入当前点位的全景漫游。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/lingshan/photo-geo-vlm.png" target="_blank" rel="noopener" aria-label="查看原图：2. 多模态输入与 Geo-VLM 拍照识景">
+                <img src="../assets/projects/lingshan/photo-geo-vlm.png" alt="拍照识景界面：上传百子戏弥勒雕塑照片后，数字人准确识别景点并给出讲解。" width="1600" height="915" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">多模态对话链路：图片附件与文本问题统一进入会话，识别结果直接衔接语音讲解。</figcaption>
+            </figure>
+
+            <h3>3. 360° VR 全景漫游与数字人伴游</h3>
+            <p>
+              点击左下角全景卡片或景点详情中的 VR 入口，即可切入多景点 360° 全景导览视图。游客可以自由拖拽视角观察九龙灌浴、佛足坛等实景空间，并通过场景内的空间热点切换相邻点位；数字人保持在画面一侧同步播报当前节点的历史典故与观赏路线。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/lingshan/demo-vr-panorama.gif" target="_blank" rel="noopener" aria-label="查看原图：3. 360° VR 全景漫游与数字人伴游">
+                <img src="../assets/projects/lingshan/demo-vr-panorama.gif" alt="VR 全景漫游演示：从数字人主界面进入九龙灌浴 360 度实景空间，支持热点跳转与伴游讲解。" width="800" height="461" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">多景点 360° 全景导览：小行星开场过渡、空间节点跳转与数字人同屏讲解。</figcaption>
+            </figure>
+
+            <h3>4. 神经符号路线定制与双视图地图联动</h3>
+            <p>
+              在数字人对话中输入“帮我设计一条适合亲子出游、不用爬山的路线”后，智能体不仅给出文字建议，还会生成带节点顺序的“亲子轻松定制线”并写入候选列表。切到路线页一键采纳或推进“到达下一节点”后，地图页同步更新当前位置与下一站；景区地图支持自制手绘导览图与高德地图（蓝线路径引导）切换，汇总景点通畅程度、演出与服务设施信息，并可从点位详情一键唤起数字人讲解。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/lingshan/route-custom.png" target="_blank" rel="noopener" aria-label="查看原图：个性化定制路线采纳与节点推进">
+                <img src="../assets/projects/lingshan/route-custom.png" alt="路线规划界面：展示已采纳的亲子轻松定制线、5 个游览节点顺序及候选路线列表。" width="1600" height="922" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">对话生成的个性化路线直接沉淀为结构化候选方案，采纳后同步维护游览进度。</figcaption>
+            </figure>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/lingshan/map-handdrawn.png" target="_blank" rel="noopener" aria-label="查看原图：自制手绘导览图与当前点位一键讲解">
+                <img src="../assets/projects/lingshan/map-handdrawn.png" alt="景区地图界面：左侧显示自制手绘地图与九龙灌浴定位标记，右侧显示景点卡片、下一站佛手广场与开始讲解按钮。" width="1600" height="922" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">手绘地图与高德地图双视图切换，右侧同步当前景点、下一站与一键讲解入口。</figcaption>
+            </figure>
+
+            <h3>5. 管理后台与跨端运营闭环</h3>
+            <p>
+              管理后台面向景区运营人员设计，包含运营总览、内容管理（支持上传 DOCX / PDF / Markdown 文档自动提取景点资料并同步知识库）、路线策略配置、客户端数字人参数配置、SOS 医疗/紧急求助点位处置，以及多时间尺度的感受度报告与数据分析导出。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/lingshan/admin-overview.png" target="_blank" rel="noopener" aria-label="查看原图：灵山 AI 导览管理后台运营总览">
+                <img src="../assets/projects/lingshan/admin-overview.png" alt="管理后台运营总览界面：展示在园客流、数字人会话、路线采纳、待处理 SOS 及客流与满意度图表。" width="1600" height="766" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">灵山 AI 导览管理后台（演示环境看板指标采用静态仿真数据，内容发布、路线策略与 SOS 工单与客户端打通）。</figcaption>
+            </figure>
+
+            <h2 id="role">分工边界与工程复盘</h2>
+            <p>
+              本项目由三人团队协作完成：队友主要负责整体架构、Agent 工具与检索编排（时空 GraphRAG、Geo-VLM、神经符号路线规划）以及 PostgreSQL 状态机与管理后台开发；我主要负责数字人与客户端侧的交互落地：
+            </p>
+            <ul>
+              <li><strong>多端数字人双引擎与舞台适配：</strong>完成 Android 端 Live2D 与 Duix 数字人 SDK 构建接入、多套模型动作与表情映射配置，以及 H5 端在线写实形象与本地 Live2D 的切换回退逻辑，处理平板与手机横竖屏切换下的舞台布局和加载延迟问题。</li>
+              <li><strong>流式 TTS 接入与倍速播报：</strong>接入本地语音合成服务（Bert-VITS2 / PaddleSpeech），优化长回答的分句合成逻辑并修复流式音频拼接处的爆音问题；打通从 OpenAPI 契约、后端生命周期配置、TTS 音频变速处理到客户端播放器的语速调节链路。</li>
+              <li><strong>多景点 VR 全景与客户端页面整合：</strong>在游客 H5 端实现多景点 360° VR 全景导览组件（<code>VrPanoramaView</code>），将全景场景切换、当前游览点位状态与数字人自动讲解串联起来，并参与客户端启动页与主界面联调。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>© <span id="year"></span> Alex</span>
+        <span class="footer-dot">•</span>
+        <span><a href="../index.html#projects">返回项目</a></span>
+      </div>
+    </footer>
+
+    <a class="back-to-top is-visible" href="#top" aria-label="返回顶部">↑</a>
+    <script src="../script.js?v=20261128-glass"></script>
+  </body>
+</html>
