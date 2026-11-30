@@ -95,6 +95,28 @@ function inferDateFromFilename(file) {
   return m ? m[1] : "";
 }
 
+function extractMetaContent(html, metaName) {
+  const escaped = metaName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const forward = new RegExp(`<meta\\b[^>]*\\bname=["']${escaped}["'][^>]*\\bcontent=["']([^"']*)["'][^>]*>`, "i");
+  const reverse = new RegExp(`<meta\\b[^>]*\\bcontent=["']([^"']*)["'][^>]*\\bname=["']${escaped}["'][^>]*>`, "i");
+  return (extractFirst(forward, html) || extractFirst(reverse, html)).trim();
+}
+
+function extractPinned(html) {
+  const metaPinned = extractMetaContent(html, "post-pinned").toLowerCase();
+  if (metaPinned === "true" || metaPinned === "1" || metaPinned === "yes") return true;
+  return /<article\b[^>]*\bdata-post-pinned=["']true["'][^>]*>/i.test(html);
+}
+
+function extractUpdatedDate(html) {
+  const metaUpdated = extractMetaContent(html, "post-updated");
+  const metaMatch = metaUpdated.match(/\d{4}-\d{2}-\d{2}/);
+  if (metaMatch) return metaMatch[0];
+  const containerMeta = extractFirst(/<(?:div|p)[^>]*class=["'][^"']*(?:post-meta-container|meta)[^"']*["'][^>]*>([\s\S]*?)<\/(?:div|p)>/i, html);
+  const inlineMatch = stripTags(containerMeta).match(/更新(?:于)?\s*(\d{4}-\d{2}-\d{2})/);
+  return inlineMatch ? inlineMatch[1] : "";
+}
+
 function buildManifestEntry(file) {
   const fullPath = path.join(postsDir, file);
   const html = fs
@@ -109,13 +131,17 @@ function buildManifestEntry(file) {
   const metaDate = extractFirst(/<p[^>]*class=["'][^"']*meta[^"']*["'][^>]*>([\s\S]*?)<\/p>/i, html);
   const dateMatch = (metaDate || "").match(/\d{4}-\d{2}-\d{2}/);
   const date = dateMatch ? dateMatch[0] : inferDateFromFilename(file);
+  const pinned = extractPinned(html);
+  const updated = extractUpdatedDate(html);
 
   const article = extractFirst(/<article[^>]*>([\s\S]*?)<\/article>/i, html);
   const postBody = extractFirst(/<div[^>]*class=["'][^"']*(?:post-body|article-content)[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<\/article>/i, html);
-  const searchableHtml = (article || postBody || html).replace(
-    /<div[^>]*class=["'][^"']*xhs-gallery[^"']*["'][\s\S]*?<p[^>]*class=["'][^"']*xhs-gallery-count[^"']*["'][\s\S]*?<\/p>\s*<\/div>/gi,
-    " "
-  );
+  const searchableHtml = (article || postBody || html)
+    .replace(
+      /<div[^>]*class=["'][^"']*xhs-gallery[^"']*["'][\s\S]*?<p[^>]*class=["'][^"']*xhs-gallery-count[^"']*["'][\s\S]*?<\/p>\s*<\/div>/gi,
+      " "
+    )
+    .replace(/<p[^>]*class=["'][^"']*\b(?:post|xhs)-tags\b[^"']*["'][^>]*>[\s\S]*?<\/p>/gi, " ");
   const text = decodeHtmlEntities(stripTags(searchableHtml));
   const excerpt = text.replace(title, "").trim().slice(0, 160);
   const explicitTags = extractTags(html);
@@ -123,9 +149,20 @@ function buildManifestEntry(file) {
   const tags = hasExplicitTags
     ? mergeTags(explicitTags, file.startsWith("xhs/") ? ["小红书"] : [])
     : inferTags({ file, title, text });
-  const searchText = [title, date, tags.join(" "), text].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+  const searchText = [title, date, updated, pinned ? "置顶 持续更新" : "", tags.join(" "), text]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
 
-  return { file, title, date, excerpt, searchText, tags };
+  const entry = { file, title, date, excerpt, searchText, tags };
+  if (pinned) {
+    entry.pinned = true;
+    entry.updated = updated || date;
+  } else if (updated && updated !== date) {
+    entry.updated = updated;
+  }
+  return entry;
 }
 
 function getPostYear(post) {
@@ -153,24 +190,60 @@ function renderPostTags(tags) {
   return `<div class="archive-entry-tags">${tags.map((tag) => `<span class="archive-entry-tag">${escapeHtml(tag)}</span>`).join("")}</div>`;
 }
 
-function renderArchive(posts) {
-  return groupPostsByYear(posts)
-    .map(([year, yearPosts]) => {
-      const entries = yearPosts
-        .map((post) => {
-          const title = escapeHtml(post.title || post.file || "Untitled");
-          const date = escapeHtml(post.date || "");
-          const href = escapeHtml(`./posts/${encodeURI(post.file)}`);
-          return `                  <li class="archive-entry blog-item">
-                    <time class="archive-entry-date" datetime="${date}">${date || "未注明日期"}</time>
+function renderArchiveEntry(post, { isPinned = false } = {}) {
+  const title = escapeHtml(post.title || post.file || "Untitled");
+  const displayDate = escapeHtml((isPinned ? post.updated || post.date : post.date) || "");
+  const createdDate = escapeHtml(post.date || "");
+  const href = escapeHtml(`./posts/${encodeURI(post.file)}`);
+  const pinnedAttr = isPinned ? ' data-pinned="true"' : "";
+  const timeTitle =
+    isPinned && displayDate
+      ? createdDate && createdDate !== displayDate
+        ? ` title="最近更新 ${displayDate}（创建于 ${createdDate}）"`
+        : ` title="最近更新 ${displayDate}"`
+      : "";
+  return `                  <li class="archive-entry blog-item"${pinnedAttr}>
+                    <time class="archive-entry-date" datetime="${displayDate}"${timeTitle}>${displayDate || "未注明日期"}</time>
                     <div class="archive-entry-main">
                       <a class="item-title archive-entry-title" href="${href}">${title}</a>
                       ${renderPostTags(post.tags)}
                     </div>
                   </li>`;
-        })
-        .join("\n");
-      return `              <li class="archive-year-group">
+}
+
+function renderArchive(posts) {
+  const pinnedPosts = posts.filter((post) => Boolean(post && post.pinned));
+  const historyPosts = posts.filter((post) => !post || !post.pinned);
+  const blocks = [];
+
+  if (pinnedPosts.length > 0) {
+    const pinnedEntries = pinnedPosts
+      .map((post) => renderArchiveEntry(post, { isPinned: true }))
+      .join("\n");
+    blocks.push(`              <li class="archive-pinned-group">
+                <section class="archive-pinned-card" aria-label="置顶持续更新文章">
+                  <div class="archive-pinned-head">
+                    <span class="archive-pinned-title"><span class="archive-pinned-dot" aria-hidden="true"></span><span>置顶 · 持续更新</span></span>
+                    <span class="archive-year-count archive-pinned-count">${pinnedPosts.length} 篇</span>
+                  </div>
+                  <ol class="archive-timeline archive-pinned-list">
+${pinnedEntries}
+                  </ol>
+                </section>
+              </li>`);
+  }
+
+  if (pinnedPosts.length > 0 && historyPosts.length > 0) {
+    blocks.push(`              <li class="archive-section-label" role="presentation"><span>历史文章</span></li>`);
+  }
+
+  if (historyPosts.length > 0) {
+    blocks.push(
+      ...groupPostsByYear(historyPosts).map(([year, yearPosts]) => {
+        const entries = yearPosts
+          .map((post) => renderArchiveEntry(post))
+          .join("\n");
+        return `              <li class="archive-year-group">
                 <details class="archive-year-disclosure" name="archive-years">
                   <summary class="archive-year-toggle"><span class="archive-year-label">${escapeHtml(year)}</span><span class="archive-year-count">${yearPosts.length} 篇</span><span class="archive-year-chevron" aria-hidden="true"></span></summary>
                   <ol class="archive-timeline">
@@ -178,8 +251,11 @@ ${entries}
                   </ol>
                 </details>
               </li>`;
-    })
-    .join("\n");
+      })
+    );
+  }
+
+  return blocks.join("\n");
 }
 
 function replaceArchiveBlock(indexHtml, archiveHtml) {
@@ -216,8 +292,13 @@ function run() {
     .sort((a, b) => b.localeCompare(a));
 
   const manifest = files.map(buildManifestEntry).sort((a, b) => {
-    if (a.date === b.date) return b.file.localeCompare(a.file);
-    return (b.date || "").localeCompare(a.date || "");
+    if (Boolean(a.pinned) !== Boolean(b.pinned)) {
+      return a.pinned ? -1 : 1;
+    }
+    const dateA = a.pinned ? a.updated || a.date || "" : a.date || "";
+    const dateB = b.pinned ? b.updated || b.date || "" : b.date || "";
+    if (dateA === dateB) return b.file.localeCompare(a.file);
+    return dateB.localeCompare(dateA);
   });
 
   const indexHtml = fs.readFileSync(indexPath, "utf8");

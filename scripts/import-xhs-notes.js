@@ -298,8 +298,8 @@ function renderPostHtml(note, localImages = []) {
     <meta name="theme-color" content="#edf5fc" />
     <title>${title} · Alex Emaire</title>
     <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="../../styles.css?v=20261128-glass" />
-    <link rel="stylesheet" href="../../reading-layout.css?v=20261128-glass" />
+    <link rel="stylesheet" href="../../styles.css?v=20261130-pinned" />
+    <link rel="stylesheet" href="../../reading-layout.css?v=20261130-pinned" />
   </head>
   <body id="top" class="reading-page">
     <div class="headband"></div>
@@ -365,7 +365,7 @@ function renderPostHtml(note, localImages = []) {
     </footer>
 
     <a class="back-to-top is-visible" href="#top" aria-label="返回顶部">↑</a>
-    <script src="../../script.js?v=20261128-glass"></script>
+    <script src="../../script.js?v=20261130-pinned"></script>
   </body>
 </html>`;
 }

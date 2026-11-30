@@ -9,8 +9,8 @@
 ## 写文章（博客模式）
 
 1. 在首页页脚点击圆点入口（提示为“编写文章”）进入 `editor.html`。
-2. 写标题和正文，点击 **保存到本地**（会下载 `.html` 文件）。
-3. 把下载的 `.html` 文件放入项目 `posts/articles/` 目录。
+2. 写标题和正文（长期维护的记录帖可勾选 **设为置顶 · 持续更新文章**），点击 **保存到本地**（会下载 `.html` 文件）。
+3. 把下载的 `.html` 文件放入项目 `posts/articles/` 目录；若通过左侧工具栏 **持续更新已有文章** 载入旧文编辑，保存会沿用原文件名并刷新 `post-updated` 日期，直接覆盖原文件即可。
 4. 按文末“维护验证”更新并检查归档，只提交本次文章、图片和相关生成文件，然后推送。GitHub Actions 部署时也会重新生成归档。
 
 编写过程中可点击 **保存草稿**，下载当前正文的 Markdown 原文（`.md`），保留空行、缩进和 Markdown 标记，不附加标题、日期或标签。文件名使用文章标题，未填写或只有空白时默认为 `无标题.md`，文件名中的不合法字符会替换为短横线。草稿允许正文为空；此操作不会清空编辑区，也不会发布文章。**保存到本地** 仍用于导出可发布的 `.html` 文件。
@@ -205,6 +205,7 @@ NODE_PATH=/tmp/personal-site-security-tests/node_modules node scripts/check-work
 ## 维护静态文章归档
 
 - `index.html` 中 `ARCHIVE:START` 与 `ARCHIVE:END` 之间由 `scripts/generate-posts-manifest.js` 自动生成，不要手动编辑。
+- 带有 `<meta name="post-pinned" content="true" />`（或 `<article data-post-pinned="true">`）的文章会收录进文章栏顶部的常驻“置顶 · 持续更新”列表，按 `post-updated`（未填写时回退为创建日期）倒序排列，不再重复混入下方按年份折叠的历史文章列表。
 - 运行 `node scripts/generate-posts-manifest.js` 会从同一份已排序文章数据同时更新 `posts/posts.json`、首页静态归档与 `assets/tags.json`。
 - 生成器要求恰好一对且顺序正确的标记；标记缺失、重复或颠倒时会在写文件前失败。
 - JavaScript 只增强静态归档的标签筛选。manifest 请求失败时必须保留静态文章链接，不能清空列表。

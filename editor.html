@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#edf5fc" />
     <title>发布文章 · Alex Emaire</title>
     <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="./styles.css?v=20261128-glass" />
+    <link rel="stylesheet" href="./styles.css?v=20261130-pinned" />
   </head>
   <body>
     <div class="headband"></div>
@@ -23,6 +23,13 @@
               <div class="editor-tools" role="group" aria-label="文章工具栏">
                 <button id="insert-image-btn" class="editor-btn secondary" type="button" aria-controls="md-input">插入图片</button>
                 <p class="editor-tool-hint">按文章标题插入图片路径，文件名从 01.jpg 自动递增。</p>
+                <hr class="editor-tool-divider" />
+                <label class="editor-tool-label" for="editor-existing-post">持续更新已有文章</label>
+                <select id="editor-existing-post" class="editor-tool-select" aria-label="选择已有文章继续更新" disabled>
+                  <option value="">正在读取文章列表…</option>
+                </select>
+                <button id="editor-reset-new-btn" class="editor-btn secondary" type="button" hidden>切回新建文章</button>
+                <p id="editor-editing-hint" class="editor-tool-hint">选择置顶或历史文章载入正文，保存时保留原文件名并刷新更新日期。</p>
               </div>
             </aside>
 
@@ -49,6 +56,16 @@ console.log("Hello Markdown");
               <div id="md-preview" class="md-preview" aria-live="polite"></div>
             </section>
           </div>
+
+          <section class="editor-pin-setting" aria-label="文章归档位置">
+            <label class="editor-pin-toggle" for="editor-pinned-input">
+              <input id="editor-pinned-input" type="checkbox" />
+              <span class="editor-pin-copy">
+                <strong>设为置顶 · 持续更新文章</strong>
+                <span>单独展示在首页文章栏顶部的置顶列表中，适合长期维护与持续追加的记录帖。</span>
+              </span>
+            </label>
+          </section>
 
           <section class="editor-tags" aria-labelledby="editor-tags-label">
             <label id="editor-tags-label" for="editor-tag-input">文章标签</label>
@@ -83,6 +100,6 @@ console.log("Hello Markdown");
 
     <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
     <script src="./assets/vendor/dompurify/purify.min.js?v=3.4.17"></script>
-    <script src="./script.js?v=20261128-glass"></script>
+    <script src="./script.js?v=20261130-pinned"></script>
   </body>
 </html>

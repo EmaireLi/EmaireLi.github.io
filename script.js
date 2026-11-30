@@ -189,6 +189,28 @@ function renderPostTags(tags) {
   return `<div class="archive-entry-tags">${tags.map((tag) => `<span class="archive-entry-tag">${escapeHtml(tag)}</span>`).join("")}</div>`;
 }
 
+function renderArchiveItem(post, { isPinned = false } = {}) {
+  const title = escapeHtml(post.title || post.file || "Untitled");
+  const displayDate = escapeHtml((isPinned ? post.updated || post.date : post.date) || "");
+  const createdDate = escapeHtml(post.date || "");
+  const href = `./posts/${encodeURI(post.file)}`;
+  const tags = normalizePostTags(post);
+  const pinnedAttr = isPinned ? ' data-pinned="true"' : "";
+  const timeTitle =
+    isPinned && displayDate
+      ? createdDate && createdDate !== displayDate
+        ? ` title="最近更新 ${displayDate}（创建于 ${createdDate}）"`
+        : ` title="最近更新 ${displayDate}"`
+      : "";
+  return `<li class="archive-entry blog-item"${pinnedAttr}>
+            <time class="archive-entry-date" datetime="${displayDate}"${timeTitle}>${displayDate || "未注明日期"}</time>
+            <div class="archive-entry-main">
+              <a class="item-title archive-entry-title" href="${href}">${title}</a>
+              ${renderPostTags(tags)}
+            </div>
+          </li>`;
+}
+
 function renderTimelineArchive(listEl, posts, activeTag) {
   const filteredPosts = activeTag === "全部" ? posts : posts.filter((post) => normalizePostTags(post).includes(activeTag));
   if (filteredPosts.length === 0) {
@@ -196,47 +218,71 @@ function renderTimelineArchive(listEl, posts, activeTag) {
     return 0;
   }
 
-  listEl.innerHTML = groupPostsByYear(filteredPosts)
-    .map(([year, yearPosts]) => {
-      const entries = yearPosts
-        .map((post) => {
-          const title = escapeHtml(post.title || post.file || "Untitled");
-          const date = escapeHtml(post.date || "");
-          const href = `./posts/${encodeURI(post.file)}`;
-          const tags = normalizePostTags(post);
-          return `<li class="archive-entry blog-item">
-            <time class="archive-entry-date" datetime="${date}">${date || "未注明日期"}</time>
-            <div class="archive-entry-main">
-              <a class="item-title archive-entry-title" href="${href}">${title}</a>
-              ${renderPostTags(tags)}
-            </div>
-          </li>`;
-        })
-        .join("");
-      return `<li class="archive-year-group">
+  const pinnedPosts = filteredPosts.filter((post) => Boolean(post.pinned));
+  const historyPosts = filteredPosts.filter((post) => !post.pinned);
+  const blocks = [];
+
+  if (pinnedPosts.length > 0) {
+    const pinnedEntries = pinnedPosts.map((post) => renderArchiveItem(post, { isPinned: true })).join("");
+    blocks.push(`<li class="archive-pinned-group">
+        <section class="archive-pinned-card" aria-label="置顶持续更新文章">
+          <div class="archive-pinned-head">
+            <span class="archive-pinned-title"><span class="archive-pinned-dot" aria-hidden="true"></span><span>置顶 · 持续更新</span></span>
+            <span class="archive-year-count archive-pinned-count">${pinnedPosts.length} 篇</span>
+          </div>
+          <ol class="archive-timeline archive-pinned-list">${pinnedEntries}</ol>
+        </section>
+      </li>`);
+  }
+
+  if (pinnedPosts.length > 0 && historyPosts.length > 0) {
+    blocks.push(`<li class="archive-section-label" role="presentation"><span>历史文章</span></li>`);
+  }
+
+  if (historyPosts.length > 0) {
+    blocks.push(
+      ...groupPostsByYear(historyPosts).map(([year, yearPosts]) => {
+        const entries = yearPosts.map((post) => renderArchiveItem(post)).join("");
+        return `<li class="archive-year-group">
         <details class="archive-year-disclosure" name="archive-years">
           <summary class="archive-year-toggle"><span class="archive-year-label">${escapeHtml(year)}</span><span class="archive-year-count">${yearPosts.length} 篇</span><span class="archive-year-chevron" aria-hidden="true"></span></summary>
           <ol class="archive-timeline">${entries}</ol>
         </details>
       </li>`;
-    })
-    .join("");
+      })
+    );
+  }
+
+  listEl.innerHTML = blocks.join("");
   return filteredPosts.length;
 }
 
-function renderPostHtml({ title, date, markdownHtml }) {
+function renderPostHtml({ title, date, updatedDate = "", pinned = false, markdownHtml }) {
   const safeTitle = escapeHtml(title);
+  const safeDate = escapeHtml(date);
+  const effectiveUpdated = escapeHtml(updatedDate || date);
+  const pinnedMetaTags = pinned
+    ? `\n    <meta name="post-pinned" content="true" />\n    <meta name="post-updated" content="${effectiveUpdated}" />`
+    : "";
+  const articlePinnedAttr = pinned ? ' data-post-pinned="true"' : "";
+  const metaDateLabel =
+    pinned && effectiveUpdated && effectiveUpdated !== safeDate
+      ? `${safeDate} · 更新于 ${effectiveUpdated}`
+      : safeDate;
+  const metaHtml = pinned
+    ? `<span class="post-pinned-pill">持续更新</span><span>${metaDateLabel}</span>`
+    : safeDate;
   return `<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="${safeTitle}：Alex Emaire 的个人归档文章。" />
-    <meta name="theme-color" content="#edf5fc" />
+    <meta name="theme-color" content="#edf5fc" />${pinnedMetaTags}
     <title>${safeTitle} · Alex Emaire</title>
     <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="../../styles.css?v=20261128-glass" />
-    <link rel="stylesheet" href="../../reading-layout.css?v=20261128-glass" />
+    <link rel="stylesheet" href="../../styles.css?v=20261130-pinned" />
+    <link rel="stylesheet" href="../../reading-layout.css?v=20261130-pinned" />
   </head>
   <body id="top" class="reading-page">
     <div class="headband"></div>
@@ -259,10 +305,10 @@ function renderPostHtml({ title, date, markdownHtml }) {
       </header>
 
       <div class="main-inner page posts-expand">
-        <article class="post-block">
+        <article class="post-block"${articlePinnedAttr}>
           <header class="post-header">
             <h1 class="post-title">${safeTitle}</h1>
-            <div class="post-meta-container">${date}</div>
+            <div class="post-meta-container">${metaHtml}</div>
           </header>
 
           <div class="post-body article-content">
@@ -299,7 +345,7 @@ function renderPostHtml({ title, date, markdownHtml }) {
     </footer>
 
     <a class="back-to-top is-visible" href="#top" aria-label="返回顶部">↑</a>
-    <script src="../../script.js?v=20261128-glass"></script>
+    <script src="../../script.js?v=20261130-pinned"></script>
   </body>
 </html>`;
 }
@@ -552,15 +598,18 @@ function initRevealOnScroll() {
 
   const targets = Array.from(
     document.querySelectorAll(
-      ".home-page .post-body > h1, .home-page .post-body > h2, .home-page .project-list > li, .home-page .archive-year-group, .home-page .archive-entry, .home-page blockquote, .home-page .guestbook"
+      ".home-page .post-body > h1, .home-page .post-body > h2, .home-page .project-list > li, .home-page .archive-pinned-group, .home-page .archive-section-label, .home-page .archive-year-group, .home-page .archive-entry, .home-page blockquote, .home-page .guestbook"
     )
   );
   if (targets.length === 0) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  targets.forEach((target, index) => {
+  let pendingIndex = 0;
+  targets.forEach((target) => {
+    if (target.classList.contains("is-visible")) return;
     target.dataset.reveal = "";
-    target.style.transitionDelay = reducedMotion ? "0ms" : `${Math.min(index * 35, 240)}ms`;
+    target.style.transitionDelay = reducedMotion ? "0ms" : `${Math.min(pendingIndex * 30, 150)}ms`;
+    pendingIndex += 1;
   });
 
   if (reducedMotion || !("IntersectionObserver" in window)) {
@@ -630,12 +679,14 @@ function renderSearchResults(resultsEl, posts, query, basePath) {
   resultsEl.innerHTML = matches
     .map((post) => {
       const title = highlightSearchTerm(post.title || post.file || "Untitled", query);
-      const date = escapeHtml(post.date || "");
+      const dateText = post.pinned
+        ? `持续更新 · ${escapeHtml(post.updated || post.date || "")}`
+        : escapeHtml(post.date || "");
       const excerpt = highlightSearchTerm(makeSearchExcerpt(post, query), query);
       const href = `${basePath}${encodeURI(post.file)}`;
       return `<a class="site-search-result" href="${href}" role="listitem">
         <span class="site-search-result-title">${title}</span>
-        <span class="site-search-result-meta">${date}</span>
+        <span class="site-search-result-meta">${dateText}</span>
         <span class="site-search-result-excerpt">${excerpt}</span>
       </a>`;
     })
@@ -683,6 +734,107 @@ function renderEditorTags(tags) {
   return `<p class="post-tags" hidden>${normalized.map(tag => `<span class="post-tag">#${escapeHtml(tag)}</span>`).join(" ")}</p>`;
 }
 
+function articleHtmlToMarkdown(containerEl) {
+  if (!containerEl) return "";
+
+  const inlineNodesToMd = (nodes) =>
+    Array.from(nodes)
+      .map((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return node.nodeValue || "";
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return "";
+        const tag = node.tagName.toLowerCase();
+        if (tag === "br") return "\n";
+        if (tag === "strong" || tag === "b") return `**${inlineNodesToMd(node.childNodes)}**`;
+        if (tag === "em" || tag === "i") return `*${inlineNodesToMd(node.childNodes)}*`;
+        if (tag === "code") return `\`${node.textContent || ""}\``;
+        if (tag === "a") {
+          const href = node.getAttribute("href") || "";
+          return `[${inlineNodesToMd(node.childNodes)}](${href})`;
+        }
+        if (tag === "img") {
+          const alt = node.getAttribute("alt") || "";
+          const src = node.getAttribute("src") || "";
+          return `![${alt}](${src})`;
+        }
+        if (tag === "span") {
+          if (node.classList.contains("post-captioned-image")) {
+            const img = node.querySelector("img");
+            if (!img) return "";
+            return `![${img.getAttribute("alt") || ""}](${img.getAttribute("src") || ""})`;
+          }
+          const style = node.getAttribute("style");
+          if (style) {
+            return `<span style="${escapeHtml(style)}">${inlineNodesToMd(node.childNodes)}</span>`;
+          }
+          return inlineNodesToMd(node.childNodes);
+        }
+        return inlineNodesToMd(node.childNodes);
+      })
+      .join("");
+
+  const blockToMd = (el) => {
+    const tag = el.tagName.toLowerCase();
+    if (el.classList.contains("post-tags") || el.classList.contains("xhs-tags")) return "";
+    if (/^h[1-6]$/.test(tag)) {
+      const level = Number(tag.slice(1));
+      const text = inlineNodesToMd(el.childNodes).replace(/\s+/g, " ").trim();
+      return text ? `${"#".repeat(level)} ${text}` : "";
+    }
+    if (tag === "p") {
+      return inlineNodesToMd(el.childNodes)
+        .replace(/[ \t]*\n[ \t]*/g, "\n")
+        .trim();
+    }
+    if (tag === "ul") {
+      return Array.from(el.children)
+        .filter((item) => item.tagName.toLowerCase() === "li")
+        .map((item) => `- ${inlineNodesToMd(item.childNodes).replace(/\n+/g, " ").trim()}`)
+        .join("\n");
+    }
+    if (tag === "ol") {
+      return Array.from(el.children)
+        .filter((item) => item.tagName.toLowerCase() === "li")
+        .map((item, index) => `${index + 1}. ${inlineNodesToMd(item.childNodes).replace(/\n+/g, " ").trim()}`)
+        .join("\n");
+    }
+    if (tag === "blockquote") {
+      const inner = Array.from(el.children).length
+        ? Array.from(el.children).map(blockToMd).filter(Boolean).join("\n\n")
+        : inlineNodesToMd(el.childNodes).trim();
+      return inner
+        .split("\n")
+        .map((line) => (line ? `> ${line}` : ">"))
+        .join("\n");
+    }
+    if (tag === "pre") {
+      const codeEl = el.querySelector("code");
+      const langMatch = (codeEl?.className || "").match(/language-([\w-]+)/);
+      const lang = langMatch ? langMatch[1] : "";
+      const code = (codeEl || el).textContent || "";
+      return `\`\`\`${lang}\n${code.replace(/\n$/, "")}\n\`\`\``;
+    }
+    if (tag === "hr") return "---";
+    if (tag === "table") {
+      const rows = Array.from(el.querySelectorAll("tr")).map((tr) =>
+        Array.from(tr.querySelectorAll("th, td")).map((cell) => inlineNodesToMd(cell.childNodes).replace(/\s+/g, " ").trim())
+      );
+      if (rows.length === 0) return "";
+      const header = `| ${rows[0].join(" | ")} |`;
+      const divider = `| ${rows[0].map(() => "---").join(" | ")} |`;
+      const body = rows.slice(1).map((row) => `| ${row.join(" | ")} |`).join("\n");
+      return [header, divider, body].filter(Boolean).join("\n");
+    }
+    return inlineNodesToMd(el.childNodes).trim();
+  };
+
+  return Array.from(containerEl.children)
+    .map(blockToMd)
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 function initEditorPage() {
   const mdInput = document.getElementById("md-input");
   const mdPreview = document.getElementById("md-preview");
@@ -691,8 +843,15 @@ function initEditorPage() {
   const saveLocalBtn = document.getElementById("save-local-btn");
   const cancelEditorBtn = document.getElementById("cancel-editor-btn");
   const statusEl = document.getElementById("save-status");
+  const pinnedInput = document.getElementById("editor-pinned-input");
+  const existingPostSelect = document.getElementById("editor-existing-post");
+  const resetNewBtn = document.getElementById("editor-reset-new-btn");
+  const editingHintEl = document.getElementById("editor-editing-hint");
 
   if (!mdInput || !mdPreview || !mdTitleInput || !saveLocalBtn || !cancelEditorBtn) return;
+
+  const initialDraftValue = mdInput.value;
+  let editingSource = null;
 
   const selectedTags = [];
   const tagInput = document.getElementById("editor-tag-input");
@@ -770,6 +929,99 @@ function initEditorPage() {
   renderPreview();
 
   let imageNumber = 0;
+  const loadExistingArticle = async (postMeta) => {
+    if (!postMeta || !postMeta.file) return;
+    try {
+      const res = await fetch(`./posts/${encodeURI(postMeta.file)}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const title = (doc.querySelector(".post-title, h1")?.textContent || postMeta.title || "").trim();
+      const bodyEl = doc.querySelector(".article-content, .post-body");
+      const markdown = articleHtmlToMarkdown(bodyEl);
+      const isPinned =
+        Boolean(postMeta.pinned) ||
+        doc.querySelector('meta[name="post-pinned"]')?.getAttribute("content") === "true" ||
+        doc.querySelector("article[data-post-pinned='true']") !== null;
+      const parsedTags = Array.from(doc.querySelectorAll(".post-tag, .xhs-tag")).map((el) => el.textContent || "");
+      const initialTags = normalizePostTags({ tags: parsedTags.length ? parsedTags : postMeta.tags || [] });
+      const fileBase = postMeta.file.split("/").pop().replace(/\.html$/i, "");
+
+      editingSource = {
+        file: postMeta.file,
+        baseName: fileBase,
+        date: postMeta.date || (fileBase.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] || "",
+      };
+      imageNumber = 0;
+      mdTitleInput.value = title;
+      mdInput.value = markdown;
+      if (pinnedInput) pinnedInput.checked = isPinned;
+      selectedTags.splice(0, selectedTags.length, ...initialTags);
+      renderSelectedTags();
+      if (resetNewBtn) resetNewBtn.hidden = false;
+      if (editingHintEl) {
+        editingHintEl.textContent = `正在更新：${editingSource.baseName}.html（保存时沿用原文件名并刷新更新日期）`;
+      }
+      if (statusEl) {
+        statusEl.textContent = `已载入《${title}》，可直接追加内容后点击“保存到本地”。`;
+      }
+    } catch (_error) {
+      if (statusEl) {
+        statusEl.textContent = "读取已有文章失败，请确认本地静态服务已启动。";
+      }
+    }
+  };
+
+  if (existingPostSelect) {
+    fetchPosts("./posts/posts.json")
+      .then((posts) => {
+        const editablePosts = posts.filter((post) => post && typeof post.file === "string" && post.file.startsWith("articles/"));
+        existingPostSelect.replaceChildren(
+          new Option(editablePosts.length ? "选择文章继续更新…" : "暂无可更新文章", "")
+        );
+        editablePosts.forEach((post) => {
+          const prefix = post.pinned ? "★ [持续更新] " : "";
+          existingPostSelect.add(new Option(`${prefix}${post.title || post.file}`, post.file));
+        });
+        existingPostSelect.disabled = editablePosts.length === 0;
+
+        const editParam = new URLSearchParams(window.location.search).get("edit");
+        if (editParam) {
+          const target = editablePosts.find((post) => post.file === editParam);
+          if (target) {
+            existingPostSelect.value = target.file;
+            loadExistingArticle(target);
+          }
+        }
+
+        existingPostSelect.addEventListener("change", () => {
+          const target = editablePosts.find((post) => post.file === existingPostSelect.value);
+          if (target) loadExistingArticle(target);
+        });
+      })
+      .catch(() => {
+        existingPostSelect.replaceChildren(new Option("文章列表暂不可用", ""));
+      });
+  }
+
+  resetNewBtn?.addEventListener("click", () => {
+    editingSource = null;
+    imageNumber = 0;
+    if (existingPostSelect) existingPostSelect.value = "";
+    mdTitleInput.value = "";
+    mdInput.value = initialDraftValue;
+    if (pinnedInput) pinnedInput.checked = false;
+    selectedTags.splice(0, selectedTags.length);
+    renderSelectedTags();
+    resetNewBtn.hidden = true;
+    if (editingHintEl) {
+      editingHintEl.textContent = "选择置顶或历史文章载入正文，保存时保留原文件名并刷新更新日期。";
+    }
+    if (statusEl) {
+      statusEl.textContent = "已切回新建文章模式。";
+    }
+  });
+
   document.getElementById("insert-image-btn").addEventListener("click", () => {
     const start = mdInput.selectionStart;
     const end = mdInput.selectionEnd;
@@ -807,20 +1059,25 @@ function initEditorPage() {
       return;
     }
 
-    const date = new Date().toISOString().slice(0, 10);
+    const today = new Date().toISOString().slice(0, 10);
+    const isPinned = Boolean(pinnedInput?.checked);
     addTag(tagInput.value);
-    const slug = slugify(title);
-    const baseName = `${date}-${slug}`;
+    const createdDate = editingSource?.date || today;
+    const baseName = editingSource?.baseName || `${createdDate}-${slugify(title)}`;
     const html = renderPostHtml({
       title,
-      date,
+      date: createdDate,
+      updatedDate: today,
+      pinned: isPinned,
       markdownHtml: renderMarkdownToHtml(markdown) + renderEditorTags(selectedTags),
     });
 
     downloadTextFile(`${baseName}.html`, html, "text/html;charset=utf-8");
 
     if (statusEl) {
-      statusEl.textContent = `已保存 ${baseName}.html，请放入 posts/articles/ 后提交发布。`;
+      statusEl.textContent = editingSource
+        ? `已保存更新版 ${baseName}.html，覆盖放入 posts/articles/ 后更新归档即可。`
+        : `已保存 ${baseName}.html，请放入 posts/articles/ 后提交发布。`;
     }
   });
 
