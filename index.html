@@ -180,6 +180,25 @@
             <ul class="project-list project-case-list">
               <li class="project-card">
                 <div class="project-card-head">
+                  <h3><a href="./projects/anime-photography-vk.html">AnimePhotography-vk · 二次元虚拟摄影棚</a></h3>
+                </div>
+                <p class="project-card-summary">基于 Vulkan 1.3 与 C++20 构建的桌面端二次元虚拟摄影棚，集成跨代 VRM 角色与弹簧骨物理、番剧级面部着色、实时 3D Gaussian Splatting 实景合成与胶片级光学后处理导出管线。</p>
+                <dl class="project-card-meta">
+                  <div>
+                    <dt>技术栈</dt>
+                    <dd>Vulkan 1.3, C++20, Slang, SDL3, Dear ImGui, VMA, 3D Gaussian Splatting, VRM 0.x / 1.0, FFmpeg, CMake</dd>
+                  </div>
+                </dl>
+                <ul class="project-note-list">
+                  <li>实现 VRM 0.x/1.0 骨骼蒙皮与 60 Hz 弹簧骨模拟、D32 刘海柔影与透眉着色，以及 Compute 基数排序驱动的实时 3DGS 实景遮挡与 SH + GGX 六面环境探针。</li>
+                  <li>串联 GTAO 接触遮蔽、多形状散景景深、五级辉光、.cube 3D LUT 调色与 Mitchell–Netravali 超采样，支持高清 PNG 静帧与五种运镜 H.264 短片确定性导出。</li>
+                </ul>
+                <div class="project-card-actions">
+                  <a class="btn" href="./projects/anime-photography-vk.html">查看详情</a>
+                </div>
+              </li>
+              <li class="project-card">
+                <div class="project-card-head">
                   <h3><a href="./projects/lingshan.html">智游灵山 · 景区数字人导览</a></h3>
                 </div>
                 <p class="project-card-summary">面向灵山胜境的多端 AI 数字人导览与景区运营管理系统，串联实时问答、多模态识景、VR 全景漫游与个性化路线定制。</p>
@@ -218,18 +237,18 @@
               </li>
               <li class="project-card">
                 <div class="project-card-head">
-                  <h3><a href="./projects/yomii.html">Yomii · 日语学习助手</a></h3>
+                  <h3><a href="./projects/yomii.html">Yomii（よみい）</a></h3>
                 </div>
-                <p class="project-card-summary">一个桌面化日语学习应用，覆盖查词、背单词、分级测试和作文评测四条主链路。</p>
+                <p class="project-card-summary">全栈日语学习桌面应用：集成 10,000+ JLPT 分频词库检索、SRS 间隔重复背词、分级能力测评与 Qwen3-1.7B QLoRA 双模型 AI 作文批改（Vue 3 + Electron + FastAPI + Docker）。</p>
                 <dl class="project-card-meta">
                   <div>
                     <dt>技术栈</dt>
-                    <dd>Vue 3, TypeScript, Electron, FastAPI, SQLModel, SQLite, MySQL</dd>
+                    <dd>Vue 3, TypeScript, Electron, Element Plus, FastAPI, SQLModel, MySQL, SQLite, Qwen3-1.7B, QLoRA, DeepSeek API, Docker Compose</dd>
                   </div>
                 </dl>
                 <ul class="project-note-list">
-                  <li>把查词、收藏、复习、测试和写作反馈连接成一条学习路径。</li>
-                  <li>区分静态词典数据与用户行为记录，并兼顾网页和桌面端运行。</li>
+                  <li>内置 10,171 词 JLPT 八档分频词库（SQLite）与 MySQL 8 用户行为库读写分离，串联多字段检索、全键盘 SRS 背词与动态能力画像。</li>
+                  <li>基于 Qwen3-1.7B 完成评分与修订双任务 4-bit QLoRA 微调与 BNB NF4 独立量化，结合规则增强与 DeepSeek API 二次复评择优，支持 Electron 跨端打包与 Docker Compose 五容器编排。</li>
                 </ul>
                 <div class="project-card-actions">
                   <a class="btn" href="./projects/yomii.html">查看详情</a>
@@ -277,7 +296,7 @@
                 <span class="site-state-item-name">文章</span>
               </a>
               <a class="site-state-item" href="#projects">
-                <span class="site-state-item-count">3</span>
+                <span class="site-state-item-count">4</span>
                 <span class="site-state-item-name">项目</span>
               </a>
             </nav>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AnimePhotography-vk 项目记录：基于 Vulkan 1.3、C++20、SDL3、Dear ImGui 与 Slang 构建的二次元虚拟摄影棚，支持跨代 VRM 0.x/1.0、实时 3D Gaussian Splatting、六面环境探针、番剧面部着色与 3D LUT 胶片成片导出。" />
+    <meta name="theme-color" content="#e6e7e9" />
+    <title>AnimePhotography-vk 项目记录 · Alex Emaire</title>
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="stylesheet" href="./projects.css?v=20261203b" />
+  </head>
+  <body id="top">
+    <header class="project-topbar" aria-label="Site header">
+      <div class="project-topbar-inner">
+        <div class="project-breadcrumb">
+          <a class="brand" href="../index.html" rel="start">Alex Emaire</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a href="../index.html#projects">项目记录</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current">AnimePhotography-vk</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <ul class="main-menu menu">
+            <li class="menu-item"><a href="../index.html#blog">文章</a></li>
+            <li class="menu-item"><a href="../index.html#projects">项目</a></li>
+            <li class="menu-item"><a href="../photos/">摄影</a></li>
+            <li class="menu-item"><a href="../index.html#about">关于</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main project-workspace">
+      <div class="column project-rail">
+        <section class="site-search-card" data-site-search data-posts-src="../posts/posts.json" data-post-base="../posts/" aria-label="Site search">
+          <label class="site-search-label" for="site-search-input">搜索</label>
+          <div class="site-search-control">
+            <span class="site-search-icon" aria-hidden="true"></span>
+            <input id="site-search-input" class="site-search-input" type="search" placeholder="搜索文章" autocomplete="off" />
+          </div>
+          <p class="site-search-status" data-search-status>输入关键词搜索全站文章</p>
+          <div class="site-search-results" data-search-results role="list"></div>
+        </section>
+
+        <aside class="sidebar" aria-label="Project overview">
+          <div class="sidebar-inner">
+            <div class="site-author">
+              <p class="site-author-name">AnimePhotography-vk</p>
+              <p class="site-description">Vulkan 1.3 二次元虚拟摄影棚</p>
+            </div>
+            <nav class="case-study-nav" aria-label="项目记录章节"></nav>
+          </div>
+        </aside>
+      </div>
+
+      <div class="main-inner page posts-expand">
+        <article class="post-block">
+          <header class="post-header project-detail-header">
+            <div class="project-detail-heading">
+              <h1 class="post-title">AnimePhotography-vk</h1>
+              <div class="post-meta-container">实时渲染与图形工具 · Vulkan 1.3 + C++20 + Slang · MIT License</div>
+            </div>
+            <div class="project-detail-actions">
+              <a class="project-repo-link" href="https://github.com/EmaireLi/AnimePhotography-vk" target="_blank" rel="noreferrer">Github</a>
+            </div>
+          </header>
+
+          <div class="post-body article-content case-study">
+            <p class="case-lead">
+              AnimePhotography-vk（Anime Photography Studio）是一个基于 Vulkan 1.3、C++20、SDL3、Dear ImGui 与 Slang 构建的桌面端二次元虚拟摄影棚。系统将跨代 VRM 0.x / 1.0 角色加载与 60 Hz 弹簧骨物理、番剧级刘海投影与透眉着色、实时 3D Gaussian Splatting（3DGS）实景合成与六面环境探针，以及物理景深、多级辉光、Adobe .cube 3D LUT 胶片调色、超采样 PNG 静帧与 FFmpeg H.264 动态短片导出整合在同一套零遮挡校准舞台工作台中。
+            </p>
+
+            <ul class="project-tech-tags" aria-label="技术栈标签">
+              <li>Vulkan 1.3</li>
+              <li>C++20</li>
+              <li>Slang</li>
+              <li>SDL3</li>
+              <li>Dear ImGui</li>
+              <li>VMA</li>
+              <li>3D Gaussian Splatting</li>
+              <li>VRM 0.x / 1.0</li>
+              <li>cgltf</li>
+              <li>FFmpeg H.264</li>
+              <li>CMake / Ninja</li>
+              <li>CTest</li>
+            </ul>
+
+            <div class="case-facts" aria-label="项目概况">
+              <div>
+                <span>角色与番剧着色</span>
+                <strong>VRM 0.x / 1.0 跨代解析 · 60 Hz 弹簧骨 · D32 刘海柔影、透刘海眉毛与蜜桃轮廓透光</strong>
+              </div>
+              <div>
+                <span>3DGS 实景与光学管线</span>
+                <strong>Compute 8 趟基数排序（上限 150 万点）· SH + GGX 六面探针 · GTAO / 散景景深 / 3D LUT</strong>
+              </div>
+              <div>
+                <span>工程验证与开源协议</span>
+                <strong>RTX 4060 / Iris Xe 双卡 0 同步校验错误 · 13/13 CTest 回归 · 确定性导出 · MIT License</strong>
+              </div>
+            </div>
+
+            <h2 id="highlights">核心渲染管线与技术特性</h2>
+            <ul>
+              <li>
+                <strong>跨代 VRM 0.x / 1.0 资产管线与弹簧骨动力学：</strong>支持拖放或文件导入内嵌贴图二进制 VRM 模型，统一两代标准的人形骨骼基变换、MToon / glTF 线性材质因子、17 关节三轴旋转微调、左右手 5 种手势与镜像、12 通道表情混合及足底接地校正；在途帧独享可写骨骼 SSBO，法线贴图独立走 <code>UNORM</code> 线性采样；60 Hz 弹簧骨支持风力、风向与阵风相位控制，并可按 <code>Space</code> 定格瞬间姿态继续绕机位调光。
+              </li>
+              <li>
+                <strong>番剧级面部着色与接触遮蔽（GTAO）：</strong>头发按完整蒙皮、表情与发丝透明裁剪写入独立全尺寸 <code>D32</code> 深度缓冲，面部皮肤沿主光方向五点采样按米制深度差衰减暖影，眉毛在透明队列后依发丝覆盖深度与朝向控制透显，并叠加侧逆光蜜桃色透光与动态半程向量眼神光；半分辨率 <code>R16</code> 双切面地平线搜索 GTAO 经深度双边滤波保边上采样后注入淡紫暖调接触阴影（亮部与暖色肤色自动降权）。
+              </li>
+              <li>
+                <strong>实时 3D Gaussian Splatting 与六面环境探针：</strong>兼容 INRIA / Polycam / Luma / Nerfstudio / Postshot 标准高斯 PLY（上限 150 万点），通过 Compute 着色器计算三维椭球视空间透视雅可比与二维协方差，经 8 趟 4-bit 稳定基数排序驱动六顶点间接实例绘制；采用无 Stencil 的 <code>D32_SFLOAT</code> 核心深度与 <code>R32G32_SFLOAT</code> 加权期望深度回填，打通角色与实景前后景遮挡、点击测焦及景深虚化；角色胸前 <code>128 × 128</code> 六面探针独立捕获 3DGS 与 HDRI 环境，卷积 9 阶球谐漫反射辐照度与 5 级 GGX 粗糙度预过滤高光。
+              </li>
+              <li>
+                <strong>物理光学后处理、抗锯齿与确定性导出：</strong>支持 1×/2×/4×/8× MSAA（裁剪材质启用 Alpha-to-Coverage 与归一化 Karis 权重解析）与 12 步 FXAA；后处理串联圆形/六边形（32 样本）与心形（96 样本）光圈防渗色景深、1/2 至 1/32 五级辉光、ACES 色调映射及 17³/33³/65³ <code>.cube</code> 三维 LUT 调色；静帧支持 1×/1.5×/2× 线性光 Mitchell–Netravali 超采样 PNG 输出，动态短片按独立 60 Hz 固定物理步配合 <code>live / dolly / orbit / crane / turntable</code> 五种运镜经匿名管道提交 FFmpeg（<code>libx264</code>、<code>CRF 17</code>、<code>yuv420p</code>）编码 MP4（缺失 FFmpeg 自动回退 PNG 序列帧）。
+              </li>
+              <li>
+                <strong>Calibrated Stage 校准工作台与 sRGB 色彩修正：</strong>采用集中式设计令牌（<code>studio_tokens.h</code>）与交换链 <code>sRGB → Linear</code> 片元着色修正（<code>imgui_srgb.slang</code>）消除双重 Gamma 偏色；中性冷石墨色阶避免干扰角色肤色与 LUT 调色判断，内置实时 64 档亮度直方图、调色前后 <code>A/B</code> 分屏竖线、合焦青绿峰值（<code>P</code>）、高 DPI 多语种排版与 64 步参数撤销/重做。
+              </li>
+            </ul>
+
+            <h2 id="showcase">工作台界面预览</h2>
+            <p>
+              预览画幅严格限定在顶栏命令条、左侧矢量工具轨、右侧六页检视器与底部 12 帧胶卷带围成的零遮挡安全区内，编辑器辅助层与离线成片绘制入口解耦。
+            </p>
+
+            <h3>1. 零遮挡校准舞台与番剧着色检视器</h3>
+            <p>
+              主工作台顶部集成拍摄方案切换、撤销/重做、实时/定格状态、帧率与实际 MSAA 遥测以及 <code>导出 PNG (F12)</code> 主入口；右侧「角色」页签集中管理 VRM 模型切换、姿势手势、关节微调以及刘海柔影、透刘海眉毛、皮肤透光、动态眼神光与描边参数，底部胶卷带按时间展示最近导出的实拍样片。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/anime-photography-vk/studio_main_1080p.png" target="_blank" rel="noopener" aria-label="查看原图：1. 零遮挡校准舞台与番剧着色检视器">
+                <img src="../assets/projects/anime-photography-vk/studio_main_1080p.png" alt="AnimePhotography-vk 1080p 主界面：展示中央角色校准舞台、顶栏光学遥测、右侧角色与番剧着色参数面板以及底部 12 张成片胶卷带。" width="1920" height="1080" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">1920 × 1080 校准舞台主界面：安全区取景、番剧着色控制面板与底部历史成片胶卷带。</figcaption>
+            </figure>
+
+            <h3>2. 三点棚拍布光与面光源投影控制</h3>
+            <p>
+              「布光」页签内置均衡棚拍等预设，支持独立调节主光、补光与轮廓光的 RGB 颜色、光照强度、方位角、仰角、距离与目标高度，并控制主光面光源宽高与阴影投射开关；配合左上工具栏 <code>W / E</code> 操纵轴可在三维视口内直观拖曳灯位。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/anime-photography-vk/studio_lighting.png" target="_blank" rel="noopener" aria-label="查看原图：2. 三点棚拍布光与面光源投影控制">
+                <img src="../assets/projects/anime-photography-vk/studio_lighting.png" alt="AnimePhotography-vk 三点布光面板：展示主光、补光、轮廓光切换，RGB 色值、方位角与仰角滑块以及投影光源尺寸控制。" width="1440" height="900" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">三点布光检视器：主光 / 补光 / 轮廓光独立球面坐标调节与面光源柔和投影。</figcaption>
+            </figure>
+
+            <h3>3. 胶片 3D LUT 调色与实时曝光直方图</h3>
+            <p>
+              「调色」页签顶部以在途帧 Fence 异步回读维护 64 档亮度分布直方图，支持勾选「调色前后 A/B」在取景器内拖动分割线实时比对基础色调映射与最终成片，并集中调整 <code>.cube</code> 胶片 LUT 查表强度、曝光 EV、色温 K、对比度、暗角、五级辉光、散景光圈形状与抗锯齿档位。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/anime-photography-vk/studio_color_grading.png" target="_blank" rel="noopener" aria-label="查看原图：3. 胶片 3D LUT 调色与实时曝光直方图">
+                <img src="../assets/projects/anime-photography-vk/studio_color_grading.png" alt="AnimePhotography-vk 调色与光学面板：顶部显示蓝色 64 档实时曝光直方图，下方列出富士日光 .cube LUT、曝光 EV、色温 6500K 与暗角控制。" width="1280" height="800" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">调色与光学面板：64 档异步曝光直方图、A/B 分屏对照与 Adobe .cube 三维 LUT 色彩分级。</figcaption>
+            </figure>
+
+            <h3>4. 多运镜动态短片渲染与 FFmpeg 管道编码</h3>
+            <p>
+              发起动态短片导出后，系统以独立动画时钟与离屏帧缓冲逐帧执行完整摄影后处理（自动剥离网格线、骨骼点等编辑器辅助层），实时汇报已渲染帧数与百分比，支持中途按 <code>Esc</code> 取消并自动清理未完成临时文件。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/anime-photography-vk/studio_clip_export.png" target="_blank" rel="noopener" aria-label="查看原图：4. 动态短片导出进度弹窗">
+                <img src="../assets/projects/anime-photography-vk/studio_clip_export.png" alt="AnimePhotography-vk 动态短片导出界面：中央模态框显示第 27 / 90 帧（30%）渲染进度、输出文件名 clip_0001.mp4 与取消按钮。" width="1280" height="800" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">动态短片离线渲染：60 Hz 确定性物理步进、实时帧进度追踪与 FFmpeg H.264 匿名管道编码。</figcaption>
+            </figure>
+
+            <h3>5. Tab 一键切入 100% 纯净取景模式</h3>
+            <p>
+              审片或构图微调时按下 <code>Tab</code> 即可隐藏全部工作台面板与视口辅助标记，仅保留信箱黑边与纯净成片画幅，仍可继续使用鼠标环绕推拉相机、点击画面测焦锁焦或按 <code>F12</code> 直接按下快门。
+            </p>
+            <figure class="post-captioned-image">
+              <a href="../assets/projects/anime-photography-vk/studio_viewfinder.png" target="_blank" rel="noopener" aria-label="查看原图：5. 纯净取景模式">
+                <img src="../assets/projects/anime-photography-vk/studio_viewfinder.png" alt="AnimePhotography-vk 纯净取景模式：隐藏全部 UI 面板与辅助线后全屏展示成片画幅与角色光影。" width="1280" height="800" loading="lazy" decoding="async" />
+              </a>
+              <figcaption class="post-image-caption">纯净取景视图（Tab 切换）：隐藏全部 HUD 与操纵器，按最终成片色彩与画幅直接审片。</figcaption>
+            </figure>
+
+            <h2 id="benchmarks">双显卡实测与确定性验证</h2>
+            <p>
+              工程在开启 Vulkan 同步验证（<code>VK_LAYER_VALIDATE_SYNC=1</code>）的 Debug 干净构建下，针对独显 <code>RTX 4060 Laptop</code> 与核显 <code>Intel Iris Xe</code> 完成跨卡验证：两块显卡在 1×–8× MSAA 动态切换、2× SSAA（内部 <code>2880 × 3600</code> 滤波输出 <code>1440 × 1800</code>）、3DGS 场景热切换及短片导出全链路中同步与校验错误均为 <code>0</code>；同一 GPU 跨进程重复导出的 PNG 与 MP4 均逐字节 SHA-256 一致，13 项 CTest 自动化测试全部通过。
+            </p>
+
+            <h3>1080p 棚拍多采样抗锯齿帧时（Debug + 同步验证开启）</h3>
+            <div class="spec-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>GPU 设备</th>
+                    <th class="num">1× MSAA</th>
+                    <th class="num">2× MSAA</th>
+                    <th class="num">4× MSAA</th>
+                    <th class="num">8× MSAA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>RTX 4060 Laptop</strong></td>
+                    <td class="num">4.89 ms</td>
+                    <td class="num">5.86 ms</td>
+                    <td class="num">4.98 ms</td>
+                    <td class="num">4.88 ms</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Intel Iris Xe</strong></td>
+                    <td class="num">17.52 ms</td>
+                    <td class="num">23.53 ms</td>
+                    <td class="num">27.39 ms</td>
+                    <td class="num">41.91 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>1920 × 1080 全画幅移动机位 3DGS 实景帧时（含每帧重排、角色、Bloom、LUT 与景深）</h3>
+            <div class="spec-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>GPU 设备</th>
+                    <th class="num">MSAA</th>
+                    <th class="num">52,097 点 平均 / P95</th>
+                    <th class="num">52k FPS</th>
+                    <th class="num">300,000 点 平均 / P95</th>
+                    <th class="num">300k FPS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>RTX 4060 Laptop</strong></td>
+                    <td class="num">2×</td>
+                    <td class="num">6.20 / 7.68 ms</td>
+                    <td class="num">161.3</td>
+                    <td class="num">8.40 / 10.20 ms</td>
+                    <td class="num">119.0</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Intel Iris Xe</strong></td>
+                    <td class="num">2×</td>
+                    <td class="num">39.07 / 72.50 ms</td>
+                    <td class="num">25.6</td>
+                    <td class="num">49.30 / 51.19 ms</td>
+                    <td class="num">20.3</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Intel Iris Xe</strong></td>
+                    <td class="num">1×</td>
+                    <td class="num">22.83 / 43.96 ms</td>
+                    <td class="num">43.8</td>
+                    <td class="num">26.91 / 28.29 ms</td>
+                    <td class="num">37.2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="implementation">模块架构与构建说明</h2>
+            <p>
+              代码库按「Vulkan 渲染与编辑器宿主层（<code>src/app/</code>）+ 平台无关摄影与几何数据层（<code>src/studio/</code>）+ Slang 着色器与内置摄影资产（<code>assets/</code>）」分层组织，并通过 CMake <code>FetchContent</code> 锁定 Dear ImGui、nlohmann/json、cgltf 与 stb 版本以保证构建可复现。
+            </p>
+            <pre><code class="language-text">AnimePhotography-vk/
+├── assets/                      # Slang 着色器与内置摄影资产
+│   ├── character/               # 内置 CC0 示例角色 AvatarSample_1.vrm
+│   ├── hdri/                    # 黄昏天台 / 蓝调都市 / 柔光棚 .hdr 全景贴图
+│   ├── luts/                    # 富士日光 / 柯达暖金 / 霓虹夜景 / 番剧柔粉 .cube LUT
+│   ├── shots/                   # 01–15 号内置棚拍、HDRI 与 3DGS 镜头方案 JSON
+│   ├── splats/                  # 樱花参道（52k）与傍晚露台（64k）3DGS .ply 实景
+│   └── *.slang                  # 角色/番剧着色、阴影、描边、3DGS 投影渲染、探针、后处理与 ImGui sRGB 着色器
+├── src/
+│   ├── main.cpp                 # CLI 参数、事件循环、离屏截图/导出与基准测试入口
+│   ├── app/                     # Vulkan 上下文、渲染与 3DGS 管线、六面探针、短片管道及校准工作台 UI
+│   └── studio/                  # VRM 0.x/1.0 加载、弹簧骨、3DGS 解析、运镜轨迹、LUT 读取与镜头状态序列化
+├── tests/                       # CTest 回归套件（角色探针、3DGS 校验、镜头状态兼容、UI 令牌布局）
+├── tools/                       # VRM1 转换及 HDRI / LUT / 3DGS 测试资产离线生成脚本
+└── CMakeLists.txt               # CMake 3.25+ / C++20 / LunarG Vulkan SDK 构建配置</code></pre>
+
+            <h3>构建与命令行验证</h3>
+            <pre><code class="language-powershell"># Windows MSVC x64 + Ninja + LunarG Vulkan SDK 构建与回归测试
+cmake -S . -B build-ninja -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-ninja
+ctest --test-dir build-ninja --output-on-failure
+
+# 启动交互式虚拟摄影棚，或通过 CLI 静默渲染内置方案与动态短片
+.\build-ninja\AnimePhotographyStudio.exe
+.\build-ninja\AnimePhotographyStudio.exe --shot assets/shots/15_splat_probe_cinema.json --export build-ninja/exports/showcase_15_splat_probe.png
+.\build-ninja\AnimePhotographyStudio.exe --shot assets/shots/09_splat_sakura_path.json --export-clip build-ninja/exports/showcase_14_sakura_orbit.mp4 --clip-preset orbit --clip-seconds 3 --clip-fps 30 --clip-short-edge 960</code></pre>
+
+            <h3>仓库入口</h3>
+            <ul>
+              <li><a href="https://github.com/EmaireLi/AnimePhotography-vk" target="_blank" rel="noreferrer">GitHub 仓库主页（EmaireLi/AnimePhotography-vk）</a></li>
+              <li><a href="https://github.com/EmaireLi/AnimePhotography-vk/blob/main/README.md" target="_blank" rel="noreferrer">完整技术文档与版本验收记录（README.md）</a></li>
+              <li><a href="https://github.com/EmaireLi/AnimePhotography-vk/blob/main/LICENSE" target="_blank" rel="noreferrer">开源许可证（MIT License）</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>© <span id="year"></span> Alex</span>
+        <span class="footer-dot">•</span>
+        <span><a href="../index.html#projects">返回项目</a></span>
+      </div>
+    </footer>
+
+    <a class="back-to-top is-visible" href="#top" aria-label="返回顶部">↑</a>
+    <script src="../script.js?v=20261130-pinned"></script>
+  </body>
+</html>

@@ -406,6 +406,35 @@ a {
   flex: 1 1 280px;
 }
 
+.project-detail-heading.has-logo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.project-logo-plate {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding: 4px;
+  border: var(--border-w) solid var(--rule);
+  background: #fafcfe;
+  box-shadow: 3px 3px 0 var(--shadow-color);
+}
+
+.project-logo-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-detail-title-group {
+  min-width: 0;
+}
+
 .post-title {
   margin: 0;
   color: var(--ink);
@@ -480,6 +509,29 @@ a {
   color: var(--ink);
   font-size: 1.0625rem;
   line-height: 1.85;
+}
+
+.article-content .project-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.article-content .project-tech-tags li {
+  margin: 0;
+  padding: 3px 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--well);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .case-facts {
@@ -629,6 +681,56 @@ a {
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.86em;
+}
+
+.spec-table-wrap {
+  margin: 16px 0 28px;
+  border: var(--border-w) solid var(--rule);
+  background: var(--well);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  overflow-x: auto;
+}
+
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.article-content th,
+.article-content td {
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--rule);
+  border-right: 1px solid var(--rule-soft);
+  text-align: left;
+}
+
+.article-content th:last-child,
+.article-content td:last-child {
+  border-right: none;
+}
+
+.article-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.article-content thead th {
+  background: var(--plate-head-2);
+  color: var(--plate-head-2-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.article-content td.num,
+.article-content th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 /* Code Tour & Verification Grids */
@@ -841,6 +943,11 @@ a {
 
   .post-block {
     padding: 24px 18px;
+  }
+
+  .project-logo-plate {
+    width: 60px;
+    height: 60px;
   }
 
   .case-facts {
