@@ -29,6 +29,7 @@ try {
   fs.unlinkSync(path.join(root, 'posts/articles/2026-10-14-empty.html'));
   assert(entries.find(p => p.file.startsWith('xhs/')).tags.includes('小红书'));
   assert(!entries.find(p => p.file.startsWith('articles/')).tags.includes('小红书'));
+  fs.copyFileSync(path.resolve('archive-core.js'), path.join(root, 'archive-core.js'));
   fs.copyFileSync(generator, path.join(root, 'scripts/generate-posts-manifest.js'));
   write('notes.json', JSON.stringify([{ title: '无来源前缀', date: '2026-10-15', content: '无来源前缀\n这是一段用于验证导入流程的文章正文，包含足够长度并保留原始内容。\n2026-10-15' }]));
   for (let i = 0; i < 2; i++) execFileSync(process.execPath, [importer, 'notes.json'], { cwd: root });

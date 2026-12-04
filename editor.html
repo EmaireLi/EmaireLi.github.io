@@ -3,11 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="description" content="个人归档文章编辑器，支持 Markdown 实时预览、标签管理与静态 HTML 导出。" />
     <meta name="theme-color" content="#edf5fc" />
     <title>发布文章 · Alex Emaire</title>
     <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="./styles.css?v=20261130-pinned" />
+    <link rel="stylesheet" href="./styles.css?v=20261204" />
   </head>
   <body>
     <div class="headband"></div>
@@ -21,8 +23,11 @@
             <aside class="editor-pane editor-pane-left">
               <p class="editor-pane-title">工具栏</p>
               <div class="editor-tools" role="group" aria-label="文章工具栏">
-                <button id="insert-image-btn" class="editor-btn secondary" type="button" aria-controls="md-input">插入图片</button>
-                <p class="editor-tool-hint">按文章标题插入图片路径，文件名从 01.jpg 自动递增。</p>
+                <button id="upload-image-btn" class="editor-btn" type="button" aria-controls="md-input">添加压缩配图</button>
+                <input id="editor-image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+                <button id="insert-image-btn" class="editor-btn secondary" type="button" aria-controls="md-input">仅插图片路径</button>
+                <p class="editor-tool-hint">按文章标题自动编号为 01.jpg；支持在正文区直接粘贴截图或拖入照片，自动压缩去隐私并实时预览。</p>
+                <ul id="editor-image-queue" class="editor-image-queue" aria-live="polite" hidden></ul>
                 <hr class="editor-tool-divider" />
                 <label class="editor-tool-label" for="editor-existing-post">持续更新已有文章</label>
                 <select id="editor-existing-post" class="editor-tool-select" aria-label="选择已有文章继续更新" disabled>
@@ -65,6 +70,11 @@ console.log("Hello Markdown");
                 <span>单独展示在首页文章栏顶部的置顶列表中，适合长期维护与持续追加的记录帖。</span>
               </span>
             </label>
+            <div id="editor-changelog-field" class="editor-changelog-field" hidden>
+              <label class="editor-tool-label" for="editor-changelog-input">本次修葺摘要（选填）</label>
+              <input id="editor-changelog-input" type="text" maxlength="160" placeholder="例如：新增江安东门小馆评价" />
+              <p id="editor-changelog-history" class="editor-tool-hint" hidden></p>
+            </div>
           </section>
 
           <section class="editor-tags" aria-labelledby="editor-tags-label">
@@ -86,20 +96,45 @@ console.log("Hello Markdown");
             <a id="cancel-editor-btn" class="editor-btn secondary" href="./index.html#blog">返回文章</a>
           </div>
           <p id="save-status" class="publish-status" role="status" aria-live="polite"></p>
+
+          <details id="editor-github-panel" class="editor-github-panel">
+            <summary>直发 GitHub 仓库（可选）</summary>
+            <div class="editor-github-body">
+              <p class="editor-tool-hint">仅使用授予本仓库 Contents: Read and write 的细粒度 Token；Token 仅保留在当前页面内存中，刷新或离开即焚。发布时会单次提交文章、配图及同步后的归档与订阅源。</p>
+              <div class="editor-github-token-row">
+                <label class="editor-tool-label" for="editor-github-token">GitHub Token</label>
+                <div class="editor-github-token-controls">
+                  <input id="editor-github-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" placeholder="输入细粒度 Token" />
+                  <button id="editor-load-remote" class="editor-btn secondary" type="button">读取远端基线</button>
+                  <button id="editor-token-clear" class="editor-btn secondary" type="button">清空 Token</button>
+                </div>
+              </div>
+              <div class="editor-github-actions">
+                <button id="editor-review-publish" class="editor-btn secondary" type="button">查看待提交摘要</button>
+              </div>
+              <p id="editor-publish-status" class="publish-status" role="status" aria-live="polite"></p>
+              <div id="editor-publish-review" class="editor-publish-review" hidden>
+                <ul id="editor-publish-summary" class="editor-publish-summary"></ul>
+                <button id="editor-confirm-publish" class="editor-btn" type="button">确认原子发布到 GitHub</button>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </main>
 
     <footer class="footer">
       <div class="footer-inner">
-        <span>© <span id="year"></span> Alex</span>
+        <span>© <span id="year"></span> Alex Emaire</span>
         <span class="footer-dot">•</span>
         <span>Markdown editor preserved</span>
       </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+    <script src="./assets/vendor/markdown-it/markdown-it.min.js?v=14.1.0"></script>
     <script src="./assets/vendor/dompurify/purify.min.js?v=3.4.17"></script>
-    <script src="./script.js?v=20261130-pinned"></script>
+    <script src="./archive-core.js?v=20261204"></script>
+    <script src="./editor-publish.js?v=20261204"></script>
+    <script src="./script.js?v=20261204"></script>
   </body>
 </html>

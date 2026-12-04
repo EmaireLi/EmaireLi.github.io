@@ -1,4 +1,5 @@
 const MESSAGE_MAX_LENGTH = 100;
+const OWNER_NOTE_MAX_LENGTH = 120;
 const SIGNATURE_MAX_LENGTH = 24;
 const DEFAULT_RATE_LIMIT_SECONDS = 60;
 const DEFAULT_PAGE_SIZE = 50;
@@ -79,32 +80,48 @@ async function getVisitorHash(request, env) {
   return sha256Hex(`${salt}:ip:${getClientIp(request)}`);
 }
 
+function badRequest(message) {
+  return Object.assign(new Error(message), { status: 400 });
+}
+
 async function readJson(request) {
   const contentType = request.headers.get("Content-Type") || "";
   if (!contentType.includes("application/json")) {
-    throw new Error("Content-Type must be application/json.");
+    throw badRequest("Content-Type must be application/json.");
   }
-  return request.json();
+  try {
+    return await request.json();
+  } catch {
+    throw badRequest("Invalid JSON payload.");
+  }
 }
 
-function validateMessagePayload(payload, { partial = false } = {}) {
+function validateMessagePayload(payload, { partial = false, allowOwnerNote = false } = {}) {
   const source = payload && typeof payload === "object" && !Array.isArray(payload) ? payload : {};
   const next = {};
 
   if (!partial || Object.prototype.hasOwnProperty.call(source, "signature")) {
     next.signature = normalizeText(source.signature);
-    if (!next.signature) throw new Error("请填写署名。");
+    if (!next.signature) throw badRequest("请填写署名。");
     if (charCount(next.signature) > SIGNATURE_MAX_LENGTH) {
-      throw new Error(`署名最多 ${SIGNATURE_MAX_LENGTH} 字。`);
+      throw badRequest(`署名最多 ${SIGNATURE_MAX_LENGTH} 字。`);
     }
     next.signatureKey = normalizeSignatureKey(next.signature);
   }
 
   if (!partial || Object.prototype.hasOwnProperty.call(source, "message")) {
     next.message = normalizeText(source.message);
-    if (!next.message) throw new Error("请填写留言。");
+    if (!next.message) throw badRequest("请填写留言。");
     if (charCount(next.message) > MESSAGE_MAX_LENGTH) {
-      throw new Error(`留言最多 ${MESSAGE_MAX_LENGTH} 字。`);
+      throw badRequest(`留言最多 ${MESSAGE_MAX_LENGTH} 字。`);
+    }
+  }
+
+  if (allowOwnerNote && Object.prototype.hasOwnProperty.call(source, "owner_note")) {
+    next.hasOwnerNote = true;
+    next.ownerNote = normalizeText(source.owner_note);
+    if (charCount(next.ownerNote) > OWNER_NOTE_MAX_LENGTH) {
+      throw badRequest(`站长附言最多 ${OWNER_NOTE_MAX_LENGTH} 字。`);
     }
   }
 
@@ -125,7 +142,7 @@ function isUniqueSignatureError(error) {
 async function listMessages(request, env) {
   const pageSize = Math.min(Number(env.GUESTBOOK_PAGE_SIZE || DEFAULT_PAGE_SIZE) || DEFAULT_PAGE_SIZE, 100);
   const result = await env.DB.prepare(
-    `SELECT id, signature, message, created_at, updated_at
+    `SELECT id, signature, message, owner_note, owner_note_at, created_at, updated_at
       FROM guestbook_messages
       ORDER BY datetime(created_at) DESC
       LIMIT ?`
@@ -193,6 +210,8 @@ async function createMessage(request, env) {
       id,
       signature: payload.signature,
       message: payload.message,
+      owner_note: "",
+      owner_note_at: "",
       created_at: now,
       updated_at: now,
     },
@@ -204,26 +223,43 @@ async function updateMessage(request, env, id) {
     return jsonResponse(request, env, { error: "Unauthorized." }, 401);
   }
 
-  const payload = validateMessagePayload(await readJson(request), { partial: true });
-  if (!payload.signature && !payload.message) {
+  const payload = validateMessagePayload(await readJson(request), { partial: true, allowOwnerNote: true });
+  if (!payload.signature && !payload.message && !payload.hasOwnerNote) {
     return jsonResponse(request, env, { error: "No changes provided." }, 400);
   }
 
-  const current = await env.DB.prepare("SELECT id, signature, message FROM guestbook_messages WHERE id = ?").bind(id).first();
+  const current = await env.DB.prepare(
+    "SELECT id, signature, message, owner_note, owner_note_at, created_at, updated_at FROM guestbook_messages WHERE id = ?"
+  )
+    .bind(id)
+    .first();
   if (!current) return jsonResponse(request, env, { error: "Not found." }, 404);
 
   const nextSignature = payload.signature || current.signature;
   const nextSignatureKey = payload.signatureKey || normalizeSignatureKey(current.signature);
   const nextMessage = payload.message || current.message;
   const now = new Date().toISOString();
+  const visitorChanged = nextSignature !== current.signature || nextMessage !== current.message;
+  const nextUpdatedAt = visitorChanged ? now : current.updated_at;
+
+  let nextOwnerNote = current.owner_note || "";
+  let nextOwnerNoteAt = current.owner_note_at || "";
+  if (payload.hasOwnerNote) {
+    nextOwnerNote = payload.ownerNote;
+    if (!nextOwnerNote) {
+      nextOwnerNoteAt = "";
+    } else if (nextOwnerNote !== (current.owner_note || "") || !nextOwnerNoteAt) {
+      nextOwnerNoteAt = now;
+    }
+  }
 
   try {
     await env.DB.prepare(
       `UPDATE guestbook_messages
-        SET signature = ?, signature_key = ?, message = ?, updated_at = ?
+        SET signature = ?, signature_key = ?, message = ?, owner_note = ?, owner_note_at = ?, updated_at = ?
         WHERE id = ?`
     )
-      .bind(nextSignature, nextSignatureKey, nextMessage, now, id)
+      .bind(nextSignature, nextSignatureKey, nextMessage, nextOwnerNote, nextOwnerNoteAt, nextUpdatedAt, id)
       .run();
   } catch (error) {
     if (isUniqueSignatureError(error)) {
@@ -237,7 +273,10 @@ async function updateMessage(request, env, id) {
       id,
       signature: nextSignature,
       message: nextMessage,
-      updated_at: now,
+      owner_note: nextOwnerNote,
+      owner_note_at: nextOwnerNoteAt,
+      created_at: current.created_at,
+      updated_at: nextUpdatedAt,
     },
   });
 }

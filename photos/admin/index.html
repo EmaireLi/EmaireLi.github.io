@@ -2,14 +2,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>管理摄影 · Alex Emaire</title><link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../photos.css"><script type="module" src="./admin.mjs"></script>
+<title>管理摄影 · Alex Emaire</title><link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="../photos.css?v=20261204"><script type="module" src="./admin.mjs?v=20261204"></script>
 </head><body>
 <header class="site-header"><a class="brand" href="../../index.html">Alex Emaire<span>个人归档</span></a><nav aria-label="管理导航"><a href="../">浏览摄影</a><a href="../../index.html">返回主站</a></nav></header>
 <main class="admin"><div class="page-heading"><div><p class="eyebrow">Photography · Workspace</p><h1>管理摄影</h1></div></div>
 <section class="panel" aria-labelledby="auth-heading"><h2 id="auth-heading">连接 GitHub</h2>
 <p class="notice">目标：EmaireLi/EmaireLi.github.io · main。使用仅授权该仓库的细粒度 Token，Contents 设为 Read and write（Metadata 自动只读），无需 Workflows 权限。凭证持有者可以在授权范围内写入仓库；Token 权限不是相册目录级限制。</p>
 <p class="notice">Token 仅在当前页面内存中使用，不保存到浏览器存储。刷新、关闭或主动清除后需重新输入。不要将 Token 发给聊天助手。页面可公开访问，能否写入由 GitHub 权限决定。</p>
-<label for="token">GitHub Token<input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="手动输入 Token"></label>
+<label for="token">GitHub Token<input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" placeholder="手动输入 Token"></label>
 <div class="toolbar"><button id="connect">读取远端资料</button><button id="clear-token">清除 Token</button></div></section>
 <p id="admin-status" role="status" aria-live="polite">正在读取本地相册资料…</p>
 <button id="reload-local" hidden>重试读取资料</button>

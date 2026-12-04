@@ -6,9 +6,11 @@
     <meta name="description" content="Alex Emaire 的个人归档站，记录软件工程与引擎学习、项目实践、摄影与日常随笔。" />
     <meta name="theme-color" content="#edf5fc" />
     <title>Alex Emaire · 个人归档</title>
+    <link rel="alternate" type="application/atom+xml" title="Alex Emaire · Atom" href="./feed.xml" />
+    <link rel="alternate" type="application/feed+json" title="Alex Emaire · JSON Feed" href="./feed.json" />
     <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="./styles.css?v=20261130-pinned" />
-    <link rel="stylesheet" href="./reading-layout.css?v=20261130-pinned" />
+    <link rel="stylesheet" href="./styles.css?v=20261204" />
+    <link rel="stylesheet" href="./reading-layout.css?v=20261204" />
   </head>
   <body id="top" class="home-page">
     <div class="headband"></div>
@@ -52,7 +54,11 @@
                 <p>ACGN 爱好者</p>
               </div>
             </section>
+          </div>
+        </article>
 
+        <article class="post-block">
+          <div class="post-body">
             <h2 id="blog">近期更新</h2>
             <section id="site-search" class="site-search-card" data-site-search data-posts-src="./posts/posts.json" data-post-base="./posts/" aria-label="Site search">
               <label class="site-search-label" for="site-search-input">搜索</label>
@@ -96,7 +102,7 @@
               </li>
               <li class="archive-section-label" role="presentation"><span>历史文章</span></li>
               <li class="archive-year-group">
-                <details class="archive-year-disclosure" name="archive-years">
+                <details class="archive-year-disclosure" name="archive-years" open>
                   <summary class="archive-year-toggle"><span class="archive-year-label">2026</span><span class="archive-year-count">5 篇</span><span class="archive-year-chevron" aria-hidden="true"></span></summary>
                   <ol class="archive-timeline">
                   <li class="archive-entry blog-item">
@@ -175,7 +181,11 @@
               <!-- ARCHIVE:END -->
             </ul>
             <noscript><p class="meta">点击年份查看完整文章归档；标签筛选需要启用 JavaScript。</p></noscript>
+          </div>
+        </article>
 
+        <article class="post-block">
+          <div class="post-body">
             <h2 id="projects">项目记录</h2>
             <ul class="project-list project-case-list">
               <li class="project-card">
@@ -255,7 +265,11 @@
                 </div>
               </li>
             </ul>
+          </div>
+        </article>
 
+        <article class="post-block">
+          <div class="post-body">
             <h2 id="contact">留言</h2>
             <section class="guestbook" data-guestbook aria-label="访客留言">
               <div class="guestbook-copy">
@@ -299,6 +313,10 @@
                 <span class="site-state-item-count">4</span>
                 <span class="site-state-item-name">项目</span>
               </a>
+              <a class="site-state-item" href="./photos/">
+                <span class="site-state-item-count" id="photo-count">8</span>
+                <span class="site-state-item-name">摄影</span>
+              </a>
             </nav>
           </div>
         </div>
@@ -318,6 +336,7 @@
       <div class="footer-inner">
         <div class="footer-line">
           <span>© <span id="year"></span> Alex Emaire</span>
+          <a href="./feed.xml" aria-label="RSS 订阅">RSS</a>
           <a class="footer-editor-link" href="./editor.html" aria-label="编写文章" title="编写文章">•</a>
         </div>
         <span class="visitor-count" data-visitor-count hidden aria-label="访客数量">
@@ -331,6 +350,6 @@
 
     <script src="./guestbook-config.js?v=20260630"></script>
     <script src="./archive-filter-state.js?v=20260712a"></script>
-    <script src="./script.js?v=20261130-pinned"></script>
+    <script src="./script.js?v=20261204"></script>
   </body>
 </html>

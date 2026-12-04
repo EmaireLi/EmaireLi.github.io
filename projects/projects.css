@@ -2,6 +2,7 @@
  * hero: kept · nav: kept · footer: colophon · imagery: screenshots/gifs · signature: 2px square-edged industrial spec plates, hard offset block shadows, stamped section numerals, and tactile safety-orange Github keycap
  * axes: light/grotesk+mono/industrial-orange · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, unified all project detail sheets onto one tactile light industrial specification manual distinct from main-site glass and gallery white */
+@import url("../assets/media-controls.css?v=20261204");
 
 *,
 *::before,
@@ -801,7 +802,8 @@ a {
    Boxed Demo Plates (.post-captioned-image)
    ========================================================================== */
 
-.post-captioned-image {
+.post-captioned-image,
+.spec-compare {
   counter-increment: fig-num;
   margin: 20px 0 38px;
   border: var(--border-w) solid var(--rule);
@@ -916,9 +918,65 @@ a {
    Responsive Breakpoints
    ========================================================================== */
 
+.project-toc-drawer {
+  display: none;
+}
+
 @media (max-width: 960px) {
+  .case-study-nav.has-mobile-drawer {
+    display: none;
+  }
+
+  .project-toc-drawer {
+    display: block;
+  }
+
+  .project-toc-drawer summary {
+    padding: 6px 8px;
+    border: var(--border-w) solid var(--rule);
+    background: var(--accent);
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+    font: 700 0.8rem var(--font-mono);
+  }
+
+  .project-toc-drawer nav {
+    position: absolute;
+    inset: 100% clamp(12px, 4vw, 48px) auto auto;
+    width: min(320px, calc(100vw - 24px));
+    max-height: 64dvh;
+    overflow: auto;
+    padding: 8px;
+    border: var(--border-w) solid var(--rule);
+    background: var(--panel);
+    box-shadow: var(--shadow-panel);
+    counter-reset: chapter;
+  }
+
+  .project-toc-drawer a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 8px;
+    color: var(--ink);
+    font-size: 0.875rem;
+    counter-increment: chapter;
+  }
+
+  .project-toc-drawer a::before {
+    content: counter(chapter, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .project-toc-drawer a:is(:hover, :focus-visible) {
+    background: var(--accent);
+  }
+
   .project-workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding-top: 24px;
   }
@@ -934,11 +992,43 @@ a {
 
 @media (max-width: 680px) {
   .project-topbar-inner {
-    flex-direction: column;
-    align-items: flex-start;
     gap: 6px;
-    padding-top: 12px;
-    padding-bottom: 10px;
+    min-height: 48px;
+    padding: 4px 10px;
+  }
+
+  .project-breadcrumb {
+    min-width: 0;
+    margin-right: auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .project-breadcrumb a:not(.brand),
+  .project-breadcrumb .crumb-sep {
+    display: none;
+  }
+
+  .crumb-current {
+    min-width: 0;
+    padding: 2px 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .main-menu {
+    gap: 0;
+  }
+
+  .menu-item a {
+    padding-inline: 4px;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+  }
+
+  .post-title {
+    overflow-wrap: anywhere;
   }
 
   .post-block {
@@ -973,3 +1063,165 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 190ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Both plates stay visible until the range control is ready. */
+.spec-compare {
+  --split: 50%;
+  box-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+.spec-compare-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--ink);
+}
+
+.spec-compare-frame {
+  position: relative;
+}
+
+.spec-compare-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.spec-compare-label {
+  position: absolute;
+  inset: 8px auto auto 8px;
+  padding: 2px 6px;
+  background: var(--ink);
+  color: var(--panel);
+  font: 700 .7rem/1.5 var(--font-mono);
+}
+
+.spec-compare-frame:nth-child(2) .spec-compare-label {
+  inset: 8px 8px auto auto;
+}
+
+.spec-compare.is-ready .spec-compare-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+}
+
+.spec-compare.is-ready .spec-compare-frame {
+  grid-area: 1 / 1;
+}
+
+.spec-compare.is-ready .spec-compare-frame:first-child {
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.spec-compare.is-ready .spec-compare-stage::before,
+.spec-compare.is-ready .spec-compare-stage::after {
+  content: "";
+  position: absolute;
+  left: var(--split);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.spec-compare.is-ready .spec-compare-stage::before {
+  inset-block: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--ink);
+}
+
+.spec-compare.is-ready .spec-compare-stage::after {
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px)
+    center / 12px 12px no-repeat var(--accent);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.spec-compare input:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.spec-compare-stage:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .spec-compare-stage { grid-template-columns: 1fr; }
+}
+
+.project-echoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+}
+
+.project-echoes span {
+  font: 600 .8rem var(--font-mono, monospace);
+}
+
+.media-lightbox {
+  border: 2px solid black;
+  border-radius: 0;
+  background: var(--panel);
+  box-shadow: 5px 5px 0 black;
+}
+.media-lightbox::backdrop { background: rgb(24 26 28 / .65); }
+.media-toolbar button, .code-copy, .media-position {
+  border: 1.5px solid black;
+  border-radius: 0;
+  background: var(--panel);
+  box-shadow: 2px 2px 0 black;
+  font-family: var(--font-mono);
+}
+.media-stage {
+  border-block: 2px solid black;
+  background: var(--well);
+}
+.media-position {
+  padding: .1rem .45rem;
+  background: var(--accent);
+  font-weight: 800;
+}
+.article-content .code-copy-block pre { padding-top: 3rem; }

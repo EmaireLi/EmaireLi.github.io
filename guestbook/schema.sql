@@ -3,6 +3,8 @@ CREATE TABLE IF NOT EXISTS guestbook_messages (
   signature TEXT NOT NULL,
   signature_key TEXT NOT NULL UNIQUE,
   message TEXT NOT NULL,
+  owner_note TEXT NOT NULL DEFAULT '',
+  owner_note_at TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );

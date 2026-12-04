@@ -1,10 +1,10 @@
-// Local files + mocked API only. Requires Playwright and markdown-it (or MARKDOWN_IT_PATH).
+// Local files + mocked API only. Requires Playwright.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
-const markdownPath = process.env.MARKDOWN_IT_PATH || require.resolve('markdown-it/dist/markdown-it.min.js');
+const markdownPath = process.env.MARKDOWN_IT_PATH || path.join(__dirname, '../assets/vendor/markdown-it/markdown-it.min.js');
 const root = process.cwd();
 
 (async () => {
@@ -15,7 +15,7 @@ const root = process.cwd();
     const oldSource = process.env.COMPARE_BASELINE ? execFileSync('git', ['show', `${process.env.COMPARE_BASELINE}:script.js`], { encoding: 'utf8' }) : null;
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
-      if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('markdown-it')) {
+      if (url.hostname === 'site.test' && url.pathname === '/assets/vendor/markdown-it/markdown-it.min.js') {
         return route.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(markdownPath) });
       }
       if (url.hostname !== 'site.test') {
@@ -62,14 +62,29 @@ const root = process.cwd();
     const exported = fs.readFileSync(await (await downloaded).path(), 'utf8');
     assert(!exported.includes('onerror='));
     assert(exported.includes('color:red') || exported.includes('color: red'));
+
+    await page.locator('#md-title-input').fill('图集验证');
+    await page.locator('#md-input').fill('正文开始\n');
+    await page.locator('#editor-pinned-input').check();
+    await page.locator('#editor-changelog-input').fill('新增本地测试记录');
+    await page.locator('#editor-image-input').setInputFiles(path.join(root, 'assets/image/avatar.webp'));
+    await page.waitForFunction(() => document.querySelectorAll('#editor-image-queue li').length === 1 && /^blob:/.test(document.querySelector('#md-preview img')?.getAttribute('src') || ''));
+    const mediaDownloaded = page.waitForEvent('download');
+    await page.locator('#save-local-btn').click();
+    const mediaExported = fs.readFileSync(await (await mediaDownloaded).path(), 'utf8');
+    assert(mediaExported.includes('../../assets/posts/%E5%9B%BE%E9%9B%86%E9%AA%8C%E8%AF%81/01.jpg') || mediaExported.includes('../../assets/posts/图集验证/01.jpg'));
+    assert(!mediaExported.includes('src="blob:'));
+    assert(mediaExported.includes('details class="post-changelog"') && mediaExported.includes('新增本地测试记录'));
+
     await page.evaluate(() => {
       const fixture = document.createElement('div'); document.body.append(fixture);
       const tag = 'test" onclick="window.securityProof=1';
       renderArchiveFilters(fixture, [tag], tag);
       const button = fixture.querySelectorAll('button')[1]; button.click();
       if (button.dataset.archiveTag !== tag || button.textContent !== tag || button.hasAttribute('onclick')) throw Error('tag injection');
-      renderGuestbookMessages(fixture, [{ signature: '<svg onload="window.securityProof=1">', message: '<img src=x onerror="window.securityProof=1">' }]);
+      renderGuestbookMessages(fixture, [{ signature: '<svg onload="window.securityProof=1">', message: '<img src=x onerror="window.securityProof=1">', owner_note: '<img src=x onerror="window.securityProof=1">' }]);
       if (fixture.querySelector('svg,img,script')) throw Error('guestbook injection');
+      if (!fixture.querySelector('.guestbook-owner-note')?.textContent.includes('<img src=x')) throw Error('owner_note missing');
       const purify = window.DOMPurify; window.DOMPurify = undefined;
       fixture.innerHTML = renderMarkdownToHtml('<img src=x onerror="window.securityProof=1">');
       if (fixture.querySelector('img')) throw Error('missing sanitizer must fail closed');

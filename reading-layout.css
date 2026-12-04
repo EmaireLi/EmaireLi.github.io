@@ -2,6 +2,7 @@
  * hero: kept · nav: kept · footer: colophon · imagery: photographs · signature: translucent frosted reading sheet floating over cool daylight sky wash
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V4 · weakest: E, unified single-column article reading pages into the exact frosted-glass daylight system */
+@import url("./assets/media-controls.css?v=20261204");
 
 .reading-page .main {
   display: block;
@@ -136,6 +137,12 @@
   line-height: 1.9;
 }
 
+.reading-page .article-content h1 {
+  margin: 2rem 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
 .reading-end {
   margin: 20px 0 0;
   display: grid;
@@ -207,3 +214,262 @@
     padding: 24px 18px;
   }
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 190ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+.reading-toc-rail,
+.reading-scroll-progress {
+  display: none;
+}
+
+.reading-toc-drawer {
+  width: fit-content;
+  max-width: 100%;
+  margin: -12px 0 24px;
+  border: 1px solid var(--glass-rim);
+  border-radius: 16px;
+  background: var(--glass-card);
+  box-shadow: var(--glass-edge-light);
+}
+
+.reading-toc-drawer summary {
+  padding: 8px 16px;
+  color: var(--color-accent);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.reading-toc-drawer nav {
+  display: grid;
+  padding: 0 16px 10px;
+}
+
+.reading-toc-drawer a {
+  padding: 4px 0;
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.reading-toc-drawer .toc-subsection {
+  padding-left: 12px;
+}
+
+@media (min-width: 1280px) {
+  .reading-toc-drawer {
+    display: none;
+  }
+
+  .reading-toc-rail {
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    left: calc(50% + var(--reading-width) / 2 + 12px);
+    display: grid;
+    align-content: start;
+    width: min(210px, calc((100% - var(--reading-width)) / 2 - 24px));
+    max-height: 66vh;
+    padding: 8px;
+    overflow: auto;
+    transform: translateY(-50%);
+    border: 1px solid transparent;
+    border-radius: 16px;
+  }
+
+  .reading-toc-rail:is(:hover, :focus-within) {
+    border-color: var(--glass-rim);
+    background: var(--glass-panel-strong);
+    box-shadow: var(--glass-edge-light), var(--shadow-card);
+  }
+
+  .reading-toc-rail a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .reading-toc-rail a::before {
+    content: "";
+    flex: 0 0 14px;
+    border-top: 2px solid currentColor;
+  }
+
+  .reading-toc-rail a.toc-subsection::before {
+    flex-basis: 8px;
+    margin-left: 6px;
+  }
+
+  .reading-toc-rail a[aria-current],
+  .reading-toc-rail a:hover {
+    color: var(--color-accent);
+  }
+
+  .reading-toc-rail a span {
+    opacity: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .reading-toc-rail a[aria-current] span,
+  .reading-toc-rail:is(:hover, :focus-within) span {
+    opacity: 1;
+  }
+
+  .reading-toc-rail:is(:hover, :focus-within) a span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (width < 1280px) and (prefers-reduced-motion: no-preference) {
+  .reading-scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: block;
+    height: 1.5px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .reading-scroll-progress {
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+.reading-tags,
+.reading-echoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+}
+
+.reading-tags {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.reading-page .reading-tags a {
+  padding: 4px 13px;
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: .82rem;
+  text-decoration: none;
+}
+
+.reading-neighbors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.reading-neighbors a,
+.post-changelog {
+  min-width: 0;
+  padding: 14px 20px;
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--radius-card);
+  background: var(--glass-panel);
+  box-shadow: var(--glass-edge-light), var(--shadow-card);
+}
+
+.reading-neighbors a {
+  display: grid;
+  gap: 3px;
+  color: var(--color-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.reading-neighbors small,
+.reading-echoes small {
+  color: var(--color-muted);
+  font-size: .78rem;
+}
+
+.reading-neighbors a:hover,
+.reading-tags a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.reading-echoes {
+  padding: 16px 4px 0;
+  font-size: .9rem;
+}
+
+.post-changelog {
+  margin-block: 20px;
+  font-size: .92rem;
+}
+
+.post-changelog summary {
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.post-changelog ol {
+  margin: 10px 0 0;
+  padding-left: 1.35rem;
+  color: var(--color-ink-2);
+}
+
+.reading-page .media-lightbox {
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--radius-card);
+  background: var(--glass-panel-strong);
+  box-shadow: var(--glass-edge-light), var(--shadow-card);
+  backdrop-filter: var(--blur-panel);
+  -webkit-backdrop-filter: var(--blur-panel);
+}
+.reading-page .media-lightbox::backdrop { background: rgb(40 62 82 / .5); }
+.reading-page .media-toolbar button, .reading-page .code-copy {
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--radius-pill);
+  background: var(--glass-panel-strong);
+  box-shadow: var(--glass-edge-light);
+  color: var(--color-ink);
+}
+.reading-page .media-stage { background: rgb(209 229 245 / .35); }
+.reading-page .media-position { color: var(--color-accent); }

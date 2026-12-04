@@ -1,0 +1,53 @@
+/* Shared viewer geometry; each room supplies its own surfaces and controls. */
+.media-opener { cursor: zoom-in; }
+.media-lightbox {
+  width: min(92vw, 68rem);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: inherit;
+}
+.media-lightbox[open] { display: grid; }
+.media-toolbar, .media-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  padding: .5rem 1rem;
+}
+.media-close, .media-legend a { margin-inline-start: auto; }
+.media-toolbar button, .code-copy {
+  min-height: 36px;
+  padding: .25rem .75rem;
+  color: inherit;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.media-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.media-stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 66dvh;
+  object-fit: contain;
+}
+.media-legend { font-size: .875rem; line-height: 1.55; }
+.media-position { flex: none; font-family: var(--font-mono); }
+.media-legend a { white-space: nowrap; }
+.code-copy-block { position: relative; }
+.code-copy-block pre { padding-top: 3rem; }
+.code-copy {
+  position: absolute;
+  inset: .4rem .5rem auto auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .code-copy-block:not(:hover):not(:focus-within) .code-copy { opacity: .55; }
+}

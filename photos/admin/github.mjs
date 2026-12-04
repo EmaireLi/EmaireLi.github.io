@@ -1,4 +1,4 @@
-import { DATA_PATH, validateData, imagePaths } from '../model.mjs';
+import { DATA_PATH, validateData, imagePaths } from '../model.mjs?v=20261204';
 export const repository = { owner: 'EmaireLi', repo: 'EmaireLi.github.io', branch: 'main' };
 export function createClient(getToken, fetcher = fetch) {
   return async function api(path, method = 'GET', body) {
@@ -16,10 +16,14 @@ export function createClient(getToken, fetcher = fetch) {
       const retry = response.headers.get('retry-after'), reset = response.headers.get('x-ratelimit-reset');
       if (response.status === 429 || (response.status === 403 && (retry || response.headers.get('x-ratelimit-remaining') === '0'))) {
         const wait = retry ? `等待 ${retry} 秒` : reset ? `${new Date(Number(reset) * 1000).toLocaleString()} 后` : '稍后';
-        throw new Error(`GitHub 请求限流，请${wait}重试。草稿已保留在当前页面。`);
+        const err = new Error(`GitHub 请求限流，请${wait}重试。草稿已保留在当前页面。`);
+        err.status = response.status;
+        throw err;
       }
       const messages = { 401: 'Token 无效或已过期。', 403: '访问被拒绝，请检查 Contents 权限、分支规则，或稍后再试（可能为限流）。', 404: '仓库、分支或相册资料不存在，或 Token 无访问权限。', 409: '远端发生冲突，未覆盖分支。', 422: '远端拒绝更新，可能有新提交或分支规则限制，未强制覆盖。' };
-      throw new Error(messages[response.status] || `GitHub 请求失败（HTTP ${response.status}）。草稿仍在当前页面。`);
+      const err = new Error(messages[response.status] || `GitHub 请求失败（HTTP ${response.status}）。草稿仍在当前页面。`);
+      err.status = response.status;
+      throw err;
     }
     return response.json();
   };
@@ -58,6 +62,7 @@ export async function publish(api, baseline, data, pending, report = () => {}) {
   const newTree = await api('/git/trees', 'POST', { base_tree: parent.tree.sha, tree });
   const commit = await api('/git/commits', 'POST', { message: 'Update photography albums', tree: newTree.sha, parents: [baseline.head] });
   if ((await api(refPath)).object.sha !== baseline.head) throw conflict();
+  let finalHead = commit.sha, reconciledAhead = false;
   try {
     await api(`/git/refs/heads/${repository.branch}`, 'PATCH', { sha: commit.sha, force: false });
   } catch (error) {
@@ -66,7 +71,16 @@ export async function publish(api, baseline, data, pending, report = () => {}) {
     try { head = (await api(refPath)).object.sha; } catch {
       throw new Error(`发布结果暂时无法确认。请到 GitHub 提交记录核对 ${commit.sha}，不要直接重复发布。草稿仍在当前页面。`);
     }
-    if (head !== commit.sha) throw new Error(`${error.message} 请核对提交 ${commit.sha} 是否已进入分支历史后再操作。`);
+    if (head !== commit.sha) {
+      try {
+        const cmp = await api(`/compare/${commit.sha}...${head}`);
+        if (cmp && cmp.status === 'identical') finalHead = commit.sha;
+        else if (cmp && cmp.status === 'ahead') { finalHead = head; reconciledAhead = true; }
+        else throw error;
+      } catch {
+        throw new Error(`${error.message} 请核对提交 ${commit.sha} 是否已进入分支历史后再操作。`);
+      }
+    }
   }
-  return { head: commit.sha, data: structuredClone(data) };
+  return { head: finalHead, data: structuredClone(data), ...(reconciledAhead ? { reconciledAhead: true } : {}) };
 }

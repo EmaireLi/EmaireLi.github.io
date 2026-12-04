@@ -9,17 +9,22 @@
 ## 写文章（博客模式）
 
 1. 在首页页脚点击圆点入口（提示为“编写文章”）进入 `editor.html`。
-2. 写标题和正文（长期维护的记录帖可勾选 **设为置顶 · 持续更新文章**），点击 **保存到本地**（会下载 `.html` 文件）。
-3. 把下载的 `.html` 文件放入项目 `posts/articles/` 目录；若通过左侧工具栏 **持续更新已有文章** 载入旧文编辑，保存会沿用原文件名并刷新 `post-updated` 日期，直接覆盖原文件即可。
+2. 写标题和正文（长期维护的记录帖可勾选 **设为置顶 · 持续更新文章** 并选填“本次修葺摘要”，保存为文章标题下的折叠 `<details class="post-changelog">` 记录），点击 **保存到本地**（会下载 `.html` 文件），或展开底部 **直发 GitHub 仓库（可选）** 原子提交到 `main`。
+3. 把下载的 `.html` 文件放入项目 `posts/articles/` 目录；若通过左侧工具栏 **持续更新已有文章** 载入旧文编辑，保存会沿用原文件名、保留既有修葺记录并刷新 `post-updated` 日期，直接覆盖原文件即可。
 4. 按文末“维护验证”更新并检查归档，只提交本次文章、图片和相关生成文件，然后推送。GitHub Actions 部署时也会重新生成归档。
 
 编写过程中可点击 **保存草稿**，下载当前正文的 Markdown 原文（`.md`），保留空行、缩进和 Markdown 标记，不附加标题、日期或标签。文件名使用文章标题，未填写或只有空白时默认为 `无标题.md`，文件名中的不合法字符会替换为短横线。草稿允许正文为空；此操作不会清空编辑区，也不会发布文章。**保存到本地** 仍用于导出可发布的 `.html` 文件。
 
-编辑器的预览和 HTML 导出使用随站发布的 DOMPurify（`assets/vendor/dompurify/`）过滤可执行内容，保留普通 Markdown、图片、表格及行内字号/颜色。转义的 HTML 示例保持文字；清理库加载失败时按纯文本显示。Markdown 草稿保存原文，不代表已经过滤。手工编辑或外部导入的完整 HTML 文件仍须在发布前检查，不能依靠运行时脚本清理已经执行的 HTML。
+编辑器的渲染和过滤使用随站发布的 `markdown-it`（`assets/vendor/markdown-it/`）与 DOMPurify（`assets/vendor/dompurify/`），不依赖外部 CDN 并启用严格 CSP；保留普通 Markdown、图片、表格及行内字号/颜色，转义的 HTML 示例保持文字，清理库加载失败时按纯文本显示并拒绝导出或直发。Markdown 草稿保存原文，不代表已经过滤。手工编辑或外部导入的完整 HTML 文件仍须在发布前检查，不能依靠运行时脚本清理已经执行的 HTML。
+
+展开 **直发 GitHub 仓库（可选）** 时，编辑器复用仅授予本仓库 `Contents: Read and write` 的内存级细粒度 Token（刷新或离开即焚，`pagehide` 自动清除），通过 `archive-core.js` 与 `editor-publish.js` 同构计算最新 `posts/posts.json`、`index.html`、`assets/tags.json`、`feed.xml` 与 `feed.json`，将文章 HTML、待上传压缩配图与上述归档产物合并为单次 Git 提交（含远端 `HEAD` 冲突校验）。
 
 ## 编辑器图片工具
 
-左侧工具栏的“插入图片”会在正文光标位置插入 `![](../../assets/posts/文章标题/01.jpg)`；如果选中了正文，则替换选中的部分。插入后继续在正文编辑，预览同步更新。已填写标题时，路径自动使用该标题（路径分隔符替换为短横线，空格等特殊字符转义）；未填写时使用“文章标题”。文件名按 `01.jpg`、`02.jpg` 递增，已有编号图片也会被计入。标题修改不会改写已插入的路径。请把图片按对应名称放到 `assets/posts/` 文件夹；按钮只插入引用，不上传图片。
+左侧工具栏支持两种方式插图：
+
+- **添加压缩配图**（或在正文框内直接粘贴截图、拖入照片）：浏览器使用 Canvas 按方向解码并缩放重绘为最大长边 `2000 px` / JPEG `0.88`（天然剥离原始 EXIF/GPS），自动按文章标题编号为 `01.jpg`、`02.jpg` 暂存队列并插入相对路径 `![](../../assets/posts/文章标题/01.jpg)`；右侧预览区通过内存 `blob:` URL 实时所见即所得显示（支持在工具栏队列单张下载到本地或移除），导出与提交的 HTML 保持纯净相对路径。
+- **仅插图片路径**：在光标位置直接插入递增路径（若选中正文则替换）。标题修改不会改写已插入的路径；未走直发时请将图片放入对应 `assets/posts/` 文件夹。
 
 ## 编辑器标签
 
@@ -65,19 +70,21 @@
 - 首页记录项目用途、技术栈和阶段性收获；`Github` 按钮放在项目详情页头部 `.project-detail-actions` 中，文本统一为 `Github`。
 - 项目页按实际资料组织内容，不强制固定章节；以用户提供的汇报或 README 为依据，区分个人贡献、团队成果与尚未验证的计划。
 - 项目侧栏搜索位于说明卡片上方；卡片标题和章节链接由 `initArticleOutline()` 从 `.post-title` 与 `.article-content h2` 自动生成，不手写第二份目录。
-- 如果后续补项目截图或流程图，放在 `assets/projects/<project-name>/`，避免热链外部图片。
+- 如果后续补项目截图或流程图，放在 `assets/projects/<project-name>/`，避免热链外部图片。需要比对双帧渲染或前后效果时，可使用 `<figure class="spec-compare" data-spec-compare>` 光学擦除对比框（无 JS 时退化为双图对照，含 JS 时由原生范围滑块控制 `--split`）。
+- 首页记录项目用途、技术栈和阶段性收获，详情页图版与文章正文插图统一复用 `assets/media-controls.css` 与 `script.js` 提供的分材质原生 `<dialog>` 看片台（左键点击页内放大，中键或 `Cmd/Ctrl` 点击保留原生新窗口打开）及代码块一键复制。
 - 不写夸张结论，也不把项目页包装成面试评审材料。
 
 ## 维护首页内容入口
 
-首页按“现有个人介绍 → 文章归档 → 项目记录 → 留言”排列，保留液态玻璃样式和项目卡片结构。
+首页采用四座独立毛玻璃岛屿，按“现有个人介绍 → 文章归档 → 项目记录 → 留言”排列，保留液态玻璃样式和项目卡片结构；侧栏 `.site-state` 并列展示文章、项目与 `photos/` 摄影作品数量。
 
 维护原则：
 
-- 原有导航使用“文章 / 项目 / 关于”，沿用 `#blog`、`#projects`、`#about`；首页另有独立“摄影”入口 `photos/`，文章模板保持原导航。
-- 编辑器入口放在首页页脚；修改导航时同步现有页面、编辑器导出模板和小红书导入模板。
+- 原有导航使用“文章 / 项目 / 关于”，沿用 `#blog`、`#projects`、`#about`；首页另有独立“摄影”入口 `photos/`，页脚附 RSS 入口（`feed.xml`），文章模板保持原导航。
+- 编辑器入口放在首页页脚（含 `44×44px` 隐形触控热区）；修改导航时同步现有页面、编辑器导出模板和小红书导入模板。
 - 不添加站内路标或泛化板块导语，个人介绍与文章原文保持原样。
-- 静态和动态归档仅显示日期、标题和标签；清单中的摘要和全文数据继续供搜索使用。
+- 静态和动态归档仅显示日期、标题和标签；清单中的摘要和全文数据继续供搜索使用。文章阅读页内，仅在正文字数达到 `1200` 字及以上时展示字数与阅读时长，并在标题数不少于 3 个时生成微刻度/折叠目录；文章页底部的隐藏标签由脚本点亮为 `?tag=` 回流链接，并附时间轴前后篇与可选 `<meta name="post-echo">` 站内回响。
+- 四套样式表均启用原生 `@view-transition { navigation: auto; }` 柔和叠化（`prefers-reduced-motion: reduce` 自动关闭）。
 
 ## 维护搜索入口
 
@@ -141,9 +148,9 @@
 
 - 访客可以 `GET /messages` 读取留言。
 - 访客可以 `POST /messages` 新增留言，请求体为 `{"signature":"署名","message":"留言"}`。
-- Worker 强制署名必填、留言最多 100 字、发送间隔限制、同一规范化署名只能有一条留言。
+- Worker 强制署名必填、留言最多 100 字、发送间隔限制、同一规范化署名只能有一条留言，且忽略访客提交的 `owner_note` 字段。
 - 访客端没有编辑和删除入口。
-- 仓库管理者可以访问 `admin-guestbook.html`，输入 Worker secret 中的 `ADMIN_TOKEN` 后编辑或删除留言。
+- 仓库管理者可以访问 `admin-guestbook.html`，输入 Worker secret 中的 `ADMIN_TOKEN` 后编辑或删除留言，并可为每条留言选填最多 120 字的“站长附言（`owner_note`）”；仅修改附言时不改动访客原有的 `created_at` 与 `updated_at` 时间戳，留空保存即可清空附言。
 - 管理页也会展示 D1 中记录的访客 IP、User-Agent、访问次数、首次访问时间和最近访问时间。
 - 留言限流与写入在同一个 D1 事务批次执行；署名冲突等写入失败不会消耗发送额度。
 - 访客统计按 IP 复用记录，User-Agent 只作为展示信息。同一 IP 的 60 秒内访问合并计数，共享出口 IP 会合并；保留历史记录及累计总数，不追溯重算。此措施限制重复写入和 UA 刷量，不替代边缘层对分布式请求洪泛的防护。
@@ -153,7 +160,7 @@
    curl -X PATCH "$GUESTBOOK_API/messages/<id>" \
      -H "Authorization: Bearer $ADMIN_TOKEN" \
      -H "Content-Type: application/json" \
-     -d '{"message":"更新后的留言"}'
+     -d '{"message":"更新后的留言","owner_note":"站长单行附言"}'
 
    curl -X DELETE "$GUESTBOOK_API/messages/<id>" \
      -H "Authorization: Bearer $ADMIN_TOKEN"
@@ -161,11 +168,12 @@
 
 ### 安全更新部署与验证
 
-2026-10-26 更新不清空或重算留言、访客数据。已有数据库先添加查询索引，再部署 Worker（静态站的 Pages 部署不会部署 Worker）：
+2026-10-26 及 2026-12-03 更新不清空或重算留言、访客数据。已有数据库按顺序补齐查询索引与 `owner_note` 列，再部署 Worker（静态站的 Pages 部署不会部署 Worker）：
 
 ```bash
 npx wrangler@4.108.0 login
 npx wrangler@4.108.0 d1 execute emaire-guestbook --remote --config guestbook/wrangler.toml --file guestbook/migrations/20261026-visitor-ip-index.sql
+npx wrangler@4.108.0 d1 execute emaire-guestbook --remote --config guestbook/wrangler.toml --file guestbook/migrations/20261203-guestbook-owner-note.sql
 npx wrangler@4.108.0 deploy --config guestbook/wrangler.toml
 ```
 
@@ -204,9 +212,10 @@ NODE_PATH=/tmp/personal-site-security-tests/node_modules node scripts/check-work
 
 ## 维护静态文章归档
 
-- `index.html` 中 `ARCHIVE:START` 与 `ARCHIVE:END` 之间由 `scripts/generate-posts-manifest.js` 自动生成，不要手动编辑。
+- `index.html` 中 `ARCHIVE:START` 与 `ARCHIVE:END` 之间由 `scripts/generate-posts-manifest.js`（底层调用同构核心 `archive-core.js`）自动生成，不要手动编辑。
 - 带有 `<meta name="post-pinned" content="true" />`（或 `<article data-post-pinned="true">`）的文章会收录进文章栏顶部的常驻“置顶 · 持续更新”列表，按 `post-updated`（未填写时回退为创建日期）倒序排列，不再重复混入下方按年份折叠的历史文章列表。
-- 运行 `node scripts/generate-posts-manifest.js` 会从同一份已排序文章数据同时更新 `posts/posts.json`、首页静态归档与 `assets/tags.json`。
+- 历史年份分组中最新的年份默认带有 `open`，其余年份默认收起；交互采用纯点击/键盘互斥手风琴展开收起动效（不再于桌面端鼠标路过时自动开关）。
+- 运行 `node scripts/generate-posts-manifest.js` 会从同一份已排序文章数据同时更新 `posts/posts.json`（含字数、阅读时长与 `post-echo`）、首页静态归档与 `id="post-count"` / `id="photo-count"`、`assets/tags.json`，以及根目录 Atom/JSON 订阅源 `feed.xml` 与 `feed.json`（顶层更新时间取文章最大修改日期，保持构建幂等）。
 - 生成器要求恰好一对且顺序正确的标记；标记缺失、重复或颠倒时会在写文件前失败。
 - JavaScript 只增强静态归档的标签筛选。manifest 请求失败时必须保留静态文章链接，不能清空列表。
 - 仅在修改生成器时检查幂等性：连续生成两次，第二次输出应保持不变。普通文章更新生成一次即可。
@@ -233,37 +242,40 @@ NODE_PATH=/tmp/personal-site-security-tests/node_modules node scripts/check-work
 | JavaScript | 对修改的文件运行 `node --check <文件路径>` |
 | 文章或清单生成规则 | `node scripts/generate-posts-manifest.js`，然后 `node scripts/check-static-archive.js` |
 | XHS 导入、文章目录识别 | `node --check scripts/import-xhs-notes.js`、`node scripts/check-post-directories.js`；发布说明见“导入小红书笔记” |
-| 编辑器标签 | `node scripts/check-editor-tags.js` |
+| 编辑器标签与直发发布流 | `node scripts/check-editor-tags.js`、`node scripts/check-editor-publish.js` |
 | 归档标签 URL、年份展开 | 分别运行 `node scripts/check-archive-filter-state.js`、`node scripts/check-archive-disclosure.js` |
+| 阅读导航、灯箱与对比滑块 | `node scripts/check-reading-and-media.js` |
+| 独立摄影相册与 EXIF 展签 | `node scripts/check-photos.mjs` |
 | 公开留言说明 | `node scripts/check-guestbook-disclosure.js`；这不代替 Worker/API 行为验证 |
 | HTML 安全渲染、留言/访客接口 | `node scripts/check-browser-security.cjs`、`node scripts/check-worker-security.cjs`；依赖安装见“安全更新部署与验证” |
 | 页面样式与交互 | 本地预览受影响页面，检查相关交互、链接、图片及窄屏溢出 |
 | 仅文档 | 核对文档涉及的路径与命令，运行 `git diff --check` |
 
-生成命令会写入三个归档产物；不要把它作为无关修改的例行检查。现有 `check-*.js` 使用本地文件或临时测试目录，不访问线上留言数据库。新增或修改测试时重新确认其副作用。
+生成命令会写入五个归档与订阅产物；不要把它作为无关修改的例行检查。现有 `check-*.js` 使用本地文件或临时测试目录，不访问线上留言数据库。新增或修改测试时重新确认其副作用。
 
-部署配置以 `.github/workflows/deploy.yml` 为准：推送 `main` 会生成归档并发布 `_site/`。增加发布资源时核对复制列表；推送成功不等于部署成功，只有观察到 Actions 或线上结果后才能声称已上线。
+部署配置以 `.github/workflows/deploy.yml` 为准：推送 `main` 会生成归档并发布 `_site/`。增加发布资源（如 `archive-core.js`、`editor-publish.js`、`feed.xml`、`feed.json`）时核对复制列表；推送成功不等于部署成功，只有观察到 Actions 或线上结果后才能声称已上线。
 
 
 ## 独立摄影相册
 
 - 首页“摄影”进入 `photos/index.html`；默认全部作品，相册按钮筛选，数组顺序即展示顺序。照片首次进入视口时轻微上浮淡入，看过的照片筛选后不重复播放；减少动态效果、键盘聚焦或不支持 IntersectionObserver 时直接显示。
-- `photos/data.json` 独立于文章清单与标签；普通相册更新不需要运行文章生成器。
+- 展厅灯箱（`<dialog id="viewer">`）支持双击、滚轮、`Z` 键或按钮切换 `1:1` 原始像素放大平移检视（放大态暂停单指横滑切图），并提供零色偏中性炭黑“暗室”切换按钮（`data-viewer-theme="darkroom"`）以及可选的光学展签与“背后的记录”站内文章跳转链接。
+- `photos/data.json` 独立于文章清单与标签；普通相册更新不需要运行文章生成器（如需刷新首页侧栏摄影计数，再运行一次 `generate-posts-manifest.js`）。
 - `assets/photos/<id>/thumb.jpg` 和 `view.jpg` 为两级展示图。`assets/posts/` 和 `assets/gallery/` 用途不变。
 - `assets/local-image/` 仅用于本地原图测试，已加入 Git 忽略及部署排除规则，不提交、不上传。
 - 本地预览：`python3 -m http.server 8000`，打开 `http://localhost:8000/photos/` 与 `/photos/admin/`。
 
 ### 管理与发布
 
-1. 进入相册管理页后，先选择少量本地 JPEG/PNG/WebP，检查生成结果。新建/重命名相册，编辑标题、说明和归属，使用上移/下移排序。删除需要确认；刷新会丢失未发布草稿。
-2. 图像逐张处理，每批最多 20 张、单张输入最多 100 MiB，待发布展示图最多 100 MiB。浏览器按图像方向解码并重绘为 JPEG，不上传原文件；大尺寸解码仍可能耗尽设备内存。RAW/HEIC 需要先在本地导出 JPEG。
+1. 进入相册管理页后，先选择少量本地 JPEG/PNG/WebP，检查生成结果。在前端读取文件头前 128 KiB 时，`extractOpticalExif()` 会用原生 `DataView` 白名单提取机身、镜头、焦段、光圈、快门、ISO 与年月（`YYYY.MM`），代码层物理跳过 `GPSInfo (0x8825)` 等隐私字段；新建/重命名相册，编辑标题、说明、光学展签、关联站内文章路径/标题和归属，使用上移/下移排序。删除需要确认；刷新会丢失未发布草稿。
+2. 图像逐张处理，每批最多 20 张、单张输入最多 100 MiB，待发布展示图最多 100 MiB。浏览器按图像方向解码并重绘为 JPEG，不上传原文件（双重去隐私）；大尺寸解码仍可能耗尽设备内存。RAW/HEIC 需要先在本地导出 JPEG。
 3. 暂定缩略长边 960 px / JPEG 0.86，查看长边 3200 px / JPEG 0.90；不放大小图。参数可调整，仅影响之后添加的照片。已比较本地 S5M2 普通 JPEG 与 DJI 样片的 2560/0.88、3200/0.90、3840/0.92 输出，当前保留 3200/0.90 默认值；一亿像素真实样片仍待验证。生成图预览链接及大小用于本地比较；透明像素转白底。
 4. 自行创建细粒度 GitHub Token，只授权 `EmaireLi/EmaireLi.github.io`，Contents: Read and write；Metadata 自动只读，不需要 Workflows 权限。只在管理页手动输入，不发给助手。Token 仅存在页面内存，刷新/关闭/主动清除后重新输入；不写入任何浏览器持久存储、日志或仓库。Token 权限并非目录级，持有者可在授权范围内写仓库。管理页不加载第三方脚本。
 5. 点击“读取远端资料”，核对草稿。点击“查看待提交摘要”，检查新增、编辑、顺序、删除与上传体积，再明确点击“确认发布到 GitHub”。展示图与 JSON 通过 Git Database API 合并为一次提交，更新 `main`，触发现有 Pages 工作流。
 6. 远端基线变化会停止发布，不自动覆盖或强推；草稿保留在当前页。可在另一窗口查看远端，记录草稿后刷新重新整理。网络/权限/限流错误会提示；收到结果不明提示时先在 GitHub 提交记录核对给出的 SHA，避免重复提交。上传失败可能留下不可达 Git 对象，但不会逐图触发部署。
 7. 提交成功后等待 Actions；本地仓库另行 `git pull --ff-only` 同步。未提交修改先妥善保存，分支分歧需人工核对。提交成功、部署成功与线上验证是不同状态。
 
-数据格式为 `schemaVersion: 1`、`albums: [{id,name}]`、`photos: [{id,albumId,title,description,thumb,view,width,height}]`。空 `albumId` 表示未归类。可手工保留 `originalUrl`（真实 HTTPS 地址）及 `originalBytes`；无地址不显示原图链接。第一版管理页不配置原图存储、下载服务或 RAW，也不提供原图备份。
+数据格式为 `schemaVersion: 1`、`albums: [{id,name}]`、`photos: [{id,albumId,title,description,thumb,view,width,height}]`，单张作品支持可选 `exif`（光学展签）、`storyUrl`（仅允许站内 `../posts/(articles|xhs)/...html` 或 `../projects/...html`）与 `storyTitle`。空 `albumId` 表示未归类。可手工保留 `originalUrl`（真实 HTTPS 地址）及 `originalBytes`；无地址不显示原图链接。第一版管理页不配置原图存储、下载服务或 RAW，也不提供原图备份。
 
 ### 相册验证
 
