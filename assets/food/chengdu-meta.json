@@ -1,0 +1,1431 @@
+{
+  "schemaVersion": 1,
+  "crs": "WGS-84",
+  "places": {
+    "芙蓉爆炒": {
+      "points": [
+        {
+          "label": "总店（一店）",
+          "lngLat": [
+            104.070064,
+            30.666073
+          ],
+          "source": "https://www.amap.com/place/B0G3JS3LM2",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "青羊区大墙西街93号"
+        },
+        {
+          "label": "二店",
+          "lngLat": [
+            104.06911,
+            30.666264
+          ],
+          "source": "https://www.amap.com/place/B0MAX5LYH1",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "青羊区古中市街3号"
+        }
+      ]
+    },
+    "如思台北": {
+      "points": [
+        {
+          "label": "宽窄巷子店",
+          "lngLat": [
+            104.051222,
+            30.671032
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/127681845.html",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/127681845.html",
+          "address": "吉祥街14号附7号"
+        },
+        {
+          "label": "玉林西路店",
+          "lngLat": [
+            104.053362,
+            30.631887
+          ],
+          "source": "https://www.amap.com/place/B0FFF90BWG",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "武侯区白云街2号附8号"
+        }
+      ]
+    },
+    "三汇源": {
+      "points": [
+        {
+          "label": "三汇缘家常菜（三汇源江湖菜）",
+          "lngLat": [
+            104.003698,
+            30.565216
+          ],
+          "source": "https://amap.com/ssr/search?city=510100&query=三汇缘家常菜",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "黄河中路一段301–305号"
+        }
+      ],
+      "area": "江安",
+      "spot": "东门"
+    },
+    "惬得": {
+      "points": [
+        {
+          "label": "来福士店（黑金店）",
+          "lngLat": [
+            104.064861,
+            30.634994
+          ],
+          "source": "https://you.ctrip.com/food/chengdou104/154184242.html",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "武侯区一环路南二段24号附16号"
+        },
+        {
+          "label": "天府艺术公园店",
+          "lngLat": [
+            104.019714,
+            30.713286
+          ],
+          "source": "https://www.amap.com/ssr/place/B0K34S0GQ0",
+          "locationType": "park",
+          "coordSource": "连锁补全 2026-12-18 · 天府艺术公园参考点",
+          "address": "金牛区北三环路一段111号 天府艺术公园18号楼1层101 · 标记为公园位置，非18号楼精确位置"
+        }
+      ]
+    },
+    "滨寿司": {
+      "points": [
+        {
+          "label": "锦华万达店",
+          "lngLat": [
+            104.094703,
+            30.623941
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/134848537.html",
+          "address": "锦华万达 伊藤洋华堂B1 FYT-22-4",
+          "addressSource": "https://www.trip.com/restaurant/china/chengdu/detail/restaurant-134848537/"
+        },
+        {
+          "label": "龙湖西宸天街店",
+          "lngLat": [
+            104.029318,
+            30.700744
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/136440334.html",
+          "address": "花照壁西顺街399号 A馆4F 40/41",
+          "addressSource": "https://m.map.360.cn/?new=1&pid=99dd08d7e3c0dffd&src=pc_shenbian"
+        },
+        {
+          "label": "群光广场店",
+          "lngLat": [
+            104.074377,
+            30.656553
+          ],
+          "source": "https://weibo.com/2/detail/5370325540012587",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 群光广场",
+          "address": "春熙路南段8号 群光广场 · 楼层、铺位待核"
+        },
+        {
+          "label": "七一国际广场店",
+          "lngLat": [
+            104.16948,
+            30.824542
+          ],
+          "source": "https://www.amap.com/place/B0LK3AZFFP",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 七一国际广场",
+          "address": "新泰东路71号 七一国际广场4F · 铺位待核"
+        },
+        {
+          "label": "城西优品道店",
+          "lngLat": [
+            104.004782,
+            30.666861
+          ],
+          "source": "https://us.trip.com/restaurant/china/chengdu/detail/restaurant-136382087/",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 城西优品道广场",
+          "address": "城西优品道 东坡路 E25-1-201"
+        },
+        {
+          "label": "高新伊藤店",
+          "lngLat": [
+            104.041646,
+            30.553071
+          ],
+          "source": "https://tw.trip.com/restaurant/china/chengdu/detail/restaurant-131071296/",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 伊藤洋华堂旗舰店",
+          "address": "天府二街999号 伊藤洋华堂B1 FYT-018"
+        },
+        {
+          "label": "龙湖滨江天街店",
+          "lngLat": [
+            104.122544,
+            30.667786
+          ],
+          "source": "https://www.douyin.com/video/7714555189562457522",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 龙湖成都滨江天街",
+          "address": "龙湖滨江天街 · 楼层、铺位待核"
+        },
+        {
+          "label": "春熙路店（阳光百货店）",
+          "lngLat": [
+            104.074958,
+            30.657765
+          ],
+          "source": "https://www.amap.com/place/B0J6UHK0PB",
+          "locationType": "mall",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "锦江区春熙路东段1号 阳光百货3F"
+        },
+        {
+          "label": "龙湖时代天街店",
+          "lngLat": [
+            103.918012,
+            30.75342
+          ],
+          "source": "https://www.amap.com/ssr/place/B0KDG4BAWA",
+          "locationType": "mall",
+          "coordSource": "连锁补全 2026-12-18 · 高德 POI 换算",
+          "address": "郫都区合作路89号 龙湖成都时代天街3F · 位置为估算，误差约 300–400 米"
+        },
+        {
+          "label": "仁和新城店",
+          "lngLat": [
+            104.04987,
+            30.589965
+          ],
+          "source": "https://www.amap.com/ssr/place/B0L0O9IT5J",
+          "locationType": "mall",
+          "coordSource": "连锁补全 2026-12-18 · 仁和新城共用坐标",
+          "address": "武侯区府城大道西段505号 仁和新城1栋5层附503号"
+        },
+        {
+          "label": "温江新光天地店",
+          "lngLat": [
+            103.858,
+            30.688
+          ],
+          "source": "https://www.amap.com/ssr/place/B0L067NQ97",
+          "locationType": "mall",
+          "coordSource": "连锁补全 2026-12-18 · 百度地图经度及合生汇纬度估算",
+          "address": "温江区光华大道三段1599号 新光天地1F · 位置为估算，误差约 400 米"
+        }
+      ]
+    },
+    "矮板凳": {
+      "points": [
+        {
+          "label": "天府环宇坊店",
+          "lngLat": [
+            104.034626,
+            30.480266
+          ],
+          "source": "https://ditu.amap.com/place/B0LAYDYBQC",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 中海天府环宇坊",
+          "address": "祥鹤三街398号 中海天府环宇坊3F 21–28"
+        },
+        {
+          "label": "航空港店",
+          "lngLat": [
+            104.001765,
+            30.573552
+          ],
+          "source": "https://www.amap.com/place/B001C8RPCX",
+          "locationType": "address",
+          "coordSource": "https://www.amap.com/place/B001C8RPCX",
+          "address": "黄河中路 蓝光国际城停车配套楼105号"
+        },
+        {
+          "label": "宽窄巷子店",
+          "lngLat": [
+            104.046528,
+            30.674641
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/15472777.html",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/15472777.html",
+          "address": "槐树街84号附7–11号"
+        },
+        {
+          "label": "犀浦店",
+          "lngLat": [
+            103.971558,
+            30.753475
+          ],
+          "source": "https://gs.ctrip.com/html5/you/foods/fooddetail/3128/130117299.html",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/130117299.html",
+          "address": "兴业南街31–33号 1–2F"
+        },
+        {
+          "label": "鹭洲里店",
+          "lngLat": [
+            104.040674,
+            30.551801
+          ],
+          "source": "https://www.trip.com/restaurant/china/chengdu/detail/restaurant-122740679/",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/122740679.html",
+          "address": "天府二街 建发鹭洲里B区6栋410"
+        },
+        {
+          "label": "九方花园城店",
+          "lngLat": [
+            104.062904,
+            30.591688
+          ],
+          "source": "https://www.trip.com/restaurant/china/chengdu/detail/restaurant-134131763/",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/134131763.html",
+          "address": "府城大道中段88号 高新招商花园城6F L601"
+        }
+      ]
+    },
+    "蜀上肴": {
+      "points": [
+        {
+          "label": "科华路店",
+          "lngLat": [
+            104.080772,
+            30.627823
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/130098656.html",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/130098656.html",
+          "address": "郭家桥北街5号附17号"
+        },
+        {
+          "label": "青羊宫店",
+          "lngLat": [
+            104.036918,
+            30.668816
+          ],
+          "source": "https://hk.trip.com/restaurant/china/chengdu/detail/restaurant-129566298/",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/129566298.html",
+          "address": "清江东路3号"
+        },
+        {
+          "label": "净居寺路店",
+          "lngLat": [
+            104.105316,
+            30.623624
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/5234839-dianping181790314.html",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/5234839.html",
+          "address": "净居寺路22号 绿野天城2层1–5号"
+        }
+      ]
+    },
+    "昊来了": {
+      "points": [
+        {
+          "label": "龙湖时代天街店",
+          "lngLat": [
+            103.920309,
+            30.757046
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/62281735.html",
+          "address": "合作路89号21栋附108号",
+          "addressSource": "https://www.amap.com/place/B0FFH2IQGR"
+        },
+        {
+          "label": "双楠二店",
+          "lngLat": [
+            104.017602,
+            30.645527
+          ],
+          "source": "https://www.amap.com/place/B0FFIB8BQV",
+          "locationType": "address",
+          "coordSource": "https://www.amap.com/place/B0FFIB8BQV",
+          "address": "逸霞街9号附17号"
+        },
+        {
+          "label": "双楠四店",
+          "lngLat": [
+            104.028808,
+            30.644671
+          ],
+          "source": "https://www.amap.com/place/B0FFJL1CI7",
+          "locationType": "address",
+          "coordSource": "https://www.amap.com/place/B0FFJL1CI7",
+          "address": "广福路5号附29号"
+        },
+        {
+          "label": "西村店",
+          "lngLat": [
+            104.000981,
+            30.672854
+          ],
+          "source": "https://www.amap.com/place/B0FFKSET0T",
+          "locationType": "address",
+          "coordSource": "https://www.amap.com/place/B0FFKSET0T",
+          "address": "贝森北路1号附201号"
+        },
+        {
+          "label": "华府大道店",
+          "lngLat": [
+            104.066108,
+            30.5303
+          ],
+          "source": "https://www.trip.com/restaurant/china/chengdu/detail/restaurant-62782980/",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/62782980.html",
+          "address": "天府大道南段138号 1F"
+        },
+        {
+          "label": "海昌·三利广场店",
+          "lngLat": [
+            104.06639,
+            30.494367
+          ],
+          "source": "https://us.trip.com/restaurant/china/chengdu/detail/restaurant-136411079/",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/136411079.html",
+          "address": "天府大道南段2034号 三利广场789街区1F 22号"
+        },
+        {
+          "label": "蜀汉路店",
+          "lngLat": [
+            104.024579,
+            30.687806
+          ],
+          "source": "https://tw.trip.com/restaurant/china/chengdu/detail/haolaile-sushi-77851544/",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/77851544.html",
+          "address": "蜀通西街18号附14号"
+        },
+        {
+          "label": "万象城店",
+          "lngLat": [
+            104.109254,
+            30.646878
+          ],
+          "source": "https://hk.trip.com/restaurant/china/chengdu/detail/restaurant-134122098/",
+          "locationType": "address",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/134122098.html",
+          "address": "双福一路58号附116号1F"
+        },
+        {
+          "label": "双楠一店",
+          "lngLat": [
+            104.018361,
+            30.64683
+          ],
+          "source": "https://www.amap.com/place/B0K0J55PM3",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "武侯区逸霞街9号附3号"
+        },
+        {
+          "label": "华润路店（翡翠天地店）",
+          "lngLat": [
+            104.08973,
+            30.615828
+          ],
+          "source": "https://www.amap.com/place/B0FFGWHOUY",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "锦江区华润路88号附13号"
+        },
+        {
+          "label": "龙泉世茂广场店",
+          "lngLat": [
+            104.185196,
+            30.585187
+          ],
+          "source": "https://www.amap.com/ssr/place/B0L24AOVCR",
+          "locationType": "mall",
+          "coordSource": "连锁补全 2026-12-18 · 世茂广场共用坐标",
+          "address": "龙泉驿区金枫路833号14栋附4号（下沉广场中国移动下面） · 另有1楼附2号的记录，请以现场为准"
+        }
+      ]
+    },
+    "组织向南": {
+      "points": [
+        {
+          "label": "组织向南川菜馆",
+          "lngLat": [
+            104.046244,
+            30.588935
+          ],
+          "source": "https://www.amap.com/place/B0FFI13NNA",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "武侯区万象南路669号 象南里1栋2楼212–213号"
+        }
+      ]
+    },
+    "陶德砂锅": {
+      "points": [
+        {
+          "label": "郫都蜀新天街店",
+          "lngLat": [
+            103.898922,
+            30.793051
+          ],
+          "source": "https://www.amap.com/place/B0LD551IMD",
+          "address": "望丛中路1199号 龙湖蜀新天街A馆4F · 铺位待核",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "东立国际店",
+          "lngLat": [
+            104.093394,
+            30.7048
+          ],
+          "source": "https://www.amap.com/place/B0J24AJ0Y7",
+          "address": "成华区羊子山路68号东立天地A区2楼 · 铺位待核",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "天府新谷店",
+          "lngLat": [
+            104.052232,
+            30.588658
+          ],
+          "source": "https://www.amap.com/place/B0J0UD7XPK",
+          "address": "高新区府城大道西段399号天府新谷8栋1单元2楼",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "春熙路店",
+          "lngLat": [
+            104.07663,
+            30.659735
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/134787270.html",
+          "address": "锦江区总府路8号1栋2-5层1号",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "光华店",
+          "lngLat": [
+            104.005971,
+            30.666189
+          ],
+          "source": "https://www.amap.com/place/B0HKAAFLMG",
+          "address": "青羊区青羊大道16号附5号2层",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "花照壁店",
+          "lngLat": [
+            104.034031,
+            30.701705
+          ],
+          "source": "https://www.amap.com/place/B0HGXO0GDT",
+          "address": "金牛区一品天下大街808号",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "科华路店",
+          "lngLat": [
+            104.074206,
+            30.620266
+          ],
+          "source": "https://www.amap.com/place/B0G27ACTPU",
+          "address": "武侯区科华中路76号",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "蜀汉店",
+          "lngLat": [
+            104.013585,
+            30.693339
+          ],
+          "source": "https://www.amap.com/place/B0FFJCV4RI",
+          "address": "金牛区蜀汉路494号",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "营门口店",
+          "lngLat": [
+            104.041503,
+            30.683632
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/79262364.html",
+          "address": "金牛区一环路西三段279号",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "双楠店",
+          "lngLat": [
+            104.017667,
+            30.650098
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/118707347.html",
+          "address": "武侯区置信路3号",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "锦华店",
+          "lngLat": [
+            104.094014,
+            30.626105
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/129598830.html",
+          "address": "锦江区三官堂街33号",
+          "addressSource": "https://www.taode1996.cn/h-col-110.html"
+        },
+        {
+          "label": "双流优品店",
+          "lngLat": [
+            103.909767,
+            30.598956
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 城南优品道",
+          "address": "双流区白衣上街177号优品道广场A馆2层 · 铺位待核"
+        },
+        {
+          "label": "三利爱琴海店",
+          "lngLat": [
+            104.066577,
+            30.495426
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 三利爱琴海购物中心",
+          "address": "天府新区华阳街道天府大道南段2034号三利爱琴海5F · 铺位待核"
+        },
+        {
+          "label": "七一国际广场店",
+          "lngLat": [
+            104.16948,
+            30.824542
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 七一国际广场",
+          "address": "新都区新泰东路71号七一国际广场5楼 · 铺位待核"
+        },
+        {
+          "label": "凯德魅力城店",
+          "lngLat": [
+            104.150112,
+            30.629486
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 凯德广场(魅力城店)",
+          "address": "成华区万科路9号凯德广场F2 · 铺位待核"
+        },
+        {
+          "label": "阳光新业店",
+          "lngLat": [
+            104.087813,
+            30.645613
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0FFFAB721",
+          "address": "锦江区一环路东五段55号阳光新业中心2层 · 铺位待核"
+        },
+        {
+          "label": "太古里店",
+          "lngLat": [
+            104.076947,
+            30.654754
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B001C7WM1D",
+          "address": "锦江区东大街下东大街段21号香槟广场1栋2层 · 铺位待核"
+        },
+        {
+          "label": "世豪广场店",
+          "lngLat": [
+            104.042477,
+            30.55249
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0FFF9UNIK",
+          "address": "高新区剑南大道中段998号世豪广场5楼 · 铺位待核"
+        },
+        {
+          "label": "东安天街店",
+          "lngLat": [
+            104.247331,
+            30.576718
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0IKMHJK7I",
+          "address": "龙泉驿区桃都大道中段666号龙湖东安天街A馆4楼 · 铺位待核"
+        },
+        {
+          "label": "旭辉广场店",
+          "lngLat": [
+            103.816077,
+            30.675896
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0I04ZJ0JI",
+          "address": "温江区学府路南段8号 旭辉Cmall 1号楼5F · 铺位待核"
+        },
+        {
+          "label": "世茂广场店",
+          "lngLat": [
+            104.185196,
+            30.585187
+          ],
+          "source": "https://www.taode1996.cn/h-col-110.html",
+          "locationType": "mall",
+          "coordSource": "https://you.ctrip.com/food/chengdu104/127806743.html",
+          "address": "龙泉驿区大面街道成都世茂广场4楼 · 铺位待核"
+        },
+        {
+          "label": "建设路店",
+          "lngLat": [
+            104.108217,
+            30.673563
+          ],
+          "source": "https://www.amap.com/place/B0HKTHGQ5O",
+          "locationType": "record",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "成华区二环路东二段7号附22号 招商东城国际A座2楼 · 门牌待核"
+        },
+        {
+          "label": "盐市口店",
+          "lngLat": [
+            104.069214,
+            30.658438
+          ],
+          "source": "https://www.amap.com/place/B0LBC7EL03",
+          "locationType": "mall",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "锦江区顺城大街8号 中环广场2楼"
+        }
+      ]
+    },
+    "沙胆彪炭炉": {
+      "points": [
+        {
+          "label": "锦华万达店",
+          "lngLat": [
+            104.094391,
+            30.623743
+          ],
+          "source": "https://www.amap.com/place/B0I0US909F",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 锦华万达广场",
+          "address": "锦华路一段68号 万达3F · 铺位待核"
+        },
+        {
+          "label": "北城天街店",
+          "lngLat": [
+            104.06327,
+            30.712137
+          ],
+          "source": "https://www.amap.com/place/B0JG97BF1M",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 龙湖北城天街购物广场",
+          "address": "五块石西路 龙湖北城天街B馆4F 012A–012B"
+        },
+        {
+          "label": "双流明城店",
+          "lngLat": [
+            103.91462,
+            30.577268
+          ],
+          "source": "https://www.trip.com/restaurant/china/chengdu/detail/restaurant-135937840/",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0FFH2JXVY",
+          "address": "西安路一段158号 明城购物中心东馆3F B301–302"
+        },
+        {
+          "label": "宽窄巷子店",
+          "lngLat": [
+            104.050898,
+            30.671184
+          ],
+          "source": "https://www.amap.com/place/B0G17CWRZS",
+          "locationType": "address",
+          "coordSource": "https://www.amap.com/place/B0G17CWRZS",
+          "address": "吉祥街16号附1号"
+        }
+      ]
+    },
+    "费大厨": {
+      "points": [
+        {
+          "label": "IFS国金店",
+          "lngLat": [
+            104.079071,
+            30.657727
+          ],
+          "source": "https://www.scjjrb.cn/2025/05/03/99433917.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 国际金融中心",
+          "address": "春熙路 IFS国金中心6F · 铺位待核"
+        },
+        {
+          "label": "成都万象城店",
+          "lngLat": [
+            104.112757,
+            30.651204
+          ],
+          "source": "https://news.chengdu.cn/2026/0215/6991bca7bda5fc6bcf80f2c5.shtml",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 成都万象城",
+          "address": "双庆路8号 成都万象城 · 楼层、铺位待核"
+        }
+      ]
+    },
+    "矢野荟": {
+      "points": [
+        {
+          "label": "失野荟·世豪翡丽店",
+          "lngLat": [
+            104.042356,
+            30.550288
+          ],
+          "source": "https://www.amap.com/place/B0I0X7APEQ",
+          "locationType": "mall",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "武侯区剑南大道 世豪广场南馆1F"
+        }
+      ]
+    },
+    "烤匠": {
+      "points": [
+        {
+          "label": "太古里店",
+          "lngLat": [
+            104.078554,
+            30.652888
+          ],
+          "source": "https://www.amap.com/place/B0KR1ALB52",
+          "address": "东大街下东大街段166号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "温江旭辉Cmall店",
+          "lngLat": [
+            103.816237,
+            30.676502
+          ],
+          "source": "https://www.amap.com/place/B0KD0A30C0",
+          "address": "学府路南段8号温江旭辉广场4楼F4025号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "春熙路店",
+          "lngLat": [
+            104.076827,
+            30.654731
+          ],
+          "source": "https://www.amap.com/place/B0JB9H1PUO",
+          "address": "东大街97号香槟广场1幢3层317-318号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "港汇天地",
+          "lngLat": [
+            104.055162,
+            30.539558
+          ],
+          "source": "https://www.amap.com/place/B0I305M48D",
+          "address": "天府五街999号港汇天地负一楼 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "卓锦曼购中心店",
+          "lngLat": [
+            104.13373,
+            30.597935
+          ],
+          "source": "https://www.amap.com/place/B0HDRLSONT",
+          "address": "枫树街2号卓锦曼购中心3楼20-21号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "晶融汇店",
+          "lngLat": [
+            104.079287,
+            30.653808
+          ],
+          "source": "https://www.amap.com/place/B0G27BDC97",
+          "address": "西糠市街与中纱帽街交汇处晶融汇3楼 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "春熙路群光广场店",
+          "lngLat": [
+            104.074288,
+            30.65623
+          ],
+          "source": "https://www.amap.com/place/B0FFJT19CQ",
+          "address": "春熙路南段8号群光广场9楼 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "IFS店",
+          "lngLat": [
+            104.078425,
+            30.656971
+          ],
+          "source": "https://www.amap.com/place/B0FFILAVWY",
+          "address": "红星路三段1号成都IFS国际金融中心商场7楼L707号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "凯德天府店",
+          "lngLat": [
+            104.066646,
+            30.605407
+          ],
+          "source": "https://www.amap.com/place/B0FFFQYBVC",
+          "address": "天仁路388号凯德天府6层06-13室",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "龙湖北城天街店",
+          "lngLat": [
+            104.063363,
+            30.713659
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/62562335.html",
+          "address": "五块石西路龙湖北城天街购物中心北馆5楼 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "环球中心店",
+          "lngLat": [
+            104.061857,
+            30.572831
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/22563427.html",
+          "address": "天府大道北段1700号 环球中心E区4楼A馆 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "龙泉万达店",
+          "lngLat": [
+            104.267648,
+            30.569624
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/22563279.html",
+          "address": "创业北街8号万达广场室内步行街四层 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "金牛凯德店",
+          "lngLat": [
+            104.041761,
+            30.705991
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/16032887.html",
+          "address": "交大路凯德广场·金牛05层34号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "建设路店",
+          "lngLat": [
+            104.100553,
+            30.671741
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/15095714.html",
+          "address": "建设路26号第五大道2楼",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "科华北路店",
+          "lngLat": [
+            104.074922,
+            30.625634
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/5265556.html",
+          "address": "科华北路143号蓝色加勒比广场1楼 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "龙湖滨江店",
+          "lngLat": [
+            104.122301,
+            30.668081
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/130109844.html",
+          "address": "龙湖滨江天街5层39号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "青羊万达店",
+          "lngLat": [
+            103.972397,
+            30.678571
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/15729967.html",
+          "address": "日月大道一段978号4楼4030-4032室",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "鹏瑞利店",
+          "lngLat": [
+            103.960253,
+            30.673424
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/136375576.html",
+          "address": "光华北三路55号鹏瑞利青羊广场L2层01B-02号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "世茂广场店",
+          "lngLat": [
+            104.185196,
+            30.585187
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/127806743.html",
+          "address": "金枫路833号成都世茂广场5楼01-02号商铺",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "成都大悦城店",
+          "lngLat": [
+            104.007839,
+            30.629361
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/20356203.html",
+          "address": "大悦路518号成都大悦城4楼004号商铺",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "凯德魅力城店",
+          "lngLat": [
+            104.15027,
+            30.62889
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/130704454.html",
+          "address": "万科路9号凯德广场(魅力城店)4楼403-404",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "印象城店",
+          "lngLat": [
+            104.104601,
+            30.676817
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/132184573.html",
+          "address": "建设北路二段印象城4楼 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "银泰城店",
+          "lngLat": [
+            104.055451,
+            30.543786
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/129568862.html",
+          "address": "天府四街1999号银泰城商场5楼528、529",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "天府新区三利爱琴海店",
+          "lngLat": [
+            104.06671,
+            30.494972
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/136439661.html",
+          "address": "天府大道南段三利广场爱琴海购物公园4层 · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "远大购物中心店",
+          "lngLat": [
+            104.068532,
+            30.532702
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/118699221.html",
+          "address": "天府大道南段255号远大购物中心A馆5层L508",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "双流明城购物中心店",
+          "lngLat": [
+            103.913988,
+            30.57733
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/134134867.html",
+          "address": "西安路一段158号明城购物中心西馆4F · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "郫都电子科大店",
+          "lngLat": [
+            103.920654,
+            30.754736
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/118722094.html",
+          "address": "合作路89号龙湖时代天街2期24栋B馆4层27-28号",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "郫都蜀新天街店",
+          "lngLat": [
+            103.900242,
+            30.793216
+          ],
+          "source": "https://you.ctrip.com/food/chengdu104/136427964.html",
+          "address": "创智北环路与创智东一路交汇处龙湖蜀新天街A馆5F · 铺位待核",
+          "addressSource": "https://kaojiang.net/stores.html"
+        },
+        {
+          "label": "成都锦江大融城店",
+          "lngLat": [
+            104.153135,
+            30.607687
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 成都锦江大融城",
+          "address": "喜树街35号锦江大融城1号楼6楼L610"
+        },
+        {
+          "label": "锦华万达店",
+          "lngLat": [
+            104.094391,
+            30.623743
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 锦华万达广场",
+          "address": "二环路东五段29号万达广场三楼 · 铺位待核"
+        },
+        {
+          "label": "城南优品道广场店",
+          "lngLat": [
+            103.909767,
+            30.598956
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 城南优品道",
+          "address": "城南优品道广场A馆3层314-315号"
+        },
+        {
+          "label": "来福士广场店",
+          "lngLat": [
+            104.065338,
+            30.634076
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 来福士广场",
+          "address": "人民南路四段3号来福士广场2楼L2-21、22号"
+        },
+        {
+          "label": "龙湖·金楠天街店",
+          "lngLat": [
+            103.993691,
+            30.651089
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 龙湖金楠天街购物广场",
+          "address": "晋阳路与晋吉北路交汇处龙湖.金楠天街5层 · 铺位待核"
+        },
+        {
+          "label": "城西优品道店",
+          "lngLat": [
+            104.004782,
+            30.666861
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 城西优品道广场",
+          "address": "东坡路24号1楼"
+        },
+        {
+          "label": "金牛万达店",
+          "lngLat": [
+            104.072089,
+            30.689071
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 金牛万达广场购物中心",
+          "address": "一环路北三段金牛万达广场4楼万达影城旁 · 铺位待核"
+        },
+        {
+          "label": "龙湖上城天街店",
+          "lngLat": [
+            104.069554,
+            30.686691
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 龙湖上城天街",
+          "address": "龙湖上城天街 · 官网列5F 02、03号，另有4F记录，请以商场为准"
+        },
+        {
+          "label": "龙湖西宸天街店",
+          "lngLat": [
+            104.029479,
+            30.70029
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 龙湖西宸天街",
+          "address": "营门口街道花照壁西顺街399号首开龙湖成都西宸天街A馆4楼36-38号"
+        },
+        {
+          "label": "成都万象城店",
+          "lngLat": [
+            104.112317,
+            30.651855
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 万象城A馆",
+          "address": "双庆路8号万象城A馆3楼351号"
+        },
+        {
+          "label": "银泰in99店",
+          "lngLat": [
+            104.06718,
+            30.587217
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 银泰中心",
+          "address": "自由贸易试验区天府大道北段1199号银泰中心in99L7层721号商铺"
+        },
+        {
+          "label": "天府和悦店",
+          "lngLat": [
+            104.080935,
+            30.489928
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 天府和悦广场",
+          "address": "麓山大道二段199号天府和悦广场A馆3层18号"
+        },
+        {
+          "label": "天府大悦城店",
+          "lngLat": [
+            104.086474,
+            30.435884
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 天府大悦城",
+          "address": "兴康三街505号L5-3536号"
+        },
+        {
+          "label": "温江合生汇",
+          "lngLat": [
+            103.861224,
+            30.688377
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 成都合生汇",
+          "address": "光华大道三段1588号1栋附401号4F层L4-12A号"
+        },
+        {
+          "label": "蜀都万达店",
+          "lngLat": [
+            103.905674,
+            30.810016
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 蜀都万达",
+          "address": "望丛东路139号万达广场3楼3059-3060室"
+        },
+        {
+          "label": "郫县后花园爱琴海店",
+          "lngLat": [
+            103.989587,
+            30.739883
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 爱琴海购物公园",
+          "address": "国宁东路919号爱琴海购物中心4楼"
+        },
+        {
+          "label": "新都七一店",
+          "lngLat": [
+            104.16948,
+            30.824542
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 七一国际广场",
+          "address": "蓉都大道南一段七一国际广场L4层4003-4008号"
+        },
+        {
+          "label": "龙湖锦宸天街店",
+          "lngLat": [
+            104.072033,
+            30.762798
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "OpenStreetMap · 龙湖锦宸天街",
+          "address": "大丰街道大天路699号A馆4楼4F-06、4F-07号"
+        },
+        {
+          "label": "世豪广场店",
+          "lngLat": [
+            104.042477,
+            30.55249
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0FFF9UNIK",
+          "address": "剑南大道中段998号世豪广场5楼c502室"
+        },
+        {
+          "label": "仁和新城店",
+          "lngLat": [
+            104.04987,
+            30.589965
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0IKYZBNNO",
+          "address": "府城大道西段505号仁和新城购物中心5楼504号"
+        },
+        {
+          "label": "龙湖东安天街店",
+          "lngLat": [
+            104.247331,
+            30.576718
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "https://www.amap.com/place/B0IKMHJK7I",
+          "address": "桃都大道中段666号龙湖·成都东安天街A馆-4F-26号、A馆-4F-27号"
+        },
+        {
+          "label": "龙湖成都武侯欢肆店",
+          "lngLat": [
+            103.980845,
+            30.623507
+          ],
+          "source": "https://kaojiang.net/stores.html",
+          "locationType": "mall",
+          "coordSource": "来凤五路56号 · 武侯欢肆楼内两处商户位置中点 B0K1DREU0Q / B0G03MG68D",
+          "address": "来凤五路56号A馆-1F-12号"
+        }
+      ]
+    },
+    "福顺菜馆": {
+      "points": [
+        {
+          "label": "刘福顺菜馆（光明苑店）",
+          "lngLat": [
+            103.988347,
+            30.553767
+          ],
+          "source": "https://amap.com/ssr/search?city=510100&query=刘福顺菜馆光明苑店",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "川大路三段76号"
+        }
+      ],
+      "area": "江安",
+      "spot": "小西南门"
+    },
+    "花雕醉鸡": {
+      "points": [
+        {
+          "label": "丁一鸣花雕醉鸡（川大江安店）",
+          "lngLat": [
+            103.988247,
+            30.554167
+          ],
+          "source": "https://amap.com/ssr/search?city=510100&query=丁一鸣花雕醉鸡川大江安店",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "川大路三段108号 光明苑4栋附7号"
+        }
+      ],
+      "area": "江安",
+      "spot": "菜场"
+    },
+    "摆渡人": {
+      "points": [
+        {
+          "label": "摆渡人泰式餐厅（川大店）",
+          "lngLat": [
+            103.986552,
+            30.555971
+          ],
+          "source": "https://amap.com/ssr/search?city=510100&query=摆渡人泰式餐厅川大店",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "光明苑26栋6–7号"
+        }
+      ],
+      "area": "江安",
+      "spot": "菜场"
+    },
+    "兄弟小厨": {
+      "points": [
+        {
+          "label": "兄弟小厨家常菜馆（黄河中路店）",
+          "lngLat": [
+            104.003897,
+            30.566115
+          ],
+          "source": "https://amap.com/ssr/search?city=510100&query=兄弟小厨家常菜馆黄河中路店",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "黄河中路一段277号"
+        }
+      ],
+      "area": "江安",
+      "spot": "东门"
+    },
+    "望江铁板烧": {
+      "points": [],
+      "area": "望江",
+      "spot": "西门"
+    },
+    "望江南门菠萝包": {
+      "points": [
+        {
+          "label": "港师傅·菠萝包（武侯锦绣店）",
+          "lngLat": [
+            104.070229,
+            30.627035
+          ],
+          "source": "https://amap.com/ssr/search?city=510100&query=港师傅菠萝包武侯锦绣店",
+          "locationType": "address",
+          "coordSource": "Muse · 2026-12-18 · WGS-84 · 估计误差 50–150 米",
+          "address": "锦绣路10号"
+        }
+      ],
+      "area": "望江",
+      "spot": "南门"
+    },
+    "江安菜场南充锅盔": {
+      "points": [],
+      "area": "江安",
+      "spot": "菜场"
+    },
+    "江安小西南门/南门麻滋": {
+      "points": [],
+      "area": "江安",
+      "spot": "小西南门/南门"
+    }
+  }
+}

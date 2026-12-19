@@ -1,0 +1,15 @@
+{
+  "bounds": [
+    103.78,
+    30.38,
+    104.32,
+    30.9
+  ],
+  "center": [
+    104.04,
+    30.62
+  ],
+  "minzoom": 10,
+  "maxzoom": 15,
+  "source": "Protomaps Basemap build 20261216 (OpenStreetMap)"
+}

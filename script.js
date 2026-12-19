@@ -2564,15 +2564,19 @@ function initAdminGuestbook() {
   });
 }
 
+function ensureHeadingId(heading, index) {
+  if (!heading.id || document.getElementById(heading.id) !== heading) {
+    const base = `section-${index + 1}`;
+    let id = base;
+    let suffix = 2;
+    while (document.getElementById(id)) id = `${base}-${suffix++}`;
+    heading.id = id;
+  }
+}
+
 function buildOutlineLinks(nav, headings) {
   const links = headings.map((heading, index) => {
-    if (!heading.id || document.getElementById(heading.id) !== heading) {
-      const base = `section-${index + 1}`;
-      let id = base;
-      let suffix = 2;
-      while (document.getElementById(id)) id = `${base}-${suffix++}`;
-      heading.id = id;
-    }
+    ensureHeadingId(heading, index);
     const link = document.createElement("a");
     link.href = `#${encodeURIComponent(heading.id)}`;
     const label = document.createElement("span");
@@ -2632,6 +2636,26 @@ function initArticleOutline() {
   const hasStepHeadings = !headings.length && headingsFor("h1").length >= 2;
   headings = headingsFor(hasStepHeadings ? "h1, h3" : "h2, h3");
   if (headings.length < 3) return;
+  // The food menu uses the same stable anchors, without a second directory.
+  if (isChengduFoodArticle) headings.forEach(ensureHeadingId);
+  else initReadingOutline(headings);
+
+  const progress = document.createElement("div");
+  progress.className = "reading-scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.append(progress);
+  if (!window.CSS?.supports("animation-timeline: scroll()")) {
+    const updateProgress = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0})`;
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+  }
+}
+
+function initReadingOutline(headings) {
   const rail = document.createElement("nav");
   rail.className = "reading-toc-rail";
   rail.setAttribute("aria-label", "文章目录");
@@ -2658,20 +2682,6 @@ function initArticleOutline() {
     headings.forEach((heading) => observer.observe(heading));
   }
   window.addEventListener("scrollend", markCurrent);
-
-  const progress = document.createElement("div");
-  progress.className = "reading-scroll-progress";
-  progress.setAttribute("aria-hidden", "true");
-  document.body.append(progress);
-  if (!window.CSS?.supports("animation-timeline: scroll()")) {
-    const updateProgress = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = `scaleX(${total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0})`;
-    };
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-  }
 }
 
 function initSpecComparisons() {
@@ -2709,6 +2719,9 @@ function initVisitorCount() {
     });
 }
 
+// The editor rebuilds article HTML, so attach the menu by permalink.
+const isChengduFoodArticle = window.location?.pathname.endsWith("/posts/articles/" + encodeURIComponent("2026-11-30-成都今天吃什么成都美食从夯到拉记录贴持续更新中.html"));
+
 initSpecComparisons();
 initArticleOutline();
 initBlogAutoList();
@@ -2723,3 +2736,7 @@ initAdminGuestbook();
 initVisitorCount();
 initBackToTop();
 initRevealOnScroll();
+
+if (isChengduFoodArticle) {
+  import("./assets/food/board.mjs?v=map-5").catch(console.error);
+}

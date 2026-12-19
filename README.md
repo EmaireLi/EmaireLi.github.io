@@ -19,6 +19,15 @@
 
 展开 **直发 GitHub 仓库（可选）** 时，编辑器复用仅授予本仓库 `Contents: Read and write` 的内存级细粒度 Token（刷新或离开即焚，`pagehide` 自动清除），通过 `archive-core.js` 与 `editor-publish.js` 同构计算最新 `posts/posts.json`、`index.html`、`assets/tags.json`、`feed.xml` 与 `feed.json`，将文章 HTML、待上传压缩配图与上述归档产物合并为单次 Git 提交（含远端 `HEAD` 冲突校验）。
 
+## 成都美食地图与标点工具
+
+启动 `python3 -m http.server 8000`，打开[成都美食文章](posts/articles/2026-11-30-成都今天吃什么成都美食从夯到拉记录贴持续更新中.html)。黑板菜单替代本文的普通目录，点击店名跳到原文点评。在文章地址后加 `?map=1` 可直接打开地图。原文和地图共用筛选条件。点击地图下方已标注的店名，只显示当前条件内该店的所有分店，再点一次取消。点击标记查看地址和点评，同一位置有多家店时可在弹窗里切换。
+
+- **维护文章**。保留原文件名，`script.js` 按路径加载 `assets/food/board.mjs`。正文用二级标题表示等级，三级标题按 `店名｜品类 人均` 编写。店名须与 [chengdu-meta.json](assets/food/chengdu-meta.json) 的 `places` 键一致。菜单、地图和筛选都排除“五里关”和“拉完了”整档。
+- **新增或调整位置**。在文章地址后加 `?pick`，选中店名，选择新增位置或已有分店，填写分店名。在图上点选、拖动已有标记，或粘贴高德经度和纬度后点击“转换并定位”。工具将高德坐标转换为 WGS-84。刷新前导出 JSON，核对差异后替换 `assets/food/chengdu-meta.json`。工具只修改页面内的数据。
+- **记录定位依据**。每个分店对应一个 `points` 条目，`lngLat` 依次为经度、纬度。商场定位用 `locationType: "mall"`，在 `address` 中注明已核实的楼层和铺位。沿街门店按门牌定位。身份或地址存疑时不添加点位，无坐标的店保留 `points: []`。
+- **维护底图**。瓦片、字体和 MapLibre 均随站托管，浏览时无需地图 Key。范围及署名见[资源说明](assets/map/chengdu/NOTICE.md)，重建命令见[生成脚本](scripts/build-chengdu-map.cjs)。只更新门店时无需重建底图。
+
 ## 编辑器图片工具
 
 左侧工具栏支持两种方式插图：
@@ -244,6 +253,7 @@ NODE_PATH=/tmp/personal-site-security-tests/node_modules node scripts/check-work
 | XHS 导入、文章目录识别 | `node --check scripts/import-xhs-notes.js`、`node scripts/check-post-directories.js`；发布说明见“导入小红书笔记” |
 | 编辑器标签与直发发布流 | `node scripts/check-editor-tags.js`、`node scripts/check-editor-publish.js` |
 | 归档标签 URL、年份展开 | 分别运行 `node scripts/check-archive-filter-state.js`、`node scripts/check-archive-disclosure.js` |
+| 成都美食菜单、地图与标点工具 | `node scripts/check-food-board.js`，并在桌面和 390px 宽度检查菜单跳转、分店筛选、同址弹窗和标点导出 |
 | 阅读导航、灯箱与对比滑块 | `node scripts/check-reading-and-media.js` |
 | 独立摄影相册与 EXIF 展签 | `node scripts/check-photos.mjs` |
 | 公开留言说明 | `node scripts/check-guestbook-disclosure.js`；这不代替 Worker/API 行为验证 |
