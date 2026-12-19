@@ -89,94 +89,89 @@
 &lt;p&gt;现在用Muse用6.3 Astra感觉很厉害很方便。回头看以前的GPT-4o就觉得很业绩。但实际上那个时候，我也觉得它是跨时代的模型。问题是我已经想不起来当时到底是什么感觉了。&lt;/p&gt;
 &lt;p&gt;所以开此文章专门记我当时第一次用这些工具的真实感受。&lt;/p&gt;
 
-&lt;p&gt;⭐ 行业节点　◆ 我的个人节点&lt;/p&gt;
-
-&lt;h2&gt;◆ Muse + Orca 多 Agent 协作&lt;/h2&gt;
+&lt;h2&gt;Muse + Orca 多 Agent 协作&lt;/h2&gt;
 &lt;p&gt;2026.12.13&lt;br /&gt;
 Muse 当额度监工，Orca 里让 Gemini、GPT、DeepSeek 互相讨论、写代码、迭代，我在日记里写“真有点牛逼了”。这是我最明确的一次震撼：单个模型已经不够了，多个 Agent 开始像一个小团队一样工作。&lt;/p&gt;
 
-&lt;h2&gt;⭐ GPT-6.3 Astra&lt;/h2&gt;
+&lt;h2&gt;GPT-6.3 Astra&lt;/h2&gt;
 &lt;p&gt;2026.12.11&lt;br /&gt;
 最新旗舰推理模型，新增原生影音理解。&lt;/p&gt;
 
-&lt;h2&gt;⭐ Gemini 4 系列&lt;/h2&gt;
+&lt;h2&gt;Gemini 4 系列&lt;/h2&gt;
 &lt;p&gt;2026.10.13&lt;br /&gt;
 Argon 首发 GA；11 月陆续推出 Carbon（11/10）、Hydrogen（11/12）、Neon（11/18）。&lt;/p&gt;
 
-&lt;h2&gt;⭐ Meta Muse&lt;/h2&gt;
+&lt;h2&gt;Meta Muse&lt;/h2&gt;
 &lt;p&gt;2026.09.08&lt;br /&gt;
 大众向常驻 AI 个人助手。&lt;/p&gt;
 
-&lt;h2&gt;⭐ GPT-6 Astra&lt;/h2&gt;
+&lt;h2&gt;GPT-6 Astra&lt;/h2&gt;
 &lt;p&gt;2026.09.03–04&lt;br /&gt;
 首次启用顶级 Astra 档位，9 月 22 日补 Sol / Luna，11 月 17 日发布 6.2。&lt;/p&gt;
 
-&lt;h2&gt;◆ Codex 账号被封&lt;/h2&gt;
+&lt;h2&gt;Codex 账号被封&lt;/h2&gt;
 &lt;p&gt;2026.07.14&lt;br /&gt;
 账号被封后明显觉得倒霉。这件事本身不算技术突破，但它证明我已经开始依赖 Coding Agent 了，它没了会真的影响我的工作流。&lt;/p&gt;
 
-&lt;h2&gt;⭐ GPT-5.6 系列&lt;/h2&gt;
+&lt;h2&gt;GPT-5.6 系列&lt;/h2&gt;
 &lt;p&gt;2026.07.09&lt;br /&gt;
 改用 Sol / Terra / Luna 三档命名；同日 Codex 合并回 ChatGPT 桌面端。&lt;/p&gt;
 
-&lt;h2&gt;⭐ Claude Fable 5&lt;/h2&gt;
+&lt;h2&gt;Claude Fable 5&lt;/h2&gt;
 &lt;p&gt;2026.06.09&lt;br /&gt;
 公开发布 Mythos 级长程模型，9 月 1 日更新 5.1，11 月 9 日更新 5.2。&lt;/p&gt;
 
-&lt;h2&gt;◆ AI 复刻 Vulkan 渲染器&lt;/h2&gt;
+&lt;h2&gt;AI 复刻 Vulkan 渲染器&lt;/h2&gt;
 &lt;p&gt;2026.05.10&lt;br /&gt;
 让 AI 用 Vulkan 复刻我自己写的纯 C++ 渲染器，我在日记里写“唉写得真好啊”。这是我第一次明确觉得，AI 不只是答题工具，而是能参与真实工程的协作者。&lt;/p&gt;
 
-&lt;h2&gt;⭐ Orca&lt;/h2&gt;
+&lt;h2&gt;Orca&lt;/h2&gt;
 &lt;p&gt;2026.03&lt;br /&gt;
 开源多智能体协作 IDE，用 worktree 并行调度多个 Agent。&lt;/p&gt;
 
-&lt;h2&gt;⭐ Codex 独立桌面端&lt;/h2&gt;
+&lt;h2&gt;Codex 独立桌面端&lt;/h2&gt;
 &lt;p&gt;2026.02.02&lt;br /&gt;
 macOS 首发，3 月 5 日推出 Windows 版，把本地 Coding Agent 带出黑框框。&lt;/p&gt;
 
-&lt;h2&gt;⭐ OpenClaw（小龙虾）&lt;/h2&gt;
+&lt;h2&gt;OpenClaw（小龙虾）&lt;/h2&gt;
 &lt;p&gt;2026.01.30&lt;br /&gt;
 更名正式开源并爆火的个人 AI Agent，前身始于 2025.11.24；2026 年 8 月底发布 2.0。&lt;/p&gt;
 
-&lt;h2&gt;◆ Gemini Pro 学生优惠与锁区&lt;/h2&gt;
+&lt;h2&gt;Gemini Pro 学生优惠与锁区&lt;/h2&gt;
 &lt;p&gt;2025.06.06&lt;br /&gt;
 开始研究学生优惠，结果发现 Google 锁区。从这时起，我关注的不只是模型强不强，还有能不能用、用不用得起、额度够不够。&lt;/p&gt;
 
-&lt;h2&gt;◆ AI 帮忙简化代码&lt;/h2&gt;
+&lt;h2&gt;AI 帮忙简化代码&lt;/h2&gt;
 &lt;p&gt;2025.04.28&lt;br /&gt;
 力扣题先自己想出大半，再让 AI 简化。开始形成习惯：先自己思考，再让 AI 辅助，而不是直接让它替我想。&lt;/p&gt;
 
-&lt;h2&gt;⭐ OpenAI Codex 重启（CLI / Web）&lt;/h2&gt;
+&lt;h2&gt;OpenAI Codex 重启（CLI / Web）&lt;/h2&gt;
 &lt;p&gt;2025.04–05&lt;br /&gt;
 4 月 16 日开源 Codex CLI，5 月 16 日上线云端沙盒 Web 版。&lt;/p&gt;
 
-&lt;h2&gt;◆ 本地 LM&lt;/h2&gt;
+&lt;h2&gt;本地 LM&lt;/h2&gt;
 &lt;p&gt;2025.03.02&lt;br /&gt;
 帮朋友在本地跑声音分割模型，还赚了 20 块。第一次感觉到，模型不只是网页聊天框，也能在自己电脑上干活。&lt;/p&gt;
 
-&lt;h2&gt;⭐ Claude Code&lt;/h2&gt;
+&lt;h2&gt;Claude Code&lt;/h2&gt;
 &lt;p&gt;2025.02.24&lt;br /&gt;
 首个模型厂商官方终端 Coding Agent，5 月 22 日正式版 GA。&lt;/p&gt;
 
-&lt;h2&gt;⭐ MCP&lt;/h2&gt;
+&lt;h2&gt;MCP&lt;/h2&gt;
 &lt;p&gt;2024.11.25&lt;br /&gt;
 Anthropic 开源统一工具与本地数据接口协议。&lt;/p&gt;
 
-&lt;h2&gt;⭐ GPT-4o&lt;/h2&gt;
+&lt;h2&gt;GPT-4o&lt;/h2&gt;
 &lt;p&gt;2024.05.13&lt;br /&gt;
 原生多模态，文本、图片、音频合一，一代全能模型。&lt;/p&gt;
 
-&lt;h2&gt;⭐ GPT-4 / Claude 初代&lt;/h2&gt;
+&lt;h2&gt;GPT-4 / Claude 初代&lt;/h2&gt;
 &lt;p&gt;2023.03.14&lt;br /&gt;
 GPT-4 跨过实用门槛；Anthropic 同日发布初代 Claude。&lt;/p&gt;
 
-&lt;h2&gt;⭐ ChatGPT（GPT-3.5）&lt;/h2&gt;
+&lt;h2&gt;ChatGPT（GPT-3.5）&lt;/h2&gt;
 &lt;p&gt;2022.11.30&lt;br /&gt;
-对话式写码起点，开始复制粘贴改程序。&lt;/p&gt;
-
-&lt;hr /&gt;
-&lt;p&gt;以后每个新模型，就按上面这个格式&lt;/p&gt;</content>
+对话式写码起点，开始复制粘贴改程序。&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>https://emaireli.github.io/posts/articles/2026-11-03-%E9%94%81%E9%AA%A8%E9%AA%A8%E6%8A%98%E8%AE%B0%E5%BD%95%E5%B8%96.html</id>
