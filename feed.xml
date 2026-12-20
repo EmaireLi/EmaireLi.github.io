@@ -8,13 +8,15 @@
   <updated>2026-12-20T00:00:00Z</updated>
   <entry>
     <id>https://emaireli.github.io/posts/articles/2026-12-19-%E6%88%91%E7%94%A8-ai-%E7%9A%84%E6%84%9F%E5%8F%97%E8%AE%B0%E5%BD%95.html</id>
-    <title>我用 AI 的感受记录</title>
+    <title>未来何在？——自用AI/相关工具记录贴</title>
     <link href="https://emaireli.github.io/posts/articles/2026-12-19-%E6%88%91%E7%94%A8-ai-%E7%9A%84%E6%84%9F%E5%8F%97%E8%AE%B0%E5%BD%95.html"/>
     <updated>2026-12-20T00:00:00Z</updated>
     <category term="技术"/><category term="工具"/>
-    <content type="html">&lt;p&gt;26年真得是 AI&amp;amp;AI工具 元年了，发展太快了，可能过两周就有一个新模型/新工具出来，然后天天“眩晕瘫坐失业”。&lt;/p&gt;
-&lt;p&gt;现在（2026.12.20）用Muse用6.3 Astra很厉害很方便。回头看以前用了很久的GPT-4o就觉得很业绩。但实际那个时候，它是跨时代的模型。问题是已经想不起来当时具体是什么感受了。&lt;/p&gt;
-&lt;p&gt;所以开此文章专门记我第一次用这些工具的真实感受。&lt;/p&gt;
+    <content type="html">&lt;blockquote&gt;
+&lt;p&gt;26年真得是 AI&amp;amp;AI工具 元年了，发展太快了，可能过两周就有一个新模型/新工具出来，然后天天“眩晕瘫坐失业”。&lt;br&gt;
+现在（2026.12.20）用Muse用6.3 Astra很厉害很方便。回头看以前用了很久的GPT-4o就觉得很业绩。但实际那个时候，它是跨时代的模型。问题是已经想不起来当时具体是什么感受了。&lt;br&gt;
+所以开此文章专门记我第一次用这些工具的真实感受。&lt;/p&gt;
+&lt;/blockquote&gt;
 &lt;h2&gt;&lt;span class=&quot;timeline-date&quot;&gt;26.12.13&lt;/span&gt; Muse + Orca 多 Agent 协作&lt;/h2&gt;
 &lt;p&gt;26.03 Orca发布：开源多智能体协作 IDE，用 worktree 并行调度多个 Agent。&lt;/p&gt;
 &lt;ul&gt;
