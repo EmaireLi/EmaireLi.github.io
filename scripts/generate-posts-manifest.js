@@ -29,7 +29,7 @@ function run() {
       const dir = path.join(postsDir, folder);
       if (!fs.existsSync(dir)) return [];
       return fs.readdirSync(dir, { withFileTypes: true })
-        .filter((entry) => entry.isFile() && entry.name.endsWith(".html") && entry.name !== "new-post-template.html")
+        .filter((entry) => entry.isFile() && (entry.name.endsWith(".html") || (folder === "articles" && entry.name.endsWith(".md"))) && entry.name !== "new-post-template.html")
         .map((entry) => `${folder}/${entry.name}`);
     })
     .sort((a, b) => b.localeCompare(a));
@@ -38,11 +38,18 @@ function run() {
   const indexHtml = fs.readFileSync(indexPath, "utf8");
   const artifacts = core.buildSiteArtifacts({
     postFiles,
+    renderMarkdown: (file, text) => require("../post-format.js").renderSource(file, text),
     indexHtml,
     photoCount: readPhotoCount(),
     siteBaseUrl: process.env.SITE_BASE_URL || "https://emaireli.github.io",
   });
 
+  for (const [file, html] of artifacts.generated) {
+    const output = path.join(repoRoot, "_site", "posts", file);
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    fs.writeFileSync(output, html, "utf8");
+  }
+  console.log(`Rendered ${artifacts.generated.size} Markdown articles`);
   fs.writeFileSync(path.join(repoRoot, "feed.xml"), artifacts.feedXml, "utf8");
   fs.writeFileSync(path.join(repoRoot, "feed.json"), artifacts.feedJson, "utf8");
   fs.writeFileSync(manifestPath, artifacts.manifestJson, "utf8");

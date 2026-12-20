@@ -12,7 +12,7 @@ function readRepoPosts() {
     const dir = path.join(root, "posts", folder);
     if (!fs.existsSync(dir)) continue;
     for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (!item.isFile() || !item.name.endsWith(".html") || item.name === "new-post-template.html") continue;
+      if (!item.isFile() || !(item.name.endsWith(".html") || (folder === "articles" && item.name.endsWith(".md"))) || item.name === "new-post-template.html") continue;
       entries.push([`${folder}/${item.name}`, fs.readFileSync(path.join(dir, item.name), "utf8")]);
     }
   }
@@ -26,6 +26,7 @@ function readRepoPosts() {
   const realPhotos = JSON.parse(fs.readFileSync(path.join(root, "photos", "data.json"), "utf8"));
   const artifacts = archiveCore.buildSiteArtifacts({
     postFiles: realPostFiles,
+    renderMarkdown: require("../post-format.js").renderSource,
     indexHtml: realIndexHtml,
     photoCount: realPhotos.photos.length,
     siteBaseUrl: process.env.SITE_BASE_URL || "https://emaireli.github.io",
@@ -87,6 +88,24 @@ function readRepoPosts() {
   assert.equal(baseline.postFiles.size, realPostFiles.length);
   assert.equal(baseline.photoCount, realPhotos.photos.length);
 
+  // The Git tree contains the Markdown source. Public links and feeds use rendered HTML.
+  const sourceFile = realPostFiles.find(([file]) => file.endsWith(".md"))[0];
+  const original = baseline.postFiles.get(sourceFile);
+  const updated = original + "\n**新增记录**\n";
+  const mdArgs = { baseline, archiveCore, targetRelFile: sourceFile, postContent: updated, expectedSource: original };
+  const mdPlan = editorPublish.planEditorPublish(mdArgs);
+  const publicFile = sourceFile.replace(/\.md$/, ".html");
+  assert(mdPlan.artifacts.generated.get(publicFile).includes("<strong>新增记录</strong>"));
+  assert(mdPlan.artifacts.manifest.some(post => post.file === publicFile && post.source === sourceFile));
+  assert.throws(() => editorPublish.planEditorPublish({ ...mdArgs, expectedSource: "stale" }), /重新载入/);
+  assert.throws(() => editorPublish.planEditorPublish({ baseline, archiveCore, targetRelFile: publicFile, postContent: "<p>test</p>" }), /路径冲突/);
+  const mdMock = createMockApi();
+  const mdNext = await editorPublish.publishEditorBundle({ api: mdMock.api, baseline, plan: mdPlan, postContent: updated });
+  assert.equal(mdNext.postFiles.get(sourceFile), updated);
+  const mdTree = mdMock.calls.find(call => call.path === "/git/trees").body.tree;
+  assert(mdTree.some(item => item.path === "posts/" + sourceFile && item.content === updated));
+  assert(!mdTree.some(item => item.path === "posts/" + publicFile));
+
   const samplePostHtml = `<!doctype html><html lang="zh-CN"><head>
     <meta name="post-pinned" content="true" />
     <meta name="post-updated" content="2026-12-04" />
@@ -107,7 +126,7 @@ function readRepoPosts() {
     baseline,
     archiveCore,
     targetRelFile: "articles/2026-12-04-测试新文.html",
-    postHtml: samplePostHtml,
+    postContent: samplePostHtml,
     pendingImages,
   });
 
@@ -122,7 +141,7 @@ function readRepoPosts() {
     api: mockEnv.api,
     baseline,
     plan,
-    postHtml: samplePostHtml,
+    postContent: samplePostHtml,
     commitMessage: "Publish test post",
   });
   assert.equal(nextBaseline.head, "next-commit-2");
@@ -143,7 +162,7 @@ function readRepoPosts() {
   for (const heads of [["head-other"], ["head-1", "head-other"]]) {
     const conflictMock = createMockApi({ heads });
     await assert.rejects(
-      editorPublish.publishEditorBundle({ api: conflictMock.api, baseline, plan, postHtml: samplePostHtml }),
+      editorPublish.publishEditorBundle({ api: conflictMock.api, baseline, plan, postContent: samplePostHtml }),
       /远端分支已有变化/
     );
     assert.equal(conflictMock.calls.some((c) => c.method === "PATCH"), false);
@@ -152,7 +171,7 @@ function readRepoPosts() {
     api: createMockApi({ heads: ["head-1", "head-1", "next-commit-2"], patchError: true }).api,
     baseline,
     plan,
-    postHtml: samplePostHtml,
+    postContent: samplePostHtml,
   });
   assert.equal(reconciled.head, "next-commit-2");
   assert.equal(Boolean(reconciled.reconciledAhead), false);
@@ -161,7 +180,7 @@ function readRepoPosts() {
     api: createMockApi({ heads: ["head-1", "head-1", "other-commit-3"], patchError: true, compareStatus: "ahead" }).api,
     baseline,
     plan,
-    postHtml: samplePostHtml,
+    postContent: samplePostHtml,
   });
   assert.equal(reconciledAhead.head, "other-commit-3");
   assert.equal(reconciledAhead.treeSha, null);
@@ -172,7 +191,7 @@ function readRepoPosts() {
       api: createMockApi({ heads: ["head-1", "head-1", "other-commit-3"], patchError: true, compareStatus: "diverged" }).api,
       baseline,
       plan,
-      postHtml: samplePostHtml,
+      postContent: samplePostHtml,
     }),
     /核对提交/
   );
@@ -188,7 +207,7 @@ function readRepoPosts() {
 
   for (const badRel of ["../secret.html", "articles/.git.html", "articles/.hidden.html", `articles/${"汉".repeat(60)}.html`, "articles/2026-12-04-\u202Etest.html"]) {
     assert.throws(
-      () => editorPublish.planEditorPublish({ baseline, archiveCore, targetRelFile: badRel, postHtml: samplePostHtml }),
+      () => editorPublish.planEditorPublish({ baseline, archiveCore, targetRelFile: badRel, postContent: samplePostHtml }),
       /文件名不合法/
     );
   }
@@ -198,7 +217,7 @@ function readRepoPosts() {
         baseline,
         archiveCore,
         targetRelFile: "articles/2026-12-04-ok.html",
-        postHtml: samplePostHtml.replace(/测试新文/g, "ok"),
+        postContent: samplePostHtml.replace(/测试新文/g, "ok"),
         pendingImages: new Map([[badImg, new Uint8Array([1])]]),
       }),
       /配图路径不合法/
@@ -212,8 +231,8 @@ function readRepoPosts() {
       baseline,
       archiveCore,
       targetRelFile: existingRel,
-      postHtml: existingHtml,
-      expectedSourceHtml: existingHtml + "<!-- stale -->",
+      postContent: existingHtml,
+      expectedSource: existingHtml + "<!-- stale -->",
     }),
     /远端文章已比当前载入版本更新/
   );
@@ -222,7 +241,7 @@ function readRepoPosts() {
       baseline,
       archiveCore,
       targetRelFile: existingRel,
-      postHtml: existingHtml,
+      postContent: existingHtml,
     }),
     /已存在同名文章/
   );
@@ -230,8 +249,8 @@ function readRepoPosts() {
     baseline,
     archiveCore,
     targetRelFile: existingRel,
-    postHtml: existingHtml,
-    expectedSourceHtml: existingHtml,
+    postContent: existingHtml,
+    expectedSource: existingHtml,
   });
   assert.equal(matchedUpdatePlan.isUpdate, true);
 
@@ -244,7 +263,7 @@ function readRepoPosts() {
       baseline: assetBaseline,
       archiveCore,
       targetRelFile: "articles/2026-12-04-collision.html",
-      postHtml: '<div class="post-body"><img src="../../assets/posts/myfolder/01.jpg" /></div>',
+      postContent: '<div class="post-body"><img src="../../assets/posts/myfolder/01.jpg" /></div>',
       pendingImages: new Map([["assets/posts/myfolder/01.jpg", new Uint8Array([1, 2])]]),
     }),
     /已存在于远端仓库/
@@ -254,7 +273,7 @@ function readRepoPosts() {
     baseline,
     archiveCore,
     targetRelFile: "articles/2026-12-04-orphan.html",
-    postHtml: samplePostHtml,
+    postContent: samplePostHtml,
     pendingImages: new Map([...pendingImages.entries(), ["assets/posts/测试新文/99.jpg", new Uint8Array([9])]]),
   });
   assert.equal(orphanPlan.imageEntries.length, 2);
@@ -265,7 +284,7 @@ function readRepoPosts() {
       baseline,
       archiveCore,
       targetRelFile: "articles/2026-12-04-missing.html",
-      postHtml: '<div class="post-body"><img src="../../assets/posts/测试新文/missing.jpg" /></div>',
+      postContent: '<div class="post-body"><img src="../../assets/posts/测试新文/missing.jpg" /></div>',
     }),
     /不存在且未在待上传队列中的配图/
   );

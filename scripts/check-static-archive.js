@@ -34,7 +34,8 @@ if (pinnedCount > 0) {
 
 manifest.forEach((post) => {
   assert(hrefFiles.filter((file) => file === post.file).length === 1, `${post.file} must appear exactly once`);
-  assert(fs.existsSync(path.join(repoRoot, "posts", post.file)), `${post.file} link must resolve`);
+  if (post.source) assert(fs.existsSync(path.join(repoRoot, "posts", post.source)), "missing Markdown source");
+  assert(fs.existsSync(path.join(repoRoot, post.source ? "_site" : ".", "posts", post.file)), `${post.file} link must resolve`);
 });
 
 const renderedFixture = renderArchive([

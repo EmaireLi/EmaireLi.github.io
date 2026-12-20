@@ -411,15 +411,33 @@ ${items.map((item) => `  <entry>
     return /^(?:xhs|articles)\/[^/\\]+\.html$/i.test(relFile) && relFile !== "articles/new-post-template.html";
   }
 
-  function buildSiteArtifacts({ postFiles, indexHtml, photoCount = null, siteBaseUrl = DEFAULT_SITE_URL }) {
+  function buildSiteArtifacts({ postFiles, renderMarkdown, indexHtml, photoCount = null, siteBaseUrl = DEFAULT_SITE_URL }) {
     const entriesInput = Array.isArray(postFiles) ? postFiles : Array.from(postFiles.entries());
-    const files = entriesInput
-      .filter(([file]) => isArchivePostPath(file))
-      .sort(([a], [b]) => b.localeCompare(a));
+    const generated = new Map();
+    const paths = new Set();
+    const files = [];
+    for (const [source, content] of entriesInput) {
+      const markdown = /^articles\/[^/\\]+\.md$/.test(source);
+      const file = markdown ? source.replace(/\.md$/, ".html") : source;
+      if (!isArchivePostPath(file)) continue;
+      const key = file.normalize("NFC").toLowerCase();
+      if (paths.has(key)) throw new Error("文章输出路径冲突：" + file);
+      paths.add(key);
+      if (markdown) {
+        try {
+          generated.set(file, renderMarkdown(source, content));
+        } catch (error) {
+          throw new Error(source + "：" + error.message);
+        }
+      }
+      files.push([file, markdown ? generated.get(file) : content]);
+    }
+    files.sort(([a], [b]) => b.localeCompare(a));
 
     const bodies = new Map();
     const manifest = sortManifest(files.map(([file, rawHtml]) => {
       const { entry, bodyHtml } = parsePostHtml(file, rawHtml);
+      if (generated.has(file)) entry.source = file.replace(/\.html$/, ".md");
       bodies.set(file, bodyHtml);
       return entry;
     }));
@@ -430,6 +448,7 @@ ${items.map((item) => `  <entry>
     const feeds = renderFeeds(manifest, bodies, siteBaseUrl);
 
     return {
+      generated,
       manifest,
       manifestJson: JSON.stringify(manifest, null, 2) + "\n",
       indexHtml: nextIndexHtml,

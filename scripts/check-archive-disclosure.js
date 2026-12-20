@@ -5,7 +5,7 @@ const { renderArchive } = require("./generate-posts-manifest.js");
 
 const source = fs.readFileSync("script.js", "utf8");
 const disclosure = source.slice(source.indexOf("function initArchiveDisclosure("), source.indexOf("async function initBlogAutoList("));
-const renderers = source.slice(source.indexOf("function normalizePostTags("), source.indexOf("function renderPostHtml("));
+const renderers = source.slice(source.indexOf("function normalizePostTags("), source.indexOf("function initArchiveDisclosure("));
 const posts = [
   { file: "c.html", date: "2025-01-01", title: "Three", tags: [] },
   { file: "a.html", date: "2026-01-01", title: "One", tags: [] },

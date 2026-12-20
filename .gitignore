@@ -4,3 +4,6 @@
 
 # Camera originals: local testing only; never publish.
 /assets/local-image/
+
+/node_modules/
+/_site/

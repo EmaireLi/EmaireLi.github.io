@@ -6,6 +6,7 @@ const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const markdownPath = process.env.MARKDOWN_IT_PATH || path.join(__dirname, '../assets/vendor/markdown-it/markdown-it.min.js');
 const root = process.cwd();
+const format = require('../post-format.js');
 
 (async () => {
   const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
@@ -59,7 +60,10 @@ const root = process.cwd();
     await page.locator('#md-input').fill('<img src=x onerror="window.securityProof=1"><span style="color:red">正常</span>');
     const downloaded = page.waitForEvent('download');
     await page.locator('#save-local-btn').click();
-    const exported = fs.readFileSync(await (await downloaded).path(), 'utf8');
+    const sourceDownload = await downloaded;
+    assert.match(sourceDownload.suggestedFilename(), /\.md$/);
+    const exported = format.renderSource('articles/' + sourceDownload.suggestedFilename(),
+      fs.readFileSync(await sourceDownload.path(), 'utf8'));
     assert(!exported.includes('onerror='));
     assert(exported.includes('color:red') || exported.includes('color: red'));
 
@@ -71,7 +75,8 @@ const root = process.cwd();
     await page.waitForFunction(() => document.querySelectorAll('#editor-image-queue li').length === 1 && /^blob:/.test(document.querySelector('#md-preview img')?.getAttribute('src') || ''));
     const mediaDownloaded = page.waitForEvent('download');
     await page.locator('#save-local-btn').click();
-    const mediaExported = fs.readFileSync(await (await mediaDownloaded).path(), 'utf8');
+    const media = await mediaDownloaded;
+    const mediaExported = format.renderSource('articles/' + media.suggestedFilename(), fs.readFileSync(await media.path(), 'utf8'));
     assert(mediaExported.includes('../../assets/posts/%E5%9B%BE%E9%9B%86%E9%AA%8C%E8%AF%81/01.jpg') || mediaExported.includes('../../assets/posts/图集验证/01.jpg'));
     assert(!mediaExported.includes('src="blob:'));
     assert(mediaExported.includes('details class="post-changelog"') && mediaExported.includes('新增本地测试记录'));
@@ -91,6 +96,38 @@ const root = process.cwd();
       window.DOMPurify = purify; fixture.remove();
     });
     assert.equal(await page.evaluate(() => window.securityProof), 0);
+
+    const posts = JSON.parse(fs.readFileSync('posts/posts.json', 'utf8'));
+    const pilot = posts.find(post => post.source?.endsWith('我用-ai-的感受记录.md'));
+    assert(pilot);
+    const source = fs.readFileSync(path.join('posts', pilot.source), 'utf8');
+    const openEditor = async post => {
+      await page.goto('https://site.test/editor.html?edit=' + encodeURIComponent(post.file));
+      await page.waitForFunction(title => document.querySelector('#md-title-input').value === title, post.title);
+    };
+    const save = async () => {
+      const download = page.waitForEvent('download');
+      await page.locator('#save-local-btn').click();
+      const result = await download;
+      return [result.suggestedFilename(), fs.readFileSync(await result.path(), 'utf8')];
+    };
+    await openEditor(pilot);
+    assert.equal(await page.locator('#md-input').inputValue(), format.parse(source).body);
+    assert.deepEqual(await save(), [path.basename(pilot.source), source]);
+    const dates = page.locator('#md-preview .timeline-date');
+    const count = await dates.count();
+    assert(count > 0);
+    await page.locator('#md-input').fill(format.parse(source).body + '\n## 约 2027 年春 | 测试\n\n**新增正文**\n');
+    assert.equal(await dates.count(), count + 1);
+    const edited = (await save())[1];
+    assert(format.renderSource(pilot.source, edited).includes('<span class="timeline-date">约 2027 年春</span> 测试'));
+    const legacy = posts.find(post => post.file.startsWith('articles/') && !post.source && !post.pinned);
+    await openEditor(legacy);
+    const [legacyName, legacyHtml] = await save();
+    assert.equal(legacyName, path.basename(legacy.file));
+    assert(legacyHtml.includes('<!doctype html>'));
+    await page.locator('#editor-reset-new-btn').click();
+    assert.equal(await page.locator('#save-local-btn').innerText(), '保存 Markdown');
 
     if (oldSource) {
       const article = fs.readdirSync('posts/articles').find(name => name.includes('火在烧'));

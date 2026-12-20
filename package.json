@@ -1,0 +1,10 @@
+{
+  "name": "personal-github-pages-site",
+  "private": true,
+  "scripts": {
+    "build": "bash scripts/build-site.sh"
+  },
+  "dependencies": {
+    "jsdom": "29.1.1"
+  }
+}

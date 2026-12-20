@@ -2932,3 +2932,10 @@ html.js .home-page [data-reveal].is-visible {
     animation: none !important;
   }
 }
+
+.timeline-date {
+  display: block;
+  margin-bottom: 0.3em;
+  font: 500 0.875rem/1.4 var(--font-mono);
+  color: var(--color-muted);
+}

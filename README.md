@@ -4,20 +4,42 @@
 
 ## 本地预览
 
-建议在项目目录启动一个静态服务器预览（避免 `file://` 下无法读取 `posts/posts.json`）。
+使用 Node.js 22.13+（22.x）、Bash 和 rsync。在仓库根目录运行以下命令。
+
+```bash
+npm ci --ignore-scripts
+npm run build
+python3 -m http.server 8319 --bind 127.0.0.1 --directory _site
+```
+
+打开 [本地首页](http://127.0.0.1:8319/) 或 [编辑器](http://127.0.0.1:8319/editor.html)。修改源文件后重新运行 `npm run build` 并刷新浏览器。构建会同步覆盖 `_site/`，请勿在其中编辑或保存原稿。依赖未变化时不用重复安装。
 
 ## 写文章（博客模式）
 
-1. 在首页页脚点击圆点入口（提示为“编写文章”）进入 `editor.html`。
-2. 写标题和正文（长期维护的记录帖可勾选 **设为置顶 · 持续更新文章** 并选填“本次修葺摘要”，保存为文章标题下的折叠 `<details class="post-changelog">` 记录），点击 **保存到本地**（会下载 `.html` 文件），或展开底部 **直发 GitHub 仓库（可选）** 原子提交到 `main`。
-3. 把下载的 `.html` 文件放入项目 `posts/articles/` 目录；若通过左侧工具栏 **持续更新已有文章** 载入旧文编辑，保存会沿用原文件名、保留既有修葺记录并刷新 `post-updated` 日期，直接覆盖原文件即可。
-4. 按文末“维护验证”更新并检查归档，只提交本次文章、图片和相关生成文件，然后推送。GitHub Actions 部署时也会重新生成归档。
+1. 打开 `editor.html`，填写标题、正文和标签，按需勾选 **设为置顶 · 持续更新文章** 并填写修葺摘要。
+2. 点击 **保存 Markdown**，将下载的 `日期-标题.md` 放进 `posts/articles/`。也可在 VS Code 直接修改源文件。**保存草稿** 只下载正文，不含文章头部，不能直接拿来构建。
+3. 在 **持续更新已有文章** 中选文，编辑器会直接读取 Markdown 源文件，保留文件名和修葺记录。历史 HTML 文章仍用原来的导入流程，按钮显示 **保存 HTML**。下载不会自动覆盖仓库文件。
+4. 运行 `npm run build` 预览并按「维护验证」检查。提交文章源文件、相关图片及有变化的归档和订阅产物，生成的文章 HTML 只放在 `_site/`。也可选用编辑器内的 GitHub 直发。
 
-编写过程中可点击 **保存草稿**，下载当前正文的 Markdown 原文（`.md`），保留空行、缩进和 Markdown 标记，不附加标题、日期或标签。文件名使用文章标题，未填写或只有空白时默认为 `无标题.md`，文件名中的不合法字符会替换为短横线。草稿允许正文为空；此操作不会清空编辑区，也不会发布文章。**保存到本地** 仍用于导出可发布的 `.html` 文件。
+Markdown 文件名以发布日期 `YYYY-MM-DD-` 开头。头部用两行 `---` 包围，每行一个字段，值用 JSON 写法（字符串加双引号）。`title` 必填，`tags` 可省略。以下为时间线示例。
+
+```markdown
+---
+title: "我用 AI 的感受记录"
+tags: ["技术","工具"]
+timeline: true
+---
+
+## 26.12.13 | Muse + Orca 多 Agent 协作
+
+正文
+```
+
+仅在 `timeline: true` 时，二级标题里的 `日期 | 标题` 会按两行显示，日期可写「约」「记不清」。普通文章省略该字段。编辑器按需写入 `pinned`、`updatedDate`、`changelogItems`。源文件随静态站公开供编辑器读取，不要加入私密信息。构建会拒绝同名的 Markdown 和 HTML 文章。
 
 编辑器的渲染和过滤使用随站发布的 `markdown-it`（`assets/vendor/markdown-it/`）与 DOMPurify（`assets/vendor/dompurify/`），不依赖外部 CDN 并启用严格 CSP；保留普通 Markdown、图片、表格及行内字号/颜色，转义的 HTML 示例保持文字，清理库加载失败时按纯文本显示并拒绝导出或直发。Markdown 草稿保存原文，不代表已经过滤。手工编辑或外部导入的完整 HTML 文件仍须在发布前检查，不能依靠运行时脚本清理已经执行的 HTML。
 
-展开 **直发 GitHub 仓库（可选）** 时，编辑器复用仅授予本仓库 `Contents: Read and write` 的内存级细粒度 Token（刷新或离开即焚，`pagehide` 自动清除），通过 `archive-core.js` 与 `editor-publish.js` 同构计算最新 `posts/posts.json`、`index.html`、`assets/tags.json`、`feed.xml` 与 `feed.json`，将文章 HTML、待上传压缩配图与上述归档产物合并为单次 Git 提交（含远端 `HEAD` 冲突校验）。
+展开 **直发 GitHub 仓库（可选）** 时，编辑器复用仅授予本仓库 `Contents: Read and write` 的内存级细粒度 Token（刷新或离开即焚，`pagehide` 自动清除），通过 `archive-core.js` 与 `editor-publish.js` 同构计算最新 `posts/posts.json`、`index.html`、`assets/tags.json`、`feed.xml` 与 `feed.json`，将文章源文件（Markdown 或原有 HTML）、待上传压缩配图与上述归档产物合并为单次 Git 提交（含远端 `HEAD` 冲突校验）。
 
 ## 成都美食地图与标点工具
 
@@ -44,9 +66,9 @@
 ## 文章目录与识别规则
 
 - 小红书同步文章：`posts/xhs/日期-标题.html`。
-- 其他文章：`posts/articles/日期-标题.html`。
+- 一般文章使用 `posts/articles/日期-标题.md`，保留已有的 `posts/articles/日期-标题.html`。
 - 两类文章使用相同命名习惯，例如 `2026-10-16-川大随拍.html`，不需要 `xhs-` 前缀。
-- 扫描这两个目录第一层的 `.html` 文件；标题读取正文第一个 `<h1>`，没有时读取 `<title>`。日期建议使用文件名开头的 `YYYY-MM-DD`。
+- 扫描两个目录第一层的 `.html` 和 `articles/` 第一层的 `.md`。全量渲染 Markdown 后统一按 HTML 建档，链接始终用 `.html`，清单的 `source` 字段标明 Markdown 源文件。标题读取正文第一个 `<h1>`，没有时读取 `<title>`。日期建议使用文件名开头的 `YYYY-MM-DD`。
 - “小红书”来源标签由 `posts/xhs/` 目录判断，不再根据标题、正文或文件名中的关键词推断。其他主题标签继续按正文推断。
 - 图片仍放在 `assets/` 下。文章多了一层目录，图片引用应写成 `../../assets/posts/文章名称/01.jpg`，Markdown 示例：`![说明](../../assets/posts/文章名称/01.jpg)`。
 - 图片资源按展示方式分为两个目录：正文插图放在 `assets/posts/文章标题/`，顶部多图轮播放在 `assets/gallery/日期-标题/`。
@@ -261,9 +283,9 @@ NODE_PATH=/tmp/personal-site-security-tests/node_modules node scripts/check-work
 | 页面样式与交互 | 本地预览受影响页面，检查相关交互、链接、图片及窄屏溢出 |
 | 仅文档 | 核对文档涉及的路径与命令，运行 `git diff --check` |
 
-生成命令会写入五个归档与订阅产物；不要把它作为无关修改的例行检查。现有 `check-*.js` 使用本地文件或临时测试目录，不访问线上留言数据库。新增或修改测试时重新确认其副作用。
+生成命令会写入五个归档与订阅产物，并把 Markdown 渲染结果写到 `_site/posts/articles/`；不要把它作为无关修改的例行检查。现有 `check-*.js` 使用本地文件或临时测试目录，不访问线上留言数据库。新增或修改测试时重新确认其副作用。
 
-部署配置以 `.github/workflows/deploy.yml` 为准：推送 `main` 会生成归档并发布 `_site/`。增加发布资源（如 `archive-core.js`、`editor-publish.js`、`feed.xml`、`feed.json`）时核对复制列表；推送成功不等于部署成功，只有观察到 Actions 或线上结果后才能声称已上线。
+本地和部署共用 `scripts/build-site.sh`。部署配置以 `.github/workflows/deploy.yml` 为准：推送 `main` 会生成归档并发布 `_site/`。增加发布资源（如 `archive-core.js`、`editor-publish.js`、`feed.xml`、`feed.json`）时核对构建脚本的复制列表；推送成功不等于部署成功，只有观察到 Actions 或线上结果后才能声称已上线。
 
 
 ## 独立摄影相册

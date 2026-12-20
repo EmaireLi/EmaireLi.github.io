@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
-    <meta name="description" content="个人归档文章编辑器，支持 Markdown 实时预览、标签管理与静态 HTML 导出。" />
+    <meta name="description" content="个人归档文章编辑器，支持 Markdown 实时预览、标签管理、源文件保存和旧版 HTML 编辑。" />
     <meta name="theme-color" content="#edf5fc" />
     <title>发布文章 · Alex Emaire</title>
     <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="./styles.css?v=20261204" />
+    <link rel="stylesheet" href="./styles.css?v=20261219" />
   </head>
   <body>
     <div class="headband"></div>
@@ -34,7 +34,7 @@
                   <option value="">正在读取文章列表…</option>
                 </select>
                 <button id="editor-reset-new-btn" class="editor-btn secondary" type="button" hidden>切回新建文章</button>
-                <p id="editor-editing-hint" class="editor-tool-hint">选择置顶或历史文章载入正文，保存时保留原文件名并刷新更新日期。</p>
+                <p id="editor-editing-hint" class="editor-tool-hint">新文章保存为 Markdown，已有文章沿用原文件名和格式。</p>
               </div>
             </aside>
 
@@ -91,8 +91,8 @@ console.log("Hello Markdown");
             <p id="editor-tags-status" role="status" aria-live="polite"></p>
           </section>
           <div class="editor-actions">
-            <button id="save-draft-btn" class="editor-btn secondary" type="button">保存草稿</button>
-            <button id="save-local-btn" class="editor-btn" type="button">保存到本地</button>
+            <button id="save-draft-btn" class="editor-btn secondary" type="button" title="仅下载正文，不包含标题和标签">保存草稿</button>
+            <button id="save-local-btn" class="editor-btn" type="button">保存 Markdown</button>
             <a id="cancel-editor-btn" class="editor-btn secondary" href="./index.html#blog">返回文章</a>
           </div>
           <p id="save-status" class="publish-status" role="status" aria-live="polite"></p>
@@ -133,8 +133,9 @@ console.log("Hello Markdown");
 
     <script src="./assets/vendor/markdown-it/markdown-it.min.js?v=14.1.0"></script>
     <script src="./assets/vendor/dompurify/purify.min.js?v=3.4.17"></script>
-    <script src="./archive-core.js?v=20261204"></script>
-    <script src="./editor-publish.js?v=20261204"></script>
-    <script src="./script.js?v=20261204"></script>
+    <script src="./post-format.js?v=20261219"></script>
+    <script src="./archive-core.js?v=20261219"></script>
+    <script src="./editor-publish.js?v=20261219"></script>
+    <script src="./script.js?v=20261219"></script>
   </body>
 </html>

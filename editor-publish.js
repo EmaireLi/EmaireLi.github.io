@@ -9,7 +9,11 @@
   const defaultImageSettings = { maxEdge: 2000, quality: 0.88 };
   const refPath = `/git/ref/heads/${repository.branch}`;
   const assetPathPattern = /^assets\/posts\/([^/\\]+)\/([^/\\]+\.jpg)$/;
-  const postFilePattern = /^articles\/[^/\\]+\.html$/;
+  const postFilePattern = /^articles\/[^/\\]+\.(?:html|md)$/;
+  const renderMarkdown = (file, content) => {
+    const format = typeof module === "object" && module.exports ? require("./post-format.js") : globalThis.PostFormat;
+    return format.renderSource(file, content);
+  };
   const utf8Encoder = typeof TextEncoder === "function" ? new TextEncoder() : null;
 
   function utf8ByteLength(value) {
@@ -209,7 +213,7 @@
     const postNodes = blobs.filter((entry) => {
       if (!entry.path.startsWith("posts/")) return false;
       const rel = entry.path.slice("posts/".length);
-      return /^(?:articles|xhs)\/[^/\\]+\.html$/i.test(rel) && rel !== "articles/new-post-template.html";
+      return (postFilePattern.test(rel) || /^xhs\/[^/\\]+\.html$/i.test(rel)) && rel !== "articles/new-post-template.html";
     });
     const existingAssetPaths = new Set(
       blobs.filter((entry) => entry.path.startsWith("assets/posts/")).map((entry) => entry.path)
@@ -276,10 +280,10 @@
     }
   }
 
-  function extractReferencedPostAssets(postHtml) {
+  function extractReferencedPostAssets(postContent) {
     const referenced = new Set();
     const imgTagRegex = /<img\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
-    let tagMatch = imgTagRegex.exec(postHtml);
+    let tagMatch = imgTagRegex.exec(postContent);
     while (tagMatch) {
       const srcMatch = tagMatch[0].match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
       if (srcMatch) {
@@ -301,7 +305,7 @@
           referenced.add(decoded.normalize("NFC"));
         }
       }
-      tagMatch = imgTagRegex.exec(postHtml);
+      tagMatch = imgTagRegex.exec(postContent);
     }
     return referenced;
   }
@@ -317,10 +321,10 @@
     baseline,
     archiveCore,
     targetRelFile,
-    postHtml,
+    postContent,
     pendingImages = new Map(),
     siteBaseUrl,
-    expectedSourceHtml = null,
+    expectedSource = null,
     allowOverwriteExisting = false,
   }) {
     if (!baseline || !baseline.head || !baseline.treeSha || typeof baseline.indexHtml !== "string" || !(baseline.postFiles instanceof Map)) {
@@ -330,12 +334,12 @@
       throw new Error("归档构建模块未加载。");
     }
     assertSafeTargetRelFile(targetRelFile);
-    if (typeof postHtml !== "string" || !postHtml.trim()) {
-      throw new Error("文章 HTML 内容为空，无法发布。");
+    if (typeof postContent !== "string" || !postContent.trim()) {
+      throw new Error("文章内容为空，无法发布。");
     }
 
-    if (expectedSourceHtml !== null && expectedSourceHtml !== undefined) {
-      if (baseline.postFiles.get(targetRelFile) !== expectedSourceHtml) {
+    if (expectedSource !== null && expectedSource !== undefined) {
+      if (baseline.postFiles.get(targetRelFile) !== expectedSource) {
         throw new Error("远端文章已比当前载入版本更新，为避免丢失修改，请重新载入后再编辑。");
       }
     } else if (!allowOverwriteExisting && baseline.postFiles.has(targetRelFile)) {
@@ -349,7 +353,8 @@
       }
     }
 
-    const referencedAssets = extractReferencedPostAssets(postHtml);
+    const rendered = targetRelFile.endsWith(".md") ? renderMarkdown(targetRelFile, postContent) : postContent;
+    const referencedAssets = extractReferencedPostAssets(rendered);
     const existingAssets = baseline.existingAssetPaths instanceof Set ? baseline.existingAssetPaths : new Set();
     const existingAssetNfc = new Set(Array.from(existingAssets, (p) => String(p).normalize("NFC")));
     const existingAssetLower = new Set(Array.from(existingAssets, (p) => String(p).normalize("NFC").toLowerCase()));
@@ -389,10 +394,11 @@
     }
 
     const nextPostFiles = new Map(baseline.postFiles);
-    nextPostFiles.set(targetRelFile, postHtml);
+    nextPostFiles.set(targetRelFile, postContent);
 
     const artifacts = archiveCore.buildSiteArtifacts({
       postFiles: nextPostFiles,
+      renderMarkdown,
       indexHtml: baseline.indexHtml,
       photoCount: baseline.photoCount,
       siteBaseUrl,
@@ -409,12 +415,12 @@
     };
   }
 
-  async function publishEditorBundle({ api, baseline, plan, postHtml, commitMessage, report = () => {} }) {
+  async function publishEditorBundle({ api, baseline, plan, postContent, commitMessage, report = () => {} }) {
     const conflict = () => new Error("远端分支已有变化。未覆盖；请保留草稿，重新读取远端基线并核对后再发布。");
     if ((await api(refPath)).object.sha !== baseline.head) throw conflict();
 
     const tree = [
-      { path: plan.targetPath, mode: "100644", type: "blob", content: postHtml },
+      { path: plan.targetPath, mode: "100644", type: "blob", content: postContent },
       { path: "posts/posts.json", mode: "100644", type: "blob", content: plan.artifacts.manifestJson },
       { path: "index.html", mode: "100644", type: "blob", content: plan.artifacts.indexHtml },
       { path: "assets/tags.json", mode: "100644", type: "blob", content: plan.artifacts.tagsJson },
@@ -441,7 +447,7 @@
     if ((await api(refPath)).object.sha !== baseline.head) throw conflict();
 
     const nextPostFiles = new Map(baseline.postFiles);
-    nextPostFiles.set(plan.targetRelFile, postHtml);
+    nextPostFiles.set(plan.targetRelFile, postContent);
     const nextAssetPaths = new Set(baseline.existingAssetPaths || []);
     for (const [imgPath] of plan.imageEntries) nextAssetPaths.add(imgPath);
     let reconciledAhead = false;

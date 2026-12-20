@@ -33,16 +33,6 @@ if (panelLinks.length > 0 && panels.length > 0) {
   });
 }
 
-const md = typeof window.markdownit === "function" ? window.markdownit({ html: true, linkify: true, breaks: true }) : null;
-if (md) {
-  const renderImage = md.renderer.rules.image;
-  md.renderer.rules.image = (tokens, index, options, env, renderer) => {
-    const image = renderImage(tokens, index, options, env, renderer);
-    const caption = (tokens[index].attrGet("alt") || "").trim();
-    if (!caption) return image;
-    return `<span class="post-captioned-image">${image}<span class="post-image-caption">${escapeHtml(caption)}</span></span>`;
-  };
-}
 const postsCache = new Map();
 let revealObserver = null;
 const guestbookMaxLength = 100;
@@ -53,25 +43,9 @@ function escapeHtml(text) {
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-function renderWithoutMarkdownIt(normalized) {
-  if (/<\/?[a-zA-Z][\s\S]*?>/.test(normalized)) {
-    return normalized;
-  }
-  return `<pre>${escapeHtml(normalized)}</pre>`;
-}
-
-function renderMarkdownToHtml(text) {
-  const source = String(text || "");
-  // Do not decode entities: escaped examples must remain text, including on export.
-  const html = md ? md.render(source) : renderWithoutMarkdownIt(source);
-  if (!window.DOMPurify?.isSupported) return `<pre>${escapeHtml(source)}</pre>`;
-  return window.DOMPurify.sanitize(html, {
-    USE_PROFILES: { html: true },
-    ALLOW_DATA_ATTR: false,
-    SANITIZE_NAMED_PROPS: true,
-    FORBID_TAGS: ["style", "form", "input", "button", "textarea", "select", "option", "article"],
-    FORBID_ATTR: ["autofocus"],
-  });
+function renderMarkdownToHtml(text, timeline = false) {
+  if (!window.DOMPurify?.isSupported || !window.PostFormat) return `<pre>${escapeHtml(text)}</pre>`;
+  return window.PostFormat.renderBody(text, timeline);
 }
 
 function slugify(value) {
@@ -269,106 +243,6 @@ function renderTimelineArchive(listEl, posts, activeTag) {
 
   listEl.innerHTML = blocks.join("");
   return filteredPosts.length;
-}
-
-function renderPostHtml({ title, date, updatedDate = "", pinned = false, echoMeta = "", changelogItems = [], markdownHtml }) {
-  const safeTitle = escapeHtml(title);
-  const safeDate = escapeHtml(date);
-  const effectiveUpdated = escapeHtml(updatedDate || date);
-  const pinnedMetaTags = pinned
-    ? `\n    <meta name="post-pinned" content="true" />\n    <meta name="post-updated" content="${effectiveUpdated}" />`
-    : "";
-  const echoTag = echoMeta ? `\n    <meta name="post-echo" content="${escapeHtml(echoMeta)}" />` : "";
-  const articlePinnedAttr = pinned ? ' data-post-pinned="true"' : "";
-  const metaDateLabel =
-    pinned && effectiveUpdated && effectiveUpdated !== safeDate
-      ? `${safeDate} · 更新于 ${effectiveUpdated}`
-      : safeDate;
-  const metaHtml = pinned
-    ? `<span class="post-pinned-pill">持续更新</span><span>${metaDateLabel}</span>`
-    : safeDate;
-  const normalizedChangelog = Array.isArray(changelogItems)
-    ? changelogItems.map((item) => String(item || "").trim()).filter(Boolean)
-    : [];
-  const changelogHtml = normalizedChangelog.length
-    ? `\n            <details class="post-changelog">\n              <summary>最近修葺记录（${normalizedChangelog.length}）</summary>\n              <ol>${normalizedChangelog.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>\n            </details>`
-    : "";
-  return `<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="${safeTitle}：Alex Emaire 的个人归档文章。" />
-    <meta name="theme-color" content="#edf5fc" />${pinnedMetaTags}${echoTag}
-    <title>${safeTitle} · Alex Emaire</title>
-    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="stylesheet" href="../../styles.css?v=20261204" />
-    <link rel="stylesheet" href="../../reading-layout.css?v=20261204" />
-  </head>
-  <body id="top" class="reading-page">
-    <div class="headband"></div>
-    <main class="main">
-      <header class="reading-header" aria-label="Site header">
-        <a class="reading-brand" href="../../index.html">Alex Emaire<span> / 个人归档</span></a>
-        <nav aria-label="文章导航"><a href="../../index.html#blog">返回文章</a></nav>
-        <details class="reading-search">
-          <summary>搜索文章</summary>
-          <section class="site-search-card" data-site-search data-posts-src="../../posts/posts.json" data-post-base="../../posts/" aria-label="Site search">
-            <label class="site-search-label" for="site-search-input">搜索</label>
-            <div class="site-search-control">
-              <span class="site-search-icon" aria-hidden="true"></span>
-              <input id="site-search-input" class="site-search-input" type="search" placeholder="搜索文章" autocomplete="off" />
-            </div>
-            <p class="site-search-status" data-search-status>输入关键词搜索全站文章</p>
-            <div class="site-search-results" data-search-results role="list"></div>
-          </section>
-        </details>
-      </header>
-
-      <div class="main-inner page posts-expand">
-        <article class="post-block"${articlePinnedAttr}>
-          <header class="post-header">
-            <h1 class="post-title">${safeTitle}</h1>
-            <div class="post-meta-container">${metaHtml}</div>${changelogHtml}
-          </header>
-
-          <div class="post-body article-content">
-            ${markdownHtml}
-          </div>
-        </article>
-        <div class="reading-end">
-          <aside class="sidebar" aria-label="Site overview">
-            <div class="sidebar-inner">
-              <div class="site-author">
-                <p class="site-author-name">Alex</p>
-                <p class="site-description">JavaBoy 转行引擎开发中</p>
-              </div>
-            </div>
-          </aside>
-          <nav class="account-links-card" aria-label="Third-party accounts">
-            <a class="account-link account-link-bilibili" href="https://space.bilibili.com/436931264" target="_blank" rel="noreferrer">Bilibili</a>
-            <a class="account-link account-link-xhs" href="https://www.xiaohongshu.com/user/profile/60c21d80000000000101de0a" target="_blank" rel="noreferrer">小红书</a>
-            <a class="account-link account-link-github" href="https://github.com/EmaireLi" target="_blank" rel="noreferrer">GitHub</a>
-            <a class="account-link account-link-steam" href="https://steamcommunity.com/id/Muwii" target="_blank" rel="noreferrer">Steam</a>
-            <a class="account-link account-link-bangumi" href="https://bgm.tv/user/muwii_" target="_blank" rel="noreferrer">Bangumi</a>
-            <a class="account-link account-link-leetcode" href="https://leetcode.cn/u/emaire/" target="_blank" rel="noreferrer">LeetCode</a>
-          </nav>
-        </div>
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <span>© <span id="year"></span> Alex Emaire</span>
-        <span class="footer-dot">•</span>
-        <span><a href="../../index.html#blog">返回文章</a></span>
-      </div>
-    </footer>
-
-    <a class="back-to-top is-visible" href="#top" aria-label="返回顶部">↑</a>
-    <script src="../../script.js?v=20261204"></script>
-  </body>
-</html>`;
 }
 
 function initArchiveDisclosure(listEl) {
@@ -999,7 +873,7 @@ function initEditorPage() {
   const tagHistory = document.getElementById("editor-tag-history");
   const tagStatus = document.getElementById("editor-tags-status");
   const renderPreview = () => {
-    mdPreview.innerHTML = renderMarkdownToHtml(mdInput.value) + renderEditorTags(selectedTags);
+    mdPreview.innerHTML = renderMarkdownToHtml(mdInput.value, editingSource?.meta?.timeline) + renderEditorTags(selectedTags);
     if (pendingPreviews.size > 0) {
       mdPreview.querySelectorAll("img").forEach((img) => {
         const rawSrc = img.getAttribute("src") || "";
@@ -1268,61 +1142,75 @@ function initEditorPage() {
     handleImageFiles(files);
   });
 
+  const readLegacyArticle = (html, postMeta) => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const title = (doc.querySelector(".post-title, h1")?.textContent || postMeta.title || "").trim();
+    const bodyEl = doc.querySelector(".article-content, .post-body");
+    const markdown = articleHtmlToMarkdown(bodyEl);
+    const isPinned =
+      Boolean(postMeta.pinned) ||
+      doc.querySelector('meta[name="post-pinned"]')?.getAttribute("content") === "true" ||
+      doc.querySelector("article[data-post-pinned='true']") !== null;
+    const parsedTags = Array.from(doc.querySelectorAll(".post-tag, .xhs-tag")).map((el) => el.textContent || "");
+    const initialTags = normalizePostTags({ tags: parsedTags.length ? parsedTags : postMeta.tags || [] });
+    const changelogItems = Array.from(doc.querySelectorAll("details.post-changelog li"))
+      .map((li) => (li.textContent || "").trim())
+      .filter(Boolean);
+
+    let lossyWarning = "";
+    if (bodyEl) {
+      const hasLossyStructure = Boolean(bodyEl.querySelector("details:not(.post-changelog), figure, ul ul, ol ol, ul ol, ol ul"));
+      const clone = bodyEl.cloneNode(true);
+      clone.querySelectorAll(".post-tags, .xhs-tags, .post-changelog").forEach((node) => node.remove());
+      const originalText = (clone.textContent || "").replace(/\s+/g, " ").trim();
+      const roundtripDoc = new DOMParser().parseFromString(renderMarkdownToHtml(markdown), "text/html");
+      const roundtripText = (roundtripDoc.body.textContent || "").replace(/\s+/g, " ").trim();
+      if (hasLossyStructure || originalText !== roundtripText) {
+        lossyWarning = "（提示：此文包含编辑器无法完全无损还原的结构，保存或发布前请核对右侧预览）";
+      }
+    }
+
+    return {
+      body: markdown, lossyWarning,
+      meta: { title, tags: initialTags, pinned: isPinned, changelogItems,
+        echoMeta: doc.head.querySelector('meta[name="post-echo"]')?.content || "" },
+    };
+  };
+
   const loadExistingArticle = async (postMeta) => {
     if (!postMeta || !postMeta.file || publishBusy) return;
     const seq = ++loadArticleSeq;
     try {
-      let html = "";
+      const file = postMeta.source || postMeta.file;
+      let source;
       let loadedFromRemote = false;
-      if (remoteBaseline?.postFiles?.has(postMeta.file)) {
-        html = remoteBaseline.postFiles.get(postMeta.file);
+      if (remoteBaseline?.postFiles?.has(file)) {
+        source = remoteBaseline.postFiles.get(file);
         loadedFromRemote = true;
       } else {
-        const res = await fetch(`./posts/${encodeURI(postMeta.file)}`, { cache: "no-store" });
+        const res = await fetch(`./posts/${file.split("/").map(encodeURIComponent).join("/")}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        html = await res.text();
+        source = await res.text();
       }
       if (seq !== loadArticleSeq) return;
 
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const title = (doc.querySelector(".post-title, h1")?.textContent || postMeta.title || "").trim();
-      const bodyEl = doc.querySelector(".article-content, .post-body");
-      const markdown = articleHtmlToMarkdown(bodyEl);
-      const isPinned =
-        Boolean(postMeta.pinned) ||
-        doc.querySelector('meta[name="post-pinned"]')?.getAttribute("content") === "true" ||
-        doc.querySelector("article[data-post-pinned='true']") !== null;
-      const parsedTags = Array.from(doc.querySelectorAll(".post-tag, .xhs-tag")).map((el) => el.textContent || "");
-      const initialTags = normalizePostTags({ tags: parsedTags.length ? parsedTags : postMeta.tags || [] });
-      const fileBase = postMeta.file.split("/").pop().replace(/\.html$/i, "");
-      const changelogItems = Array.from(doc.querySelectorAll("details.post-changelog li"))
-        .map((li) => (li.textContent || "").trim())
-        .filter(Boolean);
-
-      let lossyWarning = "";
-      if (bodyEl) {
-        const hasLossyStructure = Boolean(bodyEl.querySelector("details:not(.post-changelog), figure, ul ul, ol ol, ul ol, ol ul"));
-        const clone = bodyEl.cloneNode(true);
-        clone.querySelectorAll(".post-tags, .xhs-tags, .post-changelog").forEach((node) => node.remove());
-        const originalText = (clone.textContent || "").replace(/\s+/g, " ").trim();
-        const roundtripDoc = new DOMParser().parseFromString(renderMarkdownToHtml(markdown), "text/html");
-        const roundtripText = (roundtripDoc.body.textContent || "").replace(/\s+/g, " ").trim();
-        if (hasLossyStructure || originalText !== roundtripText) {
-          lossyWarning = "（提示：此文包含编辑器无法完全无损还原的结构，保存或发布前请核对右侧预览）";
-        }
-      }
-
+      const isMarkdown = file.endsWith(".md");
+      const { meta, body, lossyWarning = "" } = isMarkdown
+        ? window.PostFormat.parse(source)
+        : readLegacyArticle(source, postMeta);
+      const { title, pinned: isPinned, changelogItems } = meta;
+      const initialTags = normalizePostTags(meta);
+      const fileBase = file.split("/").pop().replace(/\.(html|md)$/i, "");
       editingSource = {
-        file: postMeta.file,
+        file, source, meta,
         baseName: fileBase,
-        sourceHtml: html,
-        echoMeta: doc.head.querySelector('meta[name="post-echo"]')?.content || "",
         date: postMeta.date || (fileBase.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1] || "",
         changelogItems,
       };
       imageNumber = 0;
       mdTitleInput.value = title;
-      mdInput.value = markdown;
+      mdInput.value = body;
+      saveLocalBtn.textContent = isMarkdown ? "保存 Markdown" : "保存 HTML";
       if (pinnedInput) pinnedInput.checked = isPinned;
       if (changelogInputEl) changelogInputEl.value = "";
       selectedTags.splice(0, selectedTags.length, ...initialTags);
@@ -1331,16 +1219,18 @@ function initEditorPage() {
       renderSelectedTags();
       if (resetNewBtn) resetNewBtn.hidden = false;
       if (editingHintEl) {
-        editingHintEl.textContent = `正在更新：${editingSource.baseName}.html（保存时沿用原文件名并刷新更新日期）`;
+        editingHintEl.textContent = `正在更新 ${file.split("/").pop()}` +
+          (meta.timeline ? "。新增记录请用「## 日期 | 标题」，日期会单独显示一行。" : "");
       }
       if (statusEl) {
         const sourceTag = loadedFromRemote ? "（来自远端最新基线）" : "";
-        statusEl.textContent = `已载入《${title}》${sourceTag}，可直接追加内容后点击“保存到本地”或直发 GitHub。${lossyWarning}`;
+        statusEl.textContent = `已载入《${title}》${sourceTag}，可继续编辑并保存到本地或直发 GitHub。${lossyWarning}`;
       }
-    } catch (_error) {
+    } catch (error) {
       if (seq !== loadArticleSeq) return;
+      existingPostSelect.value = editingSource?.file.replace(/\.md$/, ".html") || "";
       if (statusEl) {
-        statusEl.textContent = "读取已有文章失败，请确认本地静态服务已启动。";
+        statusEl.textContent = "读取已有文章失败，已保留原稿。" + error.message;
       }
     }
   };
@@ -1381,6 +1271,7 @@ function initEditorPage() {
     if (publishBusy) return;
     loadArticleSeq += 1;
     editingSource = null;
+    saveLocalBtn.textContent = "保存 Markdown";
     imageNumber = 0;
     if (existingPostSelect) existingPostSelect.value = "";
     mdTitleInput.value = "";
@@ -1393,7 +1284,7 @@ function initEditorPage() {
     renderSelectedTags();
     resetNewBtn.hidden = true;
     if (editingHintEl) {
-      editingHintEl.textContent = "选择置顶或历史文章载入正文，保存时保留原文件名并刷新更新日期。";
+      editingHintEl.textContent = "新文章保存为 Markdown，已有文章沿用原文件名和格式。";
     }
     if (statusEl) {
       statusEl.textContent = "已切回新建文章模式。";
@@ -1430,7 +1321,7 @@ function initEditorPage() {
     if (!title || !markdown) {
       return { missingInput: true };
     }
-    if (!window.DOMPurify?.isSupported) {
+    if (!window.PostFormat || !window.DOMPurify?.isSupported) {
       throw new Error("安全过滤组件未就绪，已拒绝导出或发布未净化的 HTML。");
     }
 
@@ -1459,23 +1350,22 @@ function initEditorPage() {
       if (existingLogs[0] !== entryLine) existingLogs.unshift(entryLine);
     }
 
-    const html = renderPostHtml({
-      title,
-      date: createdDate,
-      updatedDate: today,
-      echoMeta: editingSource?.echoMeta,
-      pinned: isPinned,
-      changelogItems: existingLogs,
-      markdownHtml: renderMarkdownToHtml(markdown) + renderEditorTags(selectedTags),
-    });
-
-    return {
-      missingInput: false,
-      title,
-      baseName,
-      targetRelFile: `articles/${baseName}.html`,
-      html,
+    const targetRelFile = editingSource?.file || `articles/${baseName}.md`;
+    const isMarkdown = targetRelFile.endsWith(".md");
+    const meta = {
+      ...editingSource?.meta,
+      title, tags: selectedTags,
+      pinned: isPinned || undefined,
+      updatedDate: isPinned ? today : undefined,
+      changelogItems: existingLogs.length ? existingLogs : undefined,
     };
+    const content = isMarkdown
+      ? window.PostFormat.serialize(meta, mdInput.value)
+      : window.PostFormat.renderPostHtml({
+          ...meta, date: createdDate,
+          markdownHtml: renderMarkdownToHtml(markdown) + renderEditorTags(selectedTags),
+        });
+    return { missingInput: false, title, baseName, targetRelFile, isMarkdown, content };
   };
 
   saveLocalBtn.addEventListener("click", () => {
@@ -1485,12 +1375,9 @@ function initEditorPage() {
         window.alert("请先填写标题和正文再保存。");
         return;
       }
-      downloadTextFile(`${built.baseName}.html`, built.html, "text/html;charset=utf-8");
-      if (statusEl) {
-        statusEl.textContent = editingSource
-          ? `已保存更新版 ${built.baseName}.html，覆盖放入 posts/articles/ 后更新归档即可。`
-          : `已保存 ${built.baseName}.html，请放入 posts/articles/ 后提交发布。`;
-      }
+      const filename = built.targetRelFile.split("/").pop();
+      downloadTextFile(filename, built.content, built.isMarkdown ? "text/markdown;charset=utf-8" : "text/html;charset=utf-8");
+      if (statusEl) statusEl.textContent = `已下载 ${filename}，请放入 posts/articles/ 后运行 npm run build。`;
     } catch (error) {
       if (statusEl) statusEl.textContent = error.message;
     }
@@ -1582,7 +1469,7 @@ function initEditorPage() {
         remoteBaseline = await window.EditorPublish.loadEditorRemoteBaseline(githubApi, setGithubStatus);
         let staleNote = "";
         if (editingSource && remoteBaseline.postFiles.has(editingSource.file)) {
-          if (remoteBaseline.postFiles.get(editingSource.file) !== editingSource.sourceHtml) {
+          if (remoteBaseline.postFiles.get(editingSource.file) !== editingSource.source) {
             staleNote = " 注意：远端该文章已有更新版本，请重新从左侧选择载入后再编辑发布。";
           }
         }
@@ -1611,9 +1498,9 @@ function initEditorPage() {
           baseline: remoteBaseline,
           archiveCore: window.ArchiveCore,
           targetRelFile: built.targetRelFile,
-          postHtml: built.html,
+          postContent: built.content,
           pendingImages,
-          expectedSourceHtml: editingSource ? editingSource.sourceHtml : null,
+          expectedSource: editingSource ? editingSource.source : null,
           allowOverwriteExisting: Boolean(editingSource),
         });
         publishPlan = { built, plan };
@@ -1649,7 +1536,7 @@ function initEditorPage() {
         const currentBuilt = buildExportDocument();
         if (
           currentBuilt.missingInput ||
-          currentBuilt.html !== built.html ||
+          currentBuilt.content !== built.content ||
           currentBuilt.targetRelFile !== built.targetRelFile
         ) {
           clearPublishPlan();
@@ -1667,7 +1554,7 @@ function initEditorPage() {
           api: githubApi,
           baseline: remoteBaseline,
           plan,
-          postHtml: built.html,
+          postContent: built.content,
           commitMessage: `${plan.isUpdate ? "Update" : "Publish"} post: ${built.title}`,
           report: setGithubStatus,
         });
@@ -1678,7 +1565,7 @@ function initEditorPage() {
         clearPublishPlan();
         clearGithubToken();
         if (editingSource && !nextBaseline.reconciledAhead) {
-          editingSource.sourceHtml = built.html;
+          editingSource.source = built.content;
         }
         remoteBaseline = nextBaseline.reconciledAhead ? null : nextBaseline;
         const aheadNote = nextBaseline.reconciledAhead ? "（注意：分支上同时有其他新提交落库，下次发布前请重新读取远端基线。）" : "";
