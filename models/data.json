@@ -10,5 +10,19 @@
       "name": "手办 · PVC"
     }
   ],
-  "models": []
+  "models": [
+    {
+      "id": "m-c6b33fb0-f1dd-43fa-bbb5-5760a1f1078e",
+      "categoryId": "cat-figure",
+      "title": "浴袍泷奈",
+      "description": "",
+      "thumb": "assets/models/m-c6b33fb0-f1dd-43fa-bbb5-5760a1f1078e/thumb.jpg",
+      "width": 828,
+      "height": 828,
+      "splat": "assets/models/m-c6b33fb0-f1dd-43fa-bbb5-5760a1f1078e/scene.sog",
+      "backdrop": "dark",
+      "splatBytes": 16099502,
+      "subtitle": "莉可丽丝"
+    }
+  ]
 }
