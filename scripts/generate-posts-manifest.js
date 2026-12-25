@@ -19,6 +19,18 @@ function readPhotoCount() {
   }
 }
 
+function readModelCount() {
+  const dataPath = path.join(repoRoot, "models", "data.json");
+  if (!fs.existsSync(dataPath)) return null;
+  try {
+    const models = JSON.parse(fs.readFileSync(dataPath, "utf8"))?.models;
+    return Array.isArray(models) ? models.length : null;
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    return null;
+  }
+}
+
 function run() {
   if (!fs.existsSync(postsDir)) {
     throw new Error(`posts directory not found: ${postsDir}`);
@@ -41,6 +53,7 @@ function run() {
     renderMarkdown: (file, text) => require("../post-format.js").renderSource(file, text),
     indexHtml,
     photoCount: readPhotoCount(),
+    modelCount: readModelCount(),
     siteBaseUrl: process.env.SITE_BASE_URL || "https://emaireli.github.io",
   });
 

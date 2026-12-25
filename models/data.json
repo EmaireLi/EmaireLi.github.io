@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "cat-gunpla",
+      "name": "高达 · 拼装"
+    },
+    {
+      "id": "cat-figure",
+      "name": "手办 · PVC"
+    }
+  ],
+  "models": []
+}

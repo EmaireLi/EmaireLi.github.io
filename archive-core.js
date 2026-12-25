@@ -393,7 +393,7 @@ ${items.map((item) => `  <entry>
     return [...tagCounts.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "zh-CN"));
   }
 
-  function updateIndexCounts(indexHtml, postCount, photoCount = null) {
+  function updateIndexCounts(indexHtml, postCount, photoCount = null, modelCount = null) {
     let next = indexHtml.replace(
       /(<span[^>]*\bid="post-count"[^>]*>)\d+(<\/span>)/,
       (_, start, end) => start + postCount + end
@@ -404,6 +404,12 @@ ${items.map((item) => `  <entry>
         (_, start, end) => start + photoCount + end
       );
     }
+    if (Number.isInteger(modelCount) && modelCount >= 0) {
+      next = next.replace(
+        /(<span[^>]*\bid="model-count"[^>]*>)\d+(<\/span>)/,
+        (_, start, end) => start + modelCount + end
+      );
+    }
     return next;
   }
 
@@ -411,7 +417,7 @@ ${items.map((item) => `  <entry>
     return /^(?:xhs|articles)\/[^/\\]+\.html$/i.test(relFile) && relFile !== "articles/new-post-template.html";
   }
 
-  function buildSiteArtifacts({ postFiles, renderMarkdown, indexHtml, photoCount = null, siteBaseUrl = DEFAULT_SITE_URL }) {
+  function buildSiteArtifacts({ postFiles, renderMarkdown, indexHtml, photoCount = null, modelCount = null, siteBaseUrl = DEFAULT_SITE_URL }) {
     const entriesInput = Array.isArray(postFiles) ? postFiles : Array.from(postFiles.entries());
     const generated = new Map();
     const paths = new Set();
@@ -443,7 +449,7 @@ ${items.map((item) => `  <entry>
     }));
 
     const archiveHtml = renderArchive(manifest);
-    const nextIndexHtml = updateIndexCounts(replaceArchiveBlock(indexHtml, archiveHtml), manifest.length, photoCount);
+    const nextIndexHtml = updateIndexCounts(replaceArchiveBlock(indexHtml, archiveHtml), manifest.length, photoCount, modelCount);
     const tags = computeTagCounts(manifest);
     const feeds = renderFeeds(manifest, bodies, siteBaseUrl);
 

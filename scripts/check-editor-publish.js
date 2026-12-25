@@ -24,11 +24,13 @@ function readRepoPosts() {
   const realPostFiles = readRepoPosts();
   const realIndexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const realPhotos = JSON.parse(fs.readFileSync(path.join(root, "photos", "data.json"), "utf8"));
+  const realModels = JSON.parse(fs.readFileSync(path.join(root, "models", "data.json"), "utf8"));
   const artifacts = archiveCore.buildSiteArtifacts({
     postFiles: realPostFiles,
     renderMarkdown: require("../post-format.js").renderSource,
     indexHtml: realIndexHtml,
     photoCount: realPhotos.photos.length,
+    modelCount: realModels.models.length,
     siteBaseUrl: process.env.SITE_BASE_URL || "https://emaireli.github.io",
   });
 
@@ -43,9 +45,11 @@ function readRepoPosts() {
   const treeEntries = [
     { path: "index.html", type: "blob", sha: "sha-index" },
     { path: "photos/data.json", type: "blob", sha: "sha-photos" },
+    { path: "models/data.json", type: "blob", sha: "sha-models" },
   ];
   blobContents.set("sha-index", Buffer.from(realIndexHtml, "utf8").toString("base64"));
   blobContents.set("sha-photos", Buffer.from(JSON.stringify(realPhotos), "utf8").toString("base64"));
+  blobContents.set("sha-models", Buffer.from(JSON.stringify(realModels), "utf8").toString("base64"));
   for (const [rel, html] of realPostFiles) {
     const sha = `sha-${rel}`;
     treeEntries.push({ path: `posts/${rel}`, type: "blob", sha });
@@ -87,6 +91,7 @@ function readRepoPosts() {
   assert.equal(baseline.head, "head-1");
   assert.equal(baseline.postFiles.size, realPostFiles.length);
   assert.equal(baseline.photoCount, realPhotos.photos.length);
+  assert.equal(baseline.modelCount, realModels.models.length);
 
   // The Git tree contains the Markdown source. Public links and feeds use rendered HTML.
   const sourceFile = realPostFiles.find(([file]) => file.endsWith(".md"))[0];

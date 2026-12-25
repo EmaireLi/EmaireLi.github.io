@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alex Emaire 的个人高达与手办 3D Gaussian Splatting 模玩展柜。">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>模玩 · Alex Emaire</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="./models.css?v=20261225">
+  <script type="module" src="./showcase.mjs?v=20261225"></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection">跳到展柜</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html">Alex Emaire<span>个人归档</span></a>
+    <nav aria-label="主导航">
+      <a href="../index.html#blog">文章</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../photos/">摄影</a>
+      <a href="./" aria-current="page">模玩</a>
+      <a href="../index.html#about">关于</a>
+    </nav>
+  </header>
+
+  <main id="collection">
+    <div class="page-heading">
+      <div class="heading-title-block">
+        <p class="eyebrow">3D Gaussian Splatting · Vitrine</p>
+        <h1>模玩</h1>
+      </div>
+      <div class="heading-meta">
+        <p id="count" class="count-badge"></p>
+      </div>
+    </div>
+
+    <div id="filters" class="filters" role="group" aria-label="筛选模玩分类"></div>
+    <p id="status" class="cabinet-status" role="status">正在读取展柜资料…</p>
+    <button id="reload" type="button" hidden>重新加载</button>
+    <div id="cabinet" class="cabinet" aria-label="模玩陈列柜"></div>
+
+    <noscript>
+      <p class="cabinet-status">浏览 3D 模玩展柜需要启用 JavaScript。你也可以<a href="../index.html">返回主站</a>阅读文章。</p>
+    </noscript>
+  </main>
+
+  <footer>
+    <span class="footer-brand">
+      <span>Alex Emaire</span>
+      <a class="admin-entry" href="./admin/" aria-label="管理模玩" title="管理模玩">•</a>
+    </span>
+    <a href="../index.html">返回主站</a>
+  </footer>
+
+  <dialog id="viewer" data-backdrop="dark" aria-labelledby="model-title" aria-describedby="model-description">
+    <div id="viewer-shell" class="viewer-shell">
+      <div class="viewer-bar">
+        <div class="viewer-bar-left">
+          <span id="position" class="mono-pill" aria-live="polite"></span>
+          <span id="live-splats" class="mono-pill subtle-pill" hidden></span>
+        </div>
+
+        <div class="viewer-bar-controls">
+          <button id="turntable" type="button" aria-pressed="true" title="开关电动转盘自动环绕（R）">转盘</button>
+          <button id="reset-camera" type="button" disabled title="回到初始全身视角（0）">复位视角</button>
+          <div class="backdrop-group" role="group" aria-label="摄影棚底色">
+            <button type="button" data-bg="dark" aria-pressed="true">暗室</button>
+            <button type="button" data-bg="gray" aria-pressed="false">灰棚</button>
+            <button type="button" data-bg="light" aria-pressed="false">白棚</button>
+          </div>
+          <button id="fullscreen" type="button" aria-pressed="false" title="全屏检视（F）">全屏</button>
+          <button id="close" type="button" autofocus aria-label="关闭检视台">关闭</button>
+        </div>
+      </div>
+
+      <div id="stage" class="stage" aria-busy="false">
+        <img id="stage-poster" class="stage-poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
+        <div id="canvas-host" class="canvas-host"></div>
+
+        <div id="stage-overlay" class="stage-overlay">
+          <div class="loader-card">
+            <p id="stage-status" role="status" aria-live="polite"></p>
+            <div id="progress-track" class="progress-track" hidden>
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <button id="retry" type="button" hidden>重试加载</button>
+          </div>
+        </div>
+
+        <div id="annotations-panel" class="annotations-panel" hidden>
+          <div id="annotations-list" class="annotations-list" role="group" aria-label="细节机位预设"></div>
+          <p id="annotation-note" class="annotation-note" hidden></p>
+        </div>
+
+        <p class="stage-hint" aria-hidden="true">左键环绕 · 右键平移 · 滚轮/双指缩放</p>
+      </div>
+
+      <div class="viewer-bottom">
+        <button id="previous" type="button" aria-label="上一件">上一件</button>
+        <div class="stage-nameplate">
+          <div class="stage-nameplate-head">
+            <h2 id="model-title"></h2>
+            <p id="model-subtitle" class="stage-subtitle" hidden></p>
+          </div>
+          <dl id="model-specs" class="stage-specs" hidden></dl>
+          <p id="model-description" class="stage-description" hidden></p>
+        </div>
+        <button id="next" type="button" aria-label="下一件">下一件</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

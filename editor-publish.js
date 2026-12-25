@@ -210,6 +210,7 @@
       throw new Error("远端仓库缺少 index.html，无法校验归档结构。");
     }
     const photosNode = blobs.find((entry) => entry.path === "photos/data.json");
+    const modelsNode = blobs.find((entry) => entry.path === "models/data.json");
     const postNodes = blobs.filter((entry) => {
       if (!entry.path.startsWith("posts/")) return false;
       const rel = entry.path.slice("posts/".length);
@@ -219,7 +220,12 @@
       blobs.filter((entry) => entry.path.startsWith("assets/posts/")).map((entry) => entry.path)
     );
 
-    const targets = [indexNode, ...(photosNode ? [photosNode] : []), ...postNodes];
+    const targets = [
+      indexNode,
+      ...(photosNode ? [photosNode] : []),
+      ...(modelsNode ? [modelsNode] : []),
+      ...postNodes,
+    ];
     let done = 0;
     const contents = await mapWithConcurrency(targets, 4, async (node) => {
       const blob = await api(`/git/blobs/${node.sha}`);
@@ -235,12 +241,22 @@
     let photoCount = null;
     if (photosNode) {
       try {
-        const photosData = JSON.parse(contents[1]);
+        const photosData = JSON.parse(contents[offset]);
         if (Array.isArray(photosData?.photos)) photoCount = photosData.photos.length;
       } catch (error) {
         if (!(error instanceof SyntaxError)) throw error;
       }
-      offset = 2;
+      offset += 1;
+    }
+    let modelCount = null;
+    if (modelsNode) {
+      try {
+        const modelsData = JSON.parse(contents[offset]);
+        if (Array.isArray(modelsData?.models)) modelCount = modelsData.models.length;
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+      }
+      offset += 1;
     }
 
     const postFiles = new Map();
@@ -253,6 +269,7 @@
       treeSha,
       indexHtml,
       photoCount,
+      modelCount,
       postFiles,
       existingAssetPaths,
     };
@@ -401,6 +418,7 @@
       renderMarkdown,
       indexHtml: baseline.indexHtml,
       photoCount: baseline.photoCount,
+      modelCount: baseline.modelCount,
       siteBaseUrl,
     });
 
@@ -486,6 +504,7 @@
       treeSha: finalTreeSha,
       indexHtml: plan.artifacts.indexHtml,
       photoCount: baseline.photoCount,
+      modelCount: baseline.modelCount,
       postFiles: nextPostFiles,
       existingAssetPaths: nextAssetPaths,
       ...(reconciledAhead ? { reconciledAhead: true } : {}),

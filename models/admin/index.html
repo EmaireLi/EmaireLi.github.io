@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>管理模玩 · Alex Emaire</title>
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../models.css?v=20261225">
+  <script type="module" src="./admin.mjs?v=20261225"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html">Alex Emaire<span>个人归档</span></a>
+    <nav aria-label="管理导航">
+      <a href="../">浏览模玩</a>
+      <a href="../../index.html">返回主站</a>
+    </nav>
+  </header>
+
+  <main class="admin">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">3DGS Vitrine · Workspace</p>
+        <h1>管理模玩</h1>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">连接 GitHub</h2>
+      <p class="notice">目标：EmaireLi/EmaireLi.github.io · main。请使用仅授权本仓库的细粒度 Token，Contents 设为 Read and write（Metadata 自动只读），无需 Workflows 权限。</p>
+      <p class="notice">Token 仅存在于当前页面内存，空闲 10 分钟、刷新、离开或点击清除后自动销毁，不写入任何浏览器持久存储。请勿将 Token 发送给聊天助手。</p>
+      <label for="token">GitHub Token
+        <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" placeholder="手动输入细粒度 Token">
+      </label>
+      <div class="toolbar">
+        <button id="connect" type="button">读取远端资料</button>
+        <button id="clear-token" type="button">清除 Token</button>
+      </div>
+    </section>
+
+    <p id="admin-status" class="cabinet-status" role="status" aria-live="polite">正在读取本地模玩资料…</p>
+    <button id="reload-local" type="button" hidden>重试读取资料</button>
+
+    <fieldset id="workspace" disabled>
+      <legend class="eyebrow">草稿仅保留在当前页面内存</legend>
+
+      <section class="panel">
+        <h2>展柜分类</h2>
+        <div id="categories"></div>
+        <div class="toolbar">
+          <button id="add-category" type="button">新建分类</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>新增模玩入库</h2>
+        <p class="notice">推荐流程：先将训练好的原始 3DGS <code>.ply</code> 拖入 SuperSplat Editor 裁去背景飞点、摆正机身并设好初始视角，导出压缩后的 <code>.sog</code>（通常仅 3–15 MB）与可选 <code>settings.json</code>。封面原图会在浏览器本地重绘为 JPEG（自动剥离 EXIF / GPS）。</p>
+
+        <div class="fields">
+          <label>归属分类
+            <select id="new-category"></select>
+          </label>
+          <label>默认摄影棚底色
+            <select id="new-backdrop">
+              <option value="dark">暗室炭黑（推荐，突出轮廓与发光细节）</option>
+              <option value="gray">中性灰棚（均衡明暗边缘）</option>
+              <option value="light">无影白棚（适合白底训练模型）</option>
+            </select>
+          </label>
+          <label>模玩名称（必填）
+            <input id="new-title" type="text" maxlength="200" placeholder="例如：RX-93 ν Gundam / 爱丽丝">
+          </label>
+          <label>番号 / 作品出处（选填）
+            <input id="new-subtitle" type="text" maxlength="160" placeholder="例如：机动战士高达 逆袭的夏亚">
+          </label>
+          <label>比例 / 级别（选填）
+            <input id="new-scale" type="text" maxlength="60" placeholder="例如：RG 1/144、MG 1/100、1/7">
+          </label>
+          <label>厂商 / 系列（选填）
+            <input id="new-maker" type="text" maxlength="100" placeholder="例如：BANDAI、Good Smile Company">
+          </label>
+          <label>工艺 / 状态（选填）
+            <input id="new-craft" type="text" maxlength="120" placeholder="例如：素组 · 水贴消光 / PVC 成品">
+          </label>
+          <label>点云规格备注（选填）
+            <input id="new-splat-meta" type="text" maxlength="120" placeholder="例如：30k steps · 420k splats">
+          </label>
+          <label class="wide">封面图片（必选，JPEG / PNG / WebP）
+            <input id="new-cover" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <label>3DGS 模型文件（.sog / .compressed.ply / .spz / .ply）
+            <input id="new-splat-file" type="file" accept=".sog,.ply,.spz,.gsaf,application/octet-stream">
+          </label>
+          <label>或填外部模型 HTTPS 地址（留空则使用左侧上传文件）
+            <input id="new-splat-url" type="url" maxlength="500" placeholder="https://example.r2.dev/gundam/scene.sog">
+          </label>
+          <label class="wide">SuperSplat 场景配置 settings.json（选填，含初始视角与细节特写标注点）
+            <input id="new-settings-file" type="file" accept=".json,application/json">
+          </label>
+          <label class="wide">备注说明（选填）
+            <textarea id="new-description" maxlength="4000" placeholder="记录拼装、渗线、喷涂或收藏心得…"></textarea>
+          </label>
+        </div>
+
+        <details class="compression">
+          <summary class="notice">封面压缩参数（默认最长边 1200 px / JPEG 0.88）</summary>
+          <div class="fields">
+            <label>封面最长边（px）
+              <input id="thumb-edge" type="number" min="480" max="2400" value="1200">
+            </label>
+            <label>封面 JPEG 质量
+              <input id="thumb-quality" type="number" min="0.6" max="0.98" step="0.01" value="0.88">
+            </label>
+          </div>
+        </details>
+
+        <div class="toolbar">
+          <button id="add-model" type="button" class="primary">处理并加入草稿</button>
+        </div>
+        <p id="add-result" class="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <h2>展柜藏品与排序</h2>
+        <p class="notice">列表顺序即展柜展示顺序，分类筛选保持此相对顺序。</p>
+        <div id="models-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>核对与发布</h2>
+        <p class="notice">所有新增、编辑、排序与删除将通过 Git Database API 合并为单次提交推送到 <code>main</code>。</p>
+        <button id="review" type="button">查看待提交摘要</button>
+        <div id="review-panel" hidden>
+          <ul id="summary" class="notice"></ul>
+          <p id="upload-size" class="notice"></p>
+          <button id="publish" type="button" class="primary">确认发布到 GitHub</button>
+        </div>
+        <p class="notice">提交成功不等于部署完成。发布后请等待 GitHub Actions 部署，并在本地仓库执行 <code>git pull --ff-only</code> 同步远端。</p>
+      </section>
+    </fieldset>
+  </main>
+
+  <footer>
+    <a href="../">返回模玩展柜 ↗</a>
+  </footer>
+</body>
+</html>

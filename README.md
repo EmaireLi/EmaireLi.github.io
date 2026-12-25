@@ -97,7 +97,7 @@ timeline: true
 
 维护原则：
 
-- 全站保持三套按内容场景划分的独立视觉空间：首页与文章使用浅蓝毛玻璃（`styles.css` + `reading-layout.css`），摄影页使用美术馆白墙展厅风（`photos/photos.css`），项目详情页统一使用浅色工业说明书风（`projects/projects.css`）。
+- 全站保持四套按内容场景划分的独立视觉空间：首页与文章使用浅蓝毛玻璃（`styles.css` + `reading-layout.css`），摄影页使用美术馆白墙展厅风（`photos/photos.css`），模玩页使用浅色精密陈列室与暗室 3DGS 检视舞台风（`models/models.css`），项目详情页统一使用浅色工业说明书风（`projects/projects.css`）。
 - 首页记录项目用途、技术栈和阶段性收获；`Github` 按钮放在项目详情页头部 `.project-detail-actions` 中，文本统一为 `Github`。
 - 项目页按实际资料组织内容，不强制固定章节；以用户提供的汇报或 README 为依据，区分个人贡献、团队成果与尚未验证的计划。
 - 项目侧栏搜索位于说明卡片上方；卡片标题和章节链接由 `initArticleOutline()` 从 `.post-title` 与 `.article-content h2` 自动生成，不手写第二份目录。
@@ -107,11 +107,11 @@ timeline: true
 
 ## 维护首页内容入口
 
-首页采用四座独立毛玻璃岛屿，按“现有个人介绍 → 文章归档 → 项目记录 → 留言”排列，保留液态玻璃样式和项目卡片结构；侧栏 `.site-state` 并列展示文章、项目与 `photos/` 摄影作品数量。
+首页采用四座独立毛玻璃岛屿，按“现有个人介绍 → 文章归档 → 项目记录 → 留言”排列，保留液态玻璃样式和项目卡片结构；侧栏 `.site-state` 并列展示文章、项目、`photos/` 摄影与 `models/` 模玩数量。
 
 维护原则：
 
-- 原有导航使用“文章 / 项目 / 关于”，沿用 `#blog`、`#projects`、`#about`；首页另有独立“摄影”入口 `photos/`，页脚附 RSS 入口（`feed.xml`），文章模板保持原导航。
+- 原有导航使用“文章 / 项目 / 关于”，沿用 `#blog`、`#projects`、`#about`；首页另有独立“摄影”入口 `photos/` 与“模玩”入口 `models/`，页脚附 RSS 入口（`feed.xml`），文章模板保持原导航。
 - 编辑器入口放在首页页脚（含 `44×44px` 隐形触控热区）；修改导航时同步现有页面、编辑器导出模板和小红书导入模板。
 - 不添加站内路标或泛化板块导语，个人介绍与文章原文保持原样。
 - 静态和动态归档仅显示日期、标题和标签；清单中的摘要和全文数据继续供搜索使用。文章阅读页内，仅在正文字数达到 `1200` 字及以上时展示字数与阅读时长，并在标题数不少于 3 个时生成微刻度/折叠目录；文章页底部的隐藏标签由脚本点亮为 `?tag=` 回流链接，并附时间轴前后篇与可选 `<meta name="post-echo">` 站内回响。
@@ -278,6 +278,7 @@ NODE_PATH=/tmp/personal-site-security-tests/node_modules node scripts/check-work
 | 成都美食菜单、地图与标点工具 | `node scripts/check-food-board.js`，并在桌面和 390px 宽度检查菜单跳转、分店筛选、同址弹窗和标点导出 |
 | 阅读导航、灯箱与对比滑块 | `node scripts/check-reading-and-media.js` |
 | 独立摄影相册与 EXIF 展签 | `node scripts/check-photos.mjs` |
+| 独立 3DGS 模玩展柜与管理发布 | `node scripts/check-models.mjs` |
 | 公开留言说明 | `node scripts/check-guestbook-disclosure.js`；这不代替 Worker/API 行为验证 |
 | HTML 安全渲染、留言/访客接口 | `node scripts/check-browser-security.cjs`、`node scripts/check-worker-security.cjs`；依赖安装见“安全更新部署与验证” |
 | 页面样式与交互 | 本地预览受影响页面，检查相关交互、链接、图片及窄屏溢出 |
@@ -317,3 +318,12 @@ NODE_PATH=/tmp/personal-site-security-tests/node_modules node scripts/check-work
 - 发布工作流复制整个 `photos/`，并通过 rsync 将 `assets/`（排除 `local-image/`）复制到 `_site/`。相册更新无需无关地重写文章产物。
 
 实现交互参考 [PhotographyWebsite](https://github.com/aatmaj28/PhotographyWebsite)；检查时未找到可复用许可证，本站代码独立编写，不使用其照片、文案或源码。Git API 语义依据 [GitHub refs 文档](https://docs.github.com/en/rest/git/refs#update-a-reference)。
+
+## 独立模玩展柜（3D Gaussian Splatting）
+
+- 首页、摄影页与项目详情页顶部“模玩”进入 `models/index.html`；默认展示全部藏品，支持按分类筛选。列表页采用浅色精密陈列室与机体规格铭牌布局，仅加载静态封面图，不预载 3D 引擎。
+- 点击卡片后在全屏 `<dialog id="viewer">` 检视舞台中按需动态加载自托管的 `@playcanvas/supersplat-viewer`（`assets/vendor/supersplat-viewer/`，MIT 许可，不依赖外部 CDN），关闭弹窗或切件时立即调用 `viewer.destroy()` 释放 WebGPU / WebGL2 上下文。
+- 检视舞台支持电动转盘自动水平环绕（`R` 键或按钮切换，拖拽/滚轮/触控时自动避让）、复位视角（`0` 键）、暗室黑 / 中性灰 / 无影白三档摄影棚底色切换、全屏检视（`F` 键），以及可选 SuperSplat `settings.json` 局部特写标注点平滑运镜。
+- `models/data.json` 独立于文章清单；日常通过 `models/admin/` 更新模玩无需运行文章生成器（如需同步刷新首页侧栏 `#model-count`，运行一次 `node scripts/generate-posts-manifest.js` 即可）。
+- 推荐预处理流程：将原始 3DGS `.ply` 拖入 SuperSplat Editor 裁掉背景杂点、摆正机身并设好初始视角，导出高压缩 `.sog`（通常 3–15 MB）及可选 `settings.json`，再在 `models/admin/` 上传封面图（浏览器本地重绘为 `assets/models/<id>/thumb.jpg`，剥离 EXIF / GPS）与模型文件合并单次 Git 提交发布；同时支持填写外部 `https://` 模型地址以便扩展到 Cloudflare R2。
+- 验证：运行 `node scripts/check-models.mjs`，并对 `models/*.mjs`、`models/admin/*.mjs` 运行 `node --check`。

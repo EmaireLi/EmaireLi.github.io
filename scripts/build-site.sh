@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 # Mirror the publishable inputs first, removing stale pages from previous builds.
 mkdir -p _site
 rsync -a --delete --exclude='/assets/local-image/' --delete-excluded \
-  assets posts projects photos scripts docs editor.html admin-guestbook.html \
+  assets posts projects photos models scripts docs editor.html admin-guestbook.html \
   styles.css reading-layout.css script.js archive-core.js archive-filter-state.js \
   post-format.js editor-publish.js guestbook-config.js favicon.ico .nojekyll _site/
 node scripts/generate-posts-manifest.js
